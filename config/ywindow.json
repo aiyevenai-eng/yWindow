@@ -1,0 +1,6 @@
+{
+  "stripInset": null,
+  "stripInsetFallback": 190,
+  "stripMargin": 8,
+  "useAXWindowIDs": true
+}

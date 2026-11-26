@@ -87,3 +87,73 @@ Rectangle v2.0.5 相关文件：
 ## 文件
 - `Sources/ywprobe/main.swift` — 只读探针
 - `docs/probe-output/list.txt`、`docs/probe-output/list.json`、`docs/probe-output/process-chain.txt`
+
+---
+
+# Phase 02.2：辅助功能与多窗口活动组识别验证（2026-11-27 01:21–01:24，UTC+8）
+
+> 仍为只读：未移动/缩放/隐藏/最小化窗口，未调用 AX set/perform，未改系统设置，未使用 `--prompt`，未请求屏幕录制。
+
+## A. 辅助功能权限：仍未生效（实测）
+- `AXIsProcessTrusted = false`（新旧两版 ywprobe 及诊断程序均为 false）。
+- Grok Bot 已重启：主进程启动时间从 00:46:14 变为 **01:11:26**（pid 55429），重启后仍为 false，所以不是“未重启”导致。
+- 进程链：`ywprobe` → `/bin/zsh` → `Grok Bot Helper`（pid 55470，bundle id `com.anysphere.sand.electron-helper`）→ `Grok Bot`（pid 55429，`/Applications/Grok Bot.app`，bundle id `com.anysphere.sand`，Team DCNK4UB866）。
+- **负责进程（responsible process）实测**：诊断程序 `Diagnostics/responsible.swift`（仅诊断用，调用未公开的 `responsibility_get_pid_responsible_for_pid`，不属于产品代码）显示 ywprobe 所在进程链的负责进程是 **pid 55429 /Applications/Grok Bot.app/Contents/MacOS/Grok Bot**。即 macOS 以 `com.anysphere.sand`（Grok Bot 主应用）判定辅助功能权限，不是 Helper，也不是 ywprobe 自己（ywprobe 为 ad-hoc 签名，`Signature=adhoc`）。
+- TCC 数据库只读查询：用户库和系统库都返回 `authorization denied`（需要“完全磁盘访问”），无法直接确认条目；未使用 tccutil，未做任何修改。系统日志中也没有可用的 tccd 归因记录。
+- 结论：负责进程已正确指向 Grok Bot 且已重启，但 TCC 中当前**没有与 `com.anysphere.sand`（Team DCNK4UB866）签名匹配的已允许辅助功能条目**。可能原因（无法在无完全磁盘访问的情况下区分）：
+  1. 列表中打开的是别的条目（例如 “Grok Bot Helper”、终端，或名字相近的其他应用）；
+  2. 列表中的 “Grok Bot” 条目是旧版本签名留下的过期记录（应用更新后代码签名要求不再匹配，界面上看似已打开但实际不生效）。
+- 最可靠的替代方案（不需要重复同一授权）：在 **终端.app** 中手动运行 `cd ~/Projects/yWindow && .build/debug/ywprobe list`，只给“终端”授予辅助功能（系统设置 → 隐私与安全性 → 辅助功能 → 打开“终端”）。此时负责进程为 Terminal（Apple 签名，条目稳定），且 ywprobe 重新编译后也不会失效。
+
+## B. 代码改动（已编译通过，`swift build` 无错误无警告）
+- 读取 AX 标题/位置/大小/AXMinimized/AXFullScreen/AXMain/AXFocused，以及 `AXUIElementIsAttributeSettable(AXPosition/AXSize)`（只读查询）。
+- AX↔CG 匹配统计：matched / ambiguous / unmatched / 一个 CG 窗口被多个 AX 窗口认领。
+- WindowManager AX 树：打印 role/subrole/全部属性名（`AXUIElementCopyAttributeNames`），AXWindowsIDs 返回的 ID 映射到 CG（缩略图 / 真实应用窗口 / 不在 CG 列表）。
+- 收纳判定信号：规则 A（bounds 与 WindowManager 缩略图一致）、规则 B（完全落在左侧条内）、AXWindowsIDs（可选），并统计三者一致/冲突。
+- 遮挡率：按 CG z 序采样 20×20 点估算被前方 layer‑0 窗口遮挡的比例；被遮挡不影响 ACTIVE 判定。
+- 左侧保护宽度可配置，优先级：`--strip-inset PT` → `config/ywindow.json` 的 `stripInset` → 实测条右缘 + `stripMargin`(8) → `stripInsetFallback`(190，仅在无法测量时使用)。
+- `--no-ax-windowids` 或配置 `useAXWindowIDs:false` 可关闭 AXWindowsIDs 增强。
+- 不确定的窗口标记 `UNCERTAIN` 并跳过：AX 匹配歧义、无 AX 匹配、仅 AXWindowsIDs 判收纳而 CG 认为正常、AX 中存在但不在屏、全屏、位置/大小不可设置。尺寸过小/菜单栏类窗口标 `IGNORED`。任何命中规则 A 或 B 的窗口一律 `STAGED`，不可能被判为 ACTIVE。
+
+## C. 实测结果（CG-only，因 AX 未授权）
+- 屏幕：内置屏 1512x982，CG 可用区 (0,33 1512x884)（本次 Dock 区为 65pt），鼠标 CG (635,607) → 屏幕 0 ✅。
+- 左侧条实测：WindowManager 在屏窗口并集 CG (-6,216 138x604)，右缘 x=132；保护宽度 = 132 + 8 = **140pt（来源：实测）**；`--strip-inset 190` 时显示 `190pt [cli --strip-inset]`，配置覆盖生效。
+
+| 应用 | CG ID | bounds | 分类 | 规则A | 规则B | AXWindowsIDs | 遮挡 | 原因 |
+|---|---|---|---|---|---|---|---|---|
+| Grok Bot | 3578 | (236,47 1040x760) | ACTIVE | n | n | 未测 | 0% | 在屏、鼠标所在屏、不在条内（仅 CG，移动需 AX） |
+| ChatGPT | 459 | (16,354 116x140) | STAGED | Y | Y | 未测 | 100% | 与 WindowManager #1478 bounds 相同，且在条内 |
+| Muse | 3479 | (16,648 103x151) | STAGED | Y | Y | 未测 | 100% | 与 #984 相同 |
+| 天气 | 2980 | (16,216 116x126) | STAGED | Y | Y | 未测 | 100% | 与 #987 相同 |
+| 访达 | 2739 | (32,527 92x100) | STAGED | Y | Y | 未测 | 100% | 与 #983 相同 |
+| 访达 | 672 | (16,520 94x114) | STAGED | Y | Y | 未测 | 100% | 与 #1988 相同 |
+| Gemini | 3043 | (0,482 500x500) | HIDDEN_APP | – | – | – | – | 应用隐藏 |
+| Arc、夸克×4、Downie → Music、终端×3、备忘录×2、天气、Grok Bot(3580)、Clash-Neo×2、Muse(3207)、Tailscale、日历、系统设置 | – | 多为不在屏或位于屏幕左外侧 | OFF_SCREEN | n | n | – | – | 不在 CG 在屏列表，跳过 |
+
+- 计数：ACTIVE=1，STAGED=5，HIDDEN_APP=1，OFF_SCREEN=19，IGNORED=73（菜单栏/1x1/64x64 等辅助窗口），UNCERTAIN=0（无 AX 时不会产生 AX 相关的 UNCERTAIN）。
+- `--no-ax-windowids` 与默认运行结果相同（因 AX 未授权，AXWindowsIDs 本来就不可用）。
+- 规则 A 与规则 B 在 5 个收纳窗口上 **100% 一致**，没有收纳窗口被判为 ACTIVE。
+- **多窗口活动组未能验证**：本次探测时，屏幕中央（主舞台）上只有 Grok Bot 1 个在屏应用窗口；没有观察到 2–3 个窗口的活动组。夸克的 3 个大窗口（201/146/117）不在 CG 在屏列表中，按规则跳过。可能是检测时活动组已切换回 Grok Bot（前台应用为 Grok Bot）。
+
+## D. AXWindowsIDs（三者分开）
+- (a) 公开 API：`AXUIElementCreateApplication`、`AXUIElementCopyAttributeValue`、`AXUIElementCopyAttributeNames`、`AXUIElementIsAttributeSettable`、`AXUIElementSetMessagingTimeout`（仅客户端超时）。
+- (b) `AXWindowsIDs` 是 Apple 未公开的属性名，不是稳定官方接口；yWindow 中仅作为可关闭的增强信号，默认与 CG 规则冲突时按“不确定、跳过”处理。
+- (c) 本机实测：**仍未能测试**（AXIsProcessTrusted=false，WindowManager AX 树 0 个节点，0 个 ID）。
+
+## E. 误判与限制
+- 本次未发现误判：5 个收纳缩略图全部 STAGED；唯一的 ACTIVE 为主舞台上的 Grok Bot。
+- 限制：无 AX → 标题、可设置性、AX↔CG 匹配精度、AXWindowsIDs 全部未测；多窗口活动组、被遮挡的活动窗口未实际出现；单显示器，多显示器未测；规则 A/B 依赖台前调度当前的实现细节（非官方保证）。
+
+## F. 下一步
+1. 用户在终端.app 中运行 ywprobe（只给终端授予辅助功能），并在运行前让 2–3 个窗口留在主舞台（例如先点击目标组，再切到终端运行；终端自身也会加入活动组，可在报告里区分）。
+2. 补齐 AX 匹配、AXWindowsIDs、多窗口/遮挡验证后，再进入 Phase 03（移动/分屏/撤销测试，见下方计划，需单独批准）。
+
+## G. Phase 03 测试计划（待批准）
+1. **单窗口移动/缩放/撤销**：只选 1 个 ACTIVE 且 AX 位置/大小可设置的测试窗口（建议用终端或一个新建的文本编辑窗口）。
+   - 记录原始 frame（AX 与 CG 各一份）、所有窗口的分类快照、左侧条缩略图 bounds。
+   - 通过 AXPosition/AXSize 将其移到保护区右侧（x ≥ 屏幕 minX + 保护宽度）的左半屏。
+   - 立即再次只读探测：检查台前调度分组是否变化（STAGED 集合、缩略图数量与 bounds 不变），左侧条未被遮挡，其他窗口 frame 未变。
+   - 撤销：写回原 frame，复测误差（目标 ≤ 1pt），记录实际误差和应用自身的尺寸约束。
+2. **双窗口左右分屏**：活动组 2 个窗口，可用区 = visibleFrame 去掉左侧保护宽度与间距，左右各一半；同样做前后快照、分组/条/其他窗口不变检查、一键撤销与误差测量。
+3. **多显示器（接 27/34 英寸屏后）**：鼠标在 A 屏执行时，B 屏所有窗口 frame 必须不变；不同缩放比例下检查坐标换算。
+4. 失败即停：任何一步若发现分组被改变、收纳窗口被唤醒或撤销误差过大，立即撤销并停止测试，记录现象。

@@ -1,0 +1,80 @@
+== ywprobe list (READ-ONLY) 2026-11-27T01:23:52+08:00
+OS: Version 26.4 (Build 25E246)
+AXIsProcessTrusted: false   ScreenCaptureAccess(preflight): false   AXWindowsIDs enhancement: on
+Process: ywprobe pid=56814 ppid=56802 path=.build/debug/ywprobe
+Config: config/ywindow.json
+Stage Manager prefs: AppWindowGroupingBehavior=1 AutoHide=0 GloballyEnabled=1 HideDesktop=1 StageManagerHideWidgets=0 StandardHideWidgets=0 dock.orientation=nil(bottom)
+Frontmost app: Grok Bot
+Mouse: cocoa(635,375) cg(635,607) -> screen 0
+
+-- Screens
+[0] Built-in Retina Display id=1 scale=2.0 main=true mouse=true
+     cocoa frame=(0,0 1512x982) visible=(0,65 1512x884)
+     cg bounds=(0,0 1512x982) cgVisible=(0,33 1512x884)
+
+-- Left strip: measured=(-6,216 138x604)  inset=140pt [measured (WindowManager on-screen windows) + margin]  ruleB edge x=132
+-- WindowManager on-screen windows:
+  #2991 z=20 (-6,282 64x64)
+  #987 z=21 (16,216 116x126)
+  #3648 z=23 (-6,451 64x64)
+  #1478 z=24 (16,354 116x140)
+  #2777 z=26 (-6,591 64x64)
+  #983 z=27 (32,527 92x100)
+  #1988 z=29 (16,520 94x114)
+  #3627 z=31 (-6,756 64x64)
+  #984 z=32 (16,648 103x151)
+
+-- WindowManager AX tree: 0 nodes; AXWindowsIDs raw=[]
+-- AXWindowsIDs -> CG mapping
+
+-- CG on-screen layer 0 (front to back)
+  z=19 #3578 Grok Bot             pid=55429 (236,47 1040x760)
+  z=20 #2991 WindowManager        pid=452 (-6,282 64x64)
+  z=21 #987 WindowManager        pid=452 (16,216 116x126)
+  z=22 #2980 天气                   pid=52921 (16,216 116x126)
+  z=23 #3648 WindowManager        pid=452 (-6,451 64x64)
+  z=24 #1478 WindowManager        pid=452 (16,354 116x140)
+  z=25 #459 ChatGPT              pid=28445 (16,354 116x140)
+  z=26 #2777 WindowManager        pid=452 (-6,591 64x64)
+  z=27 #983 WindowManager        pid=452 (32,527 92x100)
+  z=28 #2739 访达                   pid=498 (32,527 92x100)
+  z=29 #1988 WindowManager        pid=452 (16,520 94x114)
+  z=30 #672 访达                   pid=498 (16,520 94x114)
+  z=31 #3627 WindowManager        pid=452 (-6,756 64x64)
+  z=32 #984 WindowManager        pid=452 (16,648 103x151)
+  z=33 #3479 Muse                 pid=53669 (16,648 103x151)
+
+-- AX windows (0) — AX NOT trusted: AX windows, settable checks and WindowManager AX tree/AXWindowsIDs NOT tested. CG-only classification.
+   match stats: ambiguous=0 cgClaimedByMultipleAX=0 matched=0 unmatched=0
+
+-- CLASSIFICATION (regular apps, layer 0; IGNORED rows omitted, see JSON)
+CLASS        WID    OWNER           TITLE                     SCR BOUNDS(cg)            A B IDs AX occ        REASON
+ACTIVE       3578   Grok Bot        nil                       0   (236,47 1040x760)     n n -   -        0%   on-screen layer0 on mouse screen, not in strip [CG-only; needs AX to move]
+HIDDEN_APP   3043   Gemini          nil                       0   (0,482 500x500)       n n -   -        -    NSRunningApplication.isHidden
+OFF_SCREEN   166    Arc             nil                       0   (0,33 1512x949)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   83     Clash-Neo       nil                       -   (-197,375 181x145)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   113    Clash-Neo       nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   238    Downie → Music  nil                       0   (516,155 480x392)     n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   3580   Grok Bot        nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   3207   Muse            nil                       0   (16,651 103x152)      n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   906    Tailscale       nil                       -   (-167,399 151x97)     n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   156    备忘录             nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   149    备忘录             nil                       -   (-208,375 192x145)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   2982   天气              nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   409    夸克              nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   201    夸克              nil                       0   (306,97 900x620)      n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   146    夸克              nil                       0   (236,81 1040x680)     n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   117    夸克              nil                       0   (536,33 976x749)      n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   1763   日历              nil                       -   (-170,375 154x145)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   1630   系统设置            nil                       -   (-138,375 122x145)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   2637   终端              nil                       0   (1040,363 260x251)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   2636   终端              nil                       0   (1040,378 260x251)    n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   1258   终端              nil                       0   (0,482 500x500)       n n -   -        -    not in CG on-screen list (shelved / other Space / internal)
+STAGED       459    ChatGPT         nil                       0   (16,354 116x140)      Y Y -   -        100% A: bounds == WindowManager thumbnail + B: inside left strip
+STAGED       3479   Muse            nil                       0   (16,648 103x151)      Y Y -   -        100% A: bounds == WindowManager thumbnail + B: inside left strip
+STAGED       2980   天气              nil                       0   (16,216 116x126)      Y Y -   -        100% A: bounds == WindowManager thumbnail + B: inside left strip
+STAGED       2739   访达              nil                       0   (32,527 92x100)       Y Y -   -        100% A: bounds == WindowManager thumbnail + B: inside left strip
+STAGED       672    访达              nil                       0   (16,520 94x114)       Y Y -   -        100% A: bounds == WindowManager thumbnail + B: inside left strip
+IGNORED rows: 73
+Counts: ACTIVE=1 HIDDEN_APP=1 IGNORED=73 OFF_SCREEN=19 STAGED=5
+CG rules vs AXWindowsIDs (on-screen, non-ignored): not available
