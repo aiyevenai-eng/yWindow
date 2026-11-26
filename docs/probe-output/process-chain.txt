@@ -1,0 +1,2 @@
+ywprobe -> /bin/zsh -> Grok Bot Helper (/Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app) -> Grok Bot (/Applications/Grok Bot.app, pid 50572, ppid 1)
+probe run: pid=54867 ppid=54855

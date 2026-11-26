@@ -1,0 +1,162 @@
+== ywprobe list (READ-ONLY) 2026-11-27T01:05:04+08:00
+OS: Version 26.4 (Build 25E246)
+AXIsProcessTrusted: false   ScreenCaptureAccess(preflight): false
+Process: ywprobe pid=54867 ppid=54855 path=.build/debug/ywprobe
+Stage Manager prefs: AppWindowGroupingBehavior=1 AutoHide=0 GloballyEnabled=1 HideDesktop=1 StageManagerHideWidgets=0 StandardHideWidgets=0 dock.orientation=nil(bottom)
+Frontmost app: Grok Bot
+Mouse: cocoa(730,334) cg(730,648) -> screen 0
+
+-- Screens
+[0] Built-in Retina Display id=1 scale=2.0 main=true mouse=true
+     cocoa frame=(0,0 1512x982) visible=(0,70 1512x879)
+     cg bounds=(0,0 1512x982) cgVisible=(0,33 1512x879)
+
+-- WindowManager / Dock windows (CG, all)  strip estimate on mouse screen: (-6,212 138x612)
+  #3536 WindowManager  L=0 onscreen=true a=1.0 (-6,443 64x64) name=nil
+  #3520 WindowManager  L=0 onscreen=true a=1.0 (-6,760 64x64) name=nil
+  #2777 WindowManager  L=0 onscreen=true a=1.0 (-6,583 64x64) name=nil
+  #2525 WindowManager  L=0 onscreen=false a=1.0 (585,57 901x829) name=nil
+  #2490 WindowManager  L=0 onscreen=false a=1.0 (575,102 615x764) name=nil
+  #2313 WindowManager  L=0 onscreen=false a=1.0 (-102,415 64x64) name=nil
+  #2088 WindowManager  L=0 onscreen=false a=1.0 (-102,415 64x64) name=nil
+  #1767 WindowManager  L=0 onscreen=false a=1.0 (573,105 612x762) name=nil
+  #2555 WindowManager  L=0 onscreen=false a=1.0 (824,128 683x758) name=nil
+  #1635 WindowManager  L=0 onscreen=false a=1.0 (585,59 901x829) name=nil
+  #1632 WindowManager  L=0 onscreen=false a=1.0 (-138,375 122x145) name=nil
+  #1478 WindowManager  L=0 onscreen=true a=1.0 (16,350 103x136) name=nil
+  #1017 WindowManager  L=0 onscreen=false a=1.0 (-102,415 64x64) name=nil
+  #1001 WindowManager  L=0 onscreen=false a=1.0 (-197,375 181x145) name=nil
+  #985 WindowManager  L=0 onscreen=false a=1.0 (-170,375 154x145) name=nil
+  #1217 WindowManager  L=0 onscreen=false a=1.0 (-208,375 192x145) name=nil
+  #2991 WindowManager  L=0 onscreen=true a=1.0 (-6,278 64x64) name=nil
+  #987 WindowManager  L=0 onscreen=true a=1.0 (16,212 116x126) name=nil
+  #986 WindowManager  L=0 onscreen=false a=1.0 (-167,399 151x97) name=nil
+  #984 WindowManager  L=0 onscreen=true a=1.0 (16,641 96x162) name=nil
+  #983 WindowManager  L=0 onscreen=true a=1.0 (32,519 92x100) name=nil
+  #982 WindowManager  L=0 onscreen=false a=1.0 (235,47 1037x759) name=nil
+  #1633 WindowManager  L=0 onscreen=false a=1.0 (-102,415 64x64) name=nil
+  #2025 WindowManager  L=0 onscreen=false a=1.0 (-102,415 64x64) name=nil
+  #1988 WindowManager  L=0 onscreen=true a=1.0 (16,513 94x113) name=nil
+
+-- Stage Manager strip AX tree (com.apple.WindowManager): 0 nodes, staged IDs=[]
+
+-- CG on-screen windows, layer 0 (total on-screen 39, all 270)
+  #2795 Grok Bot             pid=50572 a=1.0 (236,47 1040x760) name=nil
+  #2991 WindowManager        pid=452 a=1.0 (-6,278 64x64) name=nil
+  #987 WindowManager        pid=452 a=1.0 (16,212 116x126) name=nil
+  #2980 天气                   pid=52921 a=1.0 (16,212 116x126) name=nil
+  #3536 WindowManager        pid=452 a=1.0 (-6,443 64x64) name=nil
+  #1478 WindowManager        pid=452 a=1.0 (16,350 103x136) name=nil
+  #3479 Muse                 pid=53669 a=1.0 (16,350 103x136) name=nil
+  #2777 WindowManager        pid=452 a=1.0 (-6,583 64x64) name=nil
+  #983 WindowManager        pid=452 a=1.0 (32,519 92x100) name=nil
+  #2739 访达                   pid=498 a=1.0 (32,519 92x100) name=nil
+  #1988 WindowManager        pid=452 a=1.0 (16,513 94x113) name=nil
+  #672 访达                   pid=498 a=1.0 (16,513 94x113) name=nil
+  #3520 WindowManager        pid=452 a=1.0 (-6,760 64x64) name=nil
+  #984 WindowManager        pid=452 a=1.0 (16,641 96x162) name=nil
+  #459 ChatGPT              pid=28445 a=1.0 (16,641 96x162) name=nil
+
+-- AX windows (0) — AX NOT trusted: AX window enumeration and Stage Manager strip AX tree skipped. Classification below relies on CoreGraphics only.
+
+-- CLASSIFICATION (regular apps, layer 0)
+CLASS        WID    OWNER               TITLE                       SCR BOUNDS(cg)              REASON
+ACTIVE       2795   Grok Bot            nil                         0   (236,47 1040x760)       layer0, on-screen, on mouse screen
+HIDDEN_APP   3043   Gemini              nil                         0   (0,482 500x500)         NSRunningApplication.isHidden
+OFF_SCREEN   166    Arc                 nil                         0   (0,33 1512x949)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   83     Clash-Neo           nil                         -   (-197,375 181x145)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   113    Clash-Neo           nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   238    Downie → Music      nil                         0   (516,155 480x392)       not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   2916   Grok Bot            nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   3207   Muse                nil                         0   (16,651 103x152)        not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   906    Tailscale           nil                         -   (-167,399 151x97)       not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   156    备忘录                 nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   149    备忘录                 nil                         -   (-208,375 192x145)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   2982   天气                  nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   409    夸克                  nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   201    夸克                  nil                         0   (306,97 900x620)        not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   146    夸克                  nil                         0   (236,81 1040x680)       not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   117    夸克                  nil                         0   (536,33 976x749)        not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   1763   日历                  nil                         -   (-170,375 154x145)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   1630   系统设置                nil                         -   (-138,375 122x145)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   2637   终端                  nil                         0   (1040,363 260x251)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   2636   终端                  nil                         0   (1040,378 260x251)      not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+OFF_SCREEN   1258   终端                  nil                         0   (0,482 500x500)         not in CG on-screen list (shelved / other Space / internal); undecidable without AX
+STAGED?      459    ChatGPT             nil                         0   (16,641 96x162)         on-screen but entirely inside estimated left strip
+STAGED?      3479   Muse                nil                         0   (16,350 103x136)        on-screen but entirely inside estimated left strip
+STAGED?      2980   天气                  nil                         0   (16,212 116x126)        on-screen but entirely inside estimated left strip
+STAGED?      2739   访达                  nil                         0   (32,519 92x100)         on-screen but entirely inside estimated left strip
+STAGED?      672    访达                  nil                         0   (16,513 94x113)         on-screen but entirely inside estimated left strip
+UNKNOWN      1561   Antigravity         nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1560   Antigravity         nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1559   Antigravity         nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1558   Antigravity         nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      178    Arc                 nil                         0   (0,33 1512x32)          tiny window (<80x60), helper/utility; skip
+UNKNOWN      165    Arc                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      164    Arc                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      163    Arc                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      162    Arc                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      457    ChatGPT             nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      456    ChatGPT             nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      455    ChatGPT             nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      454    ChatGPT             nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      77     Clash-Neo           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      76     Clash-Neo           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      75     Clash-Neo           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      70     Clash-Neo           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2934   Cursor              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2944   Cursor              nil                         0   (0,482 64x64)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2933   Cursor              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2932   Cursor              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2931   Cursor              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      206    Downie → Music      nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      205    Downie → Music      nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      211    Downie → Music      nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      210    Downie → Music      nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3048   Gemini              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3045   Gemini              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3047   Gemini              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3046   Gemini              nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2799   Grok Bot            nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2798   Grok Bot            nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2797   Grok Bot            nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2796   Grok Bot            nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3211   Muse                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3210   Muse                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3213   Muse                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      3212   Muse                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      910    Tailscale           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      909    Tailscale           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      908    Tailscale           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      907    Tailscale           nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      160    备忘录                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      159    备忘录                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      158    备忘录                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      157    备忘录                 nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2978   天气                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2976   天气                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2975   天气                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      2977   天气                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      131    夸克                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      130    夸克                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      129    夸克                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      128    夸克                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      119    夸克                  nil                         0   (0,0 1x1)               tiny window (<80x60), helper/utility; skip
+UNKNOWN      118    夸克                  nil                         0   (0,0 1x1)               tiny window (<80x60), helper/utility; skip
+UNKNOWN      1762   日历                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1761   日历                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1760   日历                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1759   日历                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1627   系统设置                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1629   系统设置                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1628   系统设置                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1626   系统设置                nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1255   终端                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1254   终端                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1253   终端                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      1252   终端                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      670    访达                  nil                         0   (0,482 64x64)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      48     访达                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      45     访达                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      43     访达                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
+UNKNOWN      41     访达                  nil                         0   (0,0 1512x33)           tiny window (<80x60), helper/utility; skip
