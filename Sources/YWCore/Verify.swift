@@ -61,6 +61,13 @@ public enum Verifier {
         return v
     }
 
+    /// After an automatic rollback, the whole observable state must equal the pre-write state again:
+    /// same strip, staged set, AXWindowsIDs groups, active set, and every window (INCLUDING the written one) at its pre-write bounds.
+    /// Any violation means the rollback is not complete and must be reported (never claimed as restored).
+    public static func rollbackResidue(pre: StateSummary, post: StateSummary, boundsTol: Double = 1) -> [Violation] {
+        compare(before: pre, after: post, expectedChanged: [], boundsTol: boundsTol)
+    }
+
     public static func overlapping(_ rects: [YRect]) -> [(Int, Int)] {
         var out: [(Int, Int)] = []
         for i in rects.indices { for j in rects.indices where j > i { if let x = rects[i].intersection(rects[j]), x.w > 0.5, x.h > 0.5 { out.append((i, j)) } } }

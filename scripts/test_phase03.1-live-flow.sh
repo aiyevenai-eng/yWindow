@@ -258,6 +258,41 @@ _uc="${_counts#* }"
 [ "${_uc}" = "0" ]
 check $? "restore-incomplete did not continue with undo after the stop (undo=${_uc})"
 
+# 8) Stability wait scenarios (fixtures from live run 20261127-220920)
+stab_case() {
+  # stab_case <scenario> <expect_rc_zero:0|1> <must_grep> <desc>
+  _sc="$1"; _zero="$2"; _pat="$3"; _desc="$4"
+  _d="docs/probe-output/sim-${_sc}"
+  rm -rf "${_d}"; mkdir -p "${_d}"
+  export YW_FAKE_SCENARIO="${_sc}"
+  export YW_FAKE_STATE="$(pwd)/${_d}/state.json"
+  export YW_FAKE_LOG="$(pwd)/${_d}/calls.json"
+  export YW_PROBE="${ROOT}/${STUB}"
+  set +e
+  bash "${SCRIPT}" --simulate --answer YES > "${_d}/stdout.txt" 2>&1
+  _rc=$?
+  set -e
+  if [ "${_zero}" = "0" ]; then [ "${_rc}" -eq 0 ]; else [ "${_rc}" -ne 0 ]; fi
+  check $? "${_sc}: exit ${_rc} — ${_desc}"
+  grep -q "${_pat}" "${_d}/stdout.txt"
+  check $? "${_sc}: output contains [${_pat}]"
+  _counts="$(apply_count "${_d}/calls.json")"
+  _ac="${_counts% *}"; _uc="${_counts#* }"
+  if [ "${_zero}" = "0" ]; then
+    [ "${_ac}" = "3" ] && [ "${_uc}" = "3" ]
+    check $? "${_sc}: three apply/undo cycles (apply=${_ac} undo=${_uc})"
+  else
+    [ "${_ac}" = "1" ] && [ "${_uc}" = "0" ]
+    check $? "${_sc}: stopped after first apply, no further writes (apply=${_ac} undo=${_uc})"
+  fi
+}
+stab_case transient-converge 0 "stability: reached" "transient AX/CG mismatch converges -> success"
+stab_case never-converge 1 "axCgNotConverged" "never converges -> rolled back + stop"
+stab_case size-clamped 1 "sizeClamped" "clamped size reported, rolled back + stop"
+stab_case rollback-incomplete 1 "ROLLBACK INCOMPLETE" "rollback incomplete surfaced + manual step"
+grep -q "stability: notConverged after 23 read" docs/probe-output/sim-never-converge/stdout.txt
+check $? "never-converge: bounded poll count logged"
+
 # 7) --answer without --simulate must be refused (does not start a live write)
 set +e
 bash "${SCRIPT}" --answer YES > /tmp/yw-answer-only.txt 2>&1

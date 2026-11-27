@@ -202,9 +202,47 @@ def cmd_move_test(args, st, scenario):
             print("APPLY OUTCOME: RESTORE INCOMPLETE")
             print("RESTORE INCOMPLETE: post-check failed and rollback did not fully restore.")
             return 1
+        # Phase 03.1 stability-wait scenarios (readings from live run 20261127-220920)
+        LAG = "AX (194.0,41.0 651.0x870.0) CG (194.0,41.0 651.0x634.0) MISMATCH"
+        OK = "AX (194.0,41.0 651.0x870.0) CG (194.0,41.0 651.0x870.0) agree"
+        ORIG_OK = "AX (143.0,284.0 586.0x488.0) CG (143.0,284.0 586.0x488.0) agree"
+        if scenario in ("never-converge", "size-clamped", "rollback-incomplete"):
+            st["apply_count"] = st.get("apply_count", 0) + 1
+            save_state(st)
+            out = ["MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo",
+                   "  · wrote 文本编辑 #%s: target (194.0,41.0 651.0x870.0) AX read-back (immediate) (194.0,41.0 651.0x870.0)" % TE_ID]
+            if scenario == "size-clamped":
+                out += ["  · post-write #%s poll 1 t+5ms %s" % (TE_ID, LAG),
+                        "  · post-write #%s poll 2 t+70ms AX (194.0,41.0 651.0x634.0) CG (194.0,41.0 651.0x634.0) agree" % TE_ID,
+                        "  · post-write #%s poll 3 t+135ms AX (194.0,41.0 651.0x634.0) CG (194.0,41.0 651.0x634.0) agree" % TE_ID,
+                        "  · post-write #%s stability: sizeClamped after 3 read(s), 135 ms" % TE_ID,
+                        "  · STOP: sizeClamped: window %s settled at (194.0,41.0 651.0x634.0) (AX==CG) but target is (194.0,41.0 651.0x870.0)" % TE_ID]
+                why = "sizeClamped"
+            else:
+                out += ["  · post-write #%s poll %d t+%dms %s" % (TE_ID, i + 1, 5 + 65 * i, LAG) for i in range(23)]
+                out += ["  · post-write #%s stability: notConverged after 23 read(s), 1435 ms" % TE_ID,
+                        "  · STOP: axCgNotConverged: window %s AX (194.0,41.0 651.0x870.0) vs CG (194.0,41.0 651.0x634.0) after 23 reads / 1435 ms" % TE_ID]
+                why = "axCgNotConverged"
+            out.append("  · rollback write #%s: AX read-back (immediate) (143.0,284.0 586.0x488.0)" % TE_ID)
+            if scenario == "rollback-incomplete":
+                out += ["  · rollback #%s poll 1 t+5ms AX (143.0,284.0 586.0x488.0) CG (194.0,41.0 651.0x634.0) MISMATCH" % TE_ID,
+                        "  · ROLLBACK MISMATCH #%s: notConverged vs (143.0,284.0 586.0x488.0)" % TE_ID,
+                        "APPLY OUTCOME: ROLLBACK INCOMPLETE (%s) — see entries / post-rollback residue" % why]
+            else:
+                out += ["  · rollback #%s poll 1 t+5ms %s" % (TE_ID, ORIG_OK), "  · rollback #%s poll 2 t+70ms %s" % (TE_ID, ORIG_OK),
+                        "  · rolled back #%s to (143.0,284.0 586.0x488.0) (AX==CG, stable)" % TE_ID,
+                        "  · post-rollback check: state matches pre-write snapshot (strip, staged, groups, all window bounds)",
+                        "APPLY OUTCOME: rolled back (%s)" % why]
+            print("\n".join(out))
+            return 1
         st["phase"] = "applied"
         st["apply_count"] = st.get("apply_count", 0) + 1
         save_state(st)
+        if scenario == "transient-converge":
+            print("  · post-write #%s poll 1 t+5ms %s" % (TE_ID, LAG))
+            print("  · post-write #%s poll 2 t+70ms %s" % (TE_ID, OK))
+            print("  · post-write #%s poll 3 t+135ms %s" % (TE_ID, OK))
+            print("  · post-write #%s stability: reached after 3 read(s), 135 ms" % TE_ID)
         return print_move_test(st, args, scenario)
     return print_move_test(st, args, scenario)
 

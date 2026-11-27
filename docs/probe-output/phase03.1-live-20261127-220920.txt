@@ -1,0 +1,302 @@
+============================================================
+yWindow Phase 03.1  单窗口真实移动 / 缩放 / 撤销测试
+开始时间: 2026-11-27 22:09:20 CST
+工作目录: /Users/wuyelin/Projects/yWindow
+日志文件: docs/probe-output/phase03.1-live-20261127-220920.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-220920.d
+============================================================
+2026-11-27 22:09:20 CST ywprobe: ./.build/debug/ywprobe  (11月 27 11:55 ./.build/debug/ywprobe)
+
+2026-11-27 22:09:20 CST 第一轮只读探测（先看当前舞台是否已有空白文本编辑窗口；
+          此时还不主动激活已在运行的 TextEdit，以免切换台前调度分组）
+2026-11-27 22:09:21 CST list --json exit=0  (docs/probe-output/phase03.1-live-20261127-220920.d/00-initial-list.json)
+
+----- 2026-11-27 22:09:21 CST READ-ONLY: ./.build/debug/ywprobe move-test -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-220920.d/00-initial-move-test.txt
+== ywprobe move-test
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:21.418+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (712,760)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[4369], [459, 1630], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=20 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=21 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=22 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=23 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=24 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=25 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4369 z=28 Grok Bot "" cg=(16.0,173.0 115.0x148.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #459 z=32 ChatGPT "" cg=(16.0,356.0 114.0x136.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=34 系统设置 "" cg=(102.0,331.0 76.0x144.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=37 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=40 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #5644 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30"
+       original (414.0,238.0 860.0x535.0)
+       target   (194.0,41.0 651.0x870.0)
+  note: no --cg-id given: picked the frontmost eligible window (5644); --apply requires an explicit --cg-id
+DRY-RUN OK: no window was modified.
+{"status": "ok", "id": 4988, "message": ""}
+2026-11-27 22:09:21 CST 初探状态: ok
+
+2026-11-27 22:09:21 CST 已识别文本编辑 CG Window ID = 4988  (app=文本编辑)
+2026-11-27 22:09:21 CST 用真实 ID 再做一次只读 move-test（现场重测条宽并计算左半目标，不硬编码旧坐标）
+
+----- 2026-11-27 22:09:22 CST READ-ONLY: ./.build/debug/ywprobe move-test --cg-id 4988 -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-220920.d/02-move-test-id.txt
+== ywprobe move-test --cg-id 4988
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:22.832+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (660,701)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[4369], [459, 1630], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4369 z=27 Grok Bot "" cg=(16.0,173.0 115.0x148.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #459 z=31 ChatGPT "" cg=(16.0,356.0 114.0x136.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=33 系统设置 "" cg=(102.0,331.0 76.0x144.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=36 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #4988 文本编辑 "未命名2"
+       original (143.0,284.0 586.0x488.0)
+       target   (194.0,41.0 651.0x870.0)
+DRY-RUN OK: no window was modified.
+{"status": "ok", "id": 4988, "message": ""}
+
+==================== 测试计划（只读，尚未写入） ====================
+辅助功能 AXIsProcessTrusted: True
+台前调度: enabled=True  autoHide=False
+本轮实测保护宽度: 186.0pt  [measured + margin(8)]  条右缘: 178.0
+条区域: (-6.0,173.0 184.0x690.0)
+本轮计算的可用区: (194.0,41.0 1310.0x870.0)
+布局参数: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+MODE: DRY-RUN (no window will be modified)
+
+探测到的文本编辑窗口:
+  #4988  文本编辑  “未命名2”  cg=(143.0,284.0 586.0x488.0)  ax=(143.0,284.0 586.0x488.0)
+       A=False B=False IDs=False axMatch=1  -> eligible  <-- 候选
+
+选定目标: 文本编辑  CG Window ID = 4988
+  标题: “未命名2”
+  当前帧 (cg): (143.0,284.0 586.0x488.0)
+  当前帧 (ax): (143.0,284.0 586.0x488.0)
+  计划原帧: (143.0,284.0 586.0x488.0)
+  计划目标（本轮按当前鼠标所在屏、条宽、padding、gap 现场计算，非硬编码）:
+            (194.0,41.0 651.0x870.0)
+
+五项写入条件（外加不得为 STAGED）:
+  1. ACTIVE CG 窗口（非规则 A/B 收纳）: 通过
+  2. pid+bounds ±2pt 唯一 AX 匹配 (axMatch=1): 通过
+  3. 不在 AXWindowsIDs 中: 通过  (IDs=False)
+  4. 标准窗口 / 非最小化 / 非全屏: 通过
+  5. AXPosition 与 AXSize 可设置: 通过
+  综合判定: eligible   eligible=True   all_pass=True
+
+其他窗口（Grok Bot、终端等）只观察、不操作:
+  #5644  终端  “yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30”  cg=(414.0,238.0 860.0x535.0)  -> eligible
+  #4924  终端  “yWindow — -zsh — 120×30”  cg=(322.0,243.0 860.0x499.0)  -> eligible
+  #4094  终端  “wuyelin — run-ax-probe.sh — 120×30”  cg=(293.0,214.0 860.0x499.0)  -> eligible
+  #4054  终端  “wuyelin — yw-prompt.command — 120×30”  cg=(264.0,185.0 860.0x499.0)  -> eligible
+  #4047  终端  “wuyelin — yw-diag.command — 120×30”  cg=(235.0,156.0 860.0x499.0)  -> eligible
+  #4369  Grok Bot  “”  cg=(16.0,173.0 115.0x148.0)  -> C1: staged (rule AB)
+  #459  ChatGPT  “”  cg=(16.0,356.0 114.0x136.0)  -> C1: staged (rule AB)
+  #1630  系统设置  “”  cg=(102.0,331.0 76.0x144.0)  -> C1: staged (rule AB)
+  #83  Clash-Neo  “”  cg=(16.0,518.0 118.0x149.0)  -> C1: staged (rule AB)
+  #4190  Cursor  “”  cg=(16.0,674.0 126.0x168.0)  -> C1: staged (rule AB)
+====================================================================
+
+2026-11-27 22:09:23 CST 已用真实 CG ID 4988 完成定向 dry-run。展示的原帧/目标帧只属于该文本编辑窗口。
+2026-11-27 22:09:23 CST 检查文本编辑文档内容是否为空（不凭标题判断），标题仅用于匹配文档: [未命名2]
+{"matched": true, "isBlank": true, "characterCount": 0, "strippedLength": 0, "reason": "empty-or-whitespace"}
+{
+  "matched": true,
+  "isBlank": true,
+  "characterCount": 0,
+  "strippedLength": 0,
+  "reason": "empty-or-whitespace"
+}2026-11-27 22:09:23 CST 文档内容检查通过：空白（或仅空白字符）。
+
+其他窗口仅观察，不会被当作写入目标。
+容差（写在日志里备查）：
+  - 撤销后相对 original 的位置/尺寸最大误差必须 ≤ 1pt，否则立即停止
+  - 写入后目标窗相对计划 target 的最大误差期望 ≤ 1pt（尺寸若受应用约束将记录并停止继续循环）
+  - 左侧条区域各分量及右缘容差 ≤ 2pt
+  - 其他窗口帧容差 ≤ 1pt；不得出现意外的 STAGED/ACTIVE 翻转或身份变化
+  - 若身份不一致、活动组切换、其他窗口被影响或 RESTORE INCOMPLETE：立即停止，不再尝试写入
+
+确认后将在本终端自动执行最多 3 轮：
+  ./.build/debug/ywprobe move-test --apply --cg-id 4988 --confirm
+  ./.build/debug/ywprobe undo --apply --confirm
+  ./.build/debug/ywprobe verify --record last
+
+请核对本轮现场计算的目标，不要沿用旧报告里的坐标：
+  ID=4988   原帧 (143.0,284.0 586.0x488.0)
+  目标     (194.0,41.0 651.0x870.0)
+
+若同意开始对「文本编辑 #4988」执行真实移动/缩放/撤销，请输入 YES 后回车。
+输入其他任何内容，或按 Ctrl-C，将取消并且不会写入。
+请输入 YES: 您输入了: [YES]
+
+2026-11-27 22:09:35 CST 已收到 YES。在任何真实写入之前，再次验证目标身份、安全条件与文档内容。
+2026-11-27 22:09:35 CST 写入前再验证身份与安全条件（tag=post-yes id=4988）…
+
+----- 2026-11-27 22:09:36 CST READ-ONLY: ./.build/debug/ywprobe move-test --cg-id 4988 -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-220920.d/post-yes-move-test.txt
+== ywprobe move-test --cg-id 4988
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:36.499+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (565,745)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[459, 1630], [4369], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=28 ChatGPT "" cg=(16.0,198.0 114.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=30 系统设置 "" cg=(102.0,173.0 76.0x155.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=33 Grok Bot "" cg=(16.0,363.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=36 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #4988 文本编辑 "未命名2"
+       original (143.0,284.0 586.0x488.0)
+       target   (194.0,41.0 651.0x870.0)
+DRY-RUN OK: no window was modified.
+{"status": "ok", "id": 4988, "message": ""}
+  reverify: status=ok app=文本编辑 id=4988 all_pass=true reason=eligible
+2026-11-27 22:09:36 CST 检查文本编辑文档内容是否为空（不凭标题判断），标题仅用于匹配文档: [未命名2]
+{"matched": true, "isBlank": true, "characterCount": 0, "strippedLength": 0, "reason": "empty-or-whitespace"}
+{
+  "matched": true,
+  "isBlank": true,
+  "characterCount": 0,
+  "strippedLength": 0,
+  "reason": "empty-or-whitespace"
+}2026-11-27 22:09:36 CST 文档内容检查通过：空白（或仅空白字符）。
+2026-11-27 22:09:37 CST 再验证通过。本轮现场目标: #4988  (143.0,284.0 586.0x488.0)  ->  (194.0,41.0 651.0x870.0)
+2026-11-27 22:09:37 CST 开始最多 3 轮真实测试（目标仅限文本编辑 #4988）。
+
+==================== 第 1 / 3 轮  2026-11-27 22:09:37 CST ====================
+2026-11-27 22:09:37 CST 采集写前快照…
+
+----- 2026-11-27 22:09:37 CST READ-ONLY: ./.build/debug/ywprobe move-test --cg-id 4988 -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-220920.d/c1-before-move-test.txt
+== ywprobe move-test --cg-id 4988
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:37.999+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (696,694)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[459, 1630], [4369], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=28 ChatGPT "" cg=(16.0,198.0 114.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=30 系统设置 "" cg=(102.0,173.0 76.0x155.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=33 Grok Bot "" cg=(16.0,363.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=36 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #4988 文本编辑 "未命名2"
+       original (143.0,284.0 586.0x488.0)
+       target   (194.0,41.0 651.0x870.0)
+DRY-RUN OK: no window was modified.
+2026-11-27 22:09:38 CST before verify --save 已写入 docs/probe-output/phase03.1-live-20261127-220920.d/c1-before.json
+== ywprobe verify --save docs/probe-output/phase03.1-live-20261127-220920.d/c1-before.json
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:38.357+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (696,694)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[459, 1630], [4369], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=28 ChatGPT "" cg=(16.0,198.0 114.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=30 系统设置 "" cg=(102.0,173.0 76.0x155.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=33 Grok Bot "" cg=(16.0,363.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=36 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+summary saved to docs/probe-output/phase03.1-live-20261127-220920.d/c1-before.json
+{"status": "ok", "id": 4988, "message": ""}
+2026-11-27 22:09:38 CST 本轮写前状态: status=ok all_pass=true
+2026-11-27 22:09:38 CST 检查文本编辑文档内容是否为空（不凭标题判断），标题仅用于匹配文档: [未命名2]
+{"matched": true, "isBlank": true, "characterCount": 0, "strippedLength": 0, "reason": "empty-or-whitespace"}
+{
+  "matched": true,
+  "isBlank": true,
+  "characterCount": 0,
+  "strippedLength": 0,
+  "reason": "empty-or-whitespace"
+}2026-11-27 22:09:39 CST 文档内容检查通过：空白（或仅空白字符）。
+2026-11-27 22:09:39 CST 本轮计划: #4988  (143.0,284.0 586.0x488.0)  ->  (194.0,41.0 651.0x870.0)
+
+2026-11-27 22:09:39 CST APPLY: ./.build/debug/ywprobe move-test --apply --cg-id 4988 --confirm
+apply exit=1
+== ywprobe move-test --apply --cg-id 4988 --confirm
+MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:09:39.496+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (696,694)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[459, 1630], [4369], [83], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5644 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(414.0,238.0 860.0x535.0) ax=(414.0,238.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=28 ChatGPT "" cg=(16.0,198.0 114.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=30 系统设置 "" cg=(102.0,173.0 76.0x155.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=33 Grok Bot "" cg=(16.0,363.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=36 Clash-Neo "" cg=(16.0,518.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,674.0 126.0x168.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #4988 文本编辑 "未命名2"
+       original (143.0,284.0 586.0x488.0)
+       target   (194.0,41.0 651.0x870.0)
+  · original frames persisted to /Users/wuyelin/Library/Application Support/yWindow/undo/20261127-220939-497.json
+  · wrote 文本编辑 #4988: target (194.0,41.0 651.0x870.0) actual (194.0,41.0 651.0x870.0)
+  · STOP: post-verify: [axCgMismatch] window 4988 AX (194.0,41.0 651.0x870.0) vs CG (194.0,41.0 651.0x634.0)
+  · rolled back #4988 to (143.0,284.0 586.0x488.0)
+APPLY OUTCOME: rolled back (post-verify: [axCgMismatch] window 4988 AX (194.0,41.0 651.0x870.0) vs CG (194.0,41.0 651.0x634.0))
+  #4988 文本编辑: rolledBack original (143.0,284.0 586.0x488.0) target (194.0,41.0 651.0x870.0) actual (194.0,41.0 651.0x870.0) 
+undo record: /Users/wuyelin/Library/Application Support/yWindow/undo/20261127-220939-497.json
+  undo with: .build/debug/ywprobe undo --id 20261127-220939-497 --apply --confirm
+
+【停止】2026-11-27 22:09:39 CST  第 1 轮 move-test --apply 退出码 1。已停止，不再尝试写入。
+未继续执行任何进一步的 --apply。系统保持当前状态。
+完整日志: docs/probe-output/phase03.1-live-20261127-220920.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-220920.d

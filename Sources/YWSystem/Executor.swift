@@ -87,6 +87,30 @@ public struct ApplyResult {
 public enum Executor {
     static func iso() -> String { let f = ISO8601DateFormatter(); f.timeZone = .current; return f.string(from: Date()) }
 
+    /// Stability-wait parameters used after every real write / rollback / undo (bounded: ≤1.5 s, ≤25 reads).
+    public static var stability = StabilityParams.default
+
+    /// READ-ONLY: CG bounds of one window by id (includes off-screen windows so a vanished window reads as nil, not stale).
+    static func cgBounds(_ id: UInt32) -> YRect? {
+        guard let arr = CGWindowListCopyWindowInfo([.optionIncludingWindow], CGWindowID(id)) as? [[String: Any]],
+              let d = arr.first, let bd = d["kCGWindowBounds"] as? NSDictionary,
+              let r = CGRect(dictionaryRepresentation: bd) else { return nil }
+        return YRect(x: Double(r.origin.x), y: Double(r.origin.y), w: Double(r.size.width), h: Double(r.size.height))
+    }
+
+    /// Bounded read-only poll of AX + CG until they agree and are stable, then compare with `target`.
+    /// Every poll is logged. Never writes.
+    static func settle(_ el: AXUIElement, cgID: UInt32?, target: YRect, label: String, log: (String) -> Void) -> StabilityResult {
+        let start = DispatchTime.now().uptimeNanoseconds
+        let r = StabilityWaiter.wait(target: target, params: stability,
+            read: { FrameReading(ax: AXWindowControl.readFrame(el), cg: cgID.flatMap { cgBounds($0) }) },
+            sleepMs: { usleep(useconds_t($0 * 1000)) },
+            nowMs: { Int((DispatchTime.now().uptimeNanoseconds - start) / 1_000_000) },
+            log: { log("\(label) \($0)") })
+        log("\(label) stability: \(r.verdict.kind) after \(r.polls.count) read(s), \(r.elapsedMs) ms")
+        return r
+    }
+
     /// Apply a plan. Requires AXWriteGate.enabled (set only by `--apply --confirm`).
     public static func apply(_ plan: Plan, store: UndoStore) -> ApplyResult {
         var rec = UndoRecord(id: UndoRecord.newID(), createdAt: iso(), command: plan.command, displayID: plan.snapshot.mouseScreen?.displayID,
@@ -130,17 +154,27 @@ public enum Executor {
         var failure: String? = nil
         for (i, it) in plan.items.enumerated() {
             do {
-                let actual = try AXWindowControl.setFrame(live[i], to: it.target)
-                rec.entries[i].actual = actual
+                let immediate = try AXWindowControl.setFrame(live[i], to: it.target)
+                rec.entries[i].actual = immediate
                 rec.entries[i].status = .written
-                log("wrote \(it.window.facts.app) #\(it.window.facts.cgID ?? 0): target \(it.target) actual \(actual)")
+                log("wrote \(it.window.facts.app) #\(it.window.facts.cgID ?? 0): target \(it.target) AX read-back (immediate) \(immediate)")
                 persist()
-                if abs(actual.x - it.target.x) > 1 || abs(actual.y - it.target.y) > 1 { failure = "position off by >1pt (actual \(actual))" }
-                else if actual.maxDelta(it.target) > 1 {
-                    rec.entries[i].note = "size constrained by app: \(actual) vs target \(it.target)"
-                    let v = Verifier.checkTarget(actual, usable: plan.usable!, screen: ms.frame, stripInset: plan.params!.stripInset)
-                    if !v.isEmpty { failure = "constrained size breaks layout: \(v)" }
+                // Bounded read-only stability wait: judge only once AX and CG agree and are stable.
+                let st = settle(live[i], cgID: it.window.facts.cgID, target: it.target, label: "post-write #\(it.window.facts.cgID ?? 0)", log: log)
+                if let sf = st.verdict.settledFrame { rec.entries[i].actual = sf }
+                switch st.verdict {
+                case .reached: break
+                case .positionOff(let r): failure = "positionOff: settled at \(r), target \(it.target)"
+                case .sizeClamped(let r):
+                    // Conservative decision: a size the app / Stage Manager will not accept is a REAL result,
+                    // reported as sizeClamped and rolled back (never silently accepted as success).
+                    rec.entries[i].note = "sizeClamped: settled \(r) vs target \(it.target)"
+                    failure = "sizeClamped: window \(it.window.facts.cgID ?? 0) settled at \(r) (AX==CG) but target is \(it.target)"
+                case .notConverged(let a, let c):
+                    failure = "axCgNotConverged: window \(it.window.facts.cgID ?? 0) AX \(a.map { "\($0)" } ?? "-") vs CG \(c.map { "\($0)" } ?? "-") after \(st.polls.count) reads / \(st.elapsedMs) ms"
+                case .unreadable: failure = "unreadable: window \(it.window.facts.cgID ?? 0) could not be read back"
                 }
+                persist()
             } catch {
                 rec.entries[i].status = .writeFailed; rec.entries[i].note = "\(error)"
                 failure = "write failed: \(error)"
@@ -161,8 +195,14 @@ public enum Executor {
         }
         if let f = failure {
             rollback(&rec, elements: live)
-            let ok = rec.entries.allSatisfy { $0.status == .rolledBack || $0.status == .pending }
-            rec.outcome = ok ? "rolled back (\(f))" : "ROLLBACK INCOMPLETE (\(f)) — see entries"
+            var ok = rec.entries.allSatisfy { $0.status == .rolledBack || $0.status == .pending }
+            // Rollback completeness: whole observable state must match the pre-write snapshot again.
+            let s4 = SnapshotTaker.capture(plan.options)
+            rec.postRollbackSummary = s4.summary
+            let residue = Verifier.rollbackResidue(pre: plan.snapshot.summary, post: s4.summary)
+            if residue.isEmpty { log("post-rollback check: state matches pre-write snapshot (strip, staged, groups, all window bounds)") }
+            else { ok = false; residue.forEach { log("post-rollback residue: \($0)") } }
+            rec.outcome = ok ? "rolled back (\(f))" : "ROLLBACK INCOMPLETE (\(f)) — see entries / post-rollback residue"
             persist()
             return ApplyResult(record: rec, recordURL: url, succeeded: false)
         }
@@ -182,8 +222,10 @@ public enum Executor {
             }
             do {
                 let a = try AXWindowControl.setFrame(el, to: e.original)
-                if a.approx(e.original, tol: 1) { rec.entries[i].status = .rolledBack; log(&rec, "rolled back #\(e.cgWindowID ?? 0) to \(a)") }
-                else { rec.entries[i].status = .rollbackFailed; rec.entries[i].note = "rollback read back \(a), expected \(e.original)"; log(&rec, "ROLLBACK MISMATCH #\(e.cgWindowID ?? 0): \(a) vs \(e.original)") }
+                log(&rec, "rollback write #\(e.cgWindowID ?? 0): AX read-back (immediate) \(a)")
+                let st = settle(el, cgID: e.cgWindowID, target: e.original, label: "rollback #\(e.cgWindowID ?? 0)", log: { log(&rec, $0) })
+                if case .reached(let r) = st.verdict { rec.entries[i].status = .rolledBack; log(&rec, "rolled back #\(e.cgWindowID ?? 0) to \(r) (AX==CG, stable)") }
+                else { rec.entries[i].status = .rollbackFailed; rec.entries[i].note = "rollback \(st.verdict.kind): last \(st.polls.last.map { "\($0)" } ?? "-"), expected \(e.original)"; log(&rec, "ROLLBACK MISMATCH #\(e.cgWindowID ?? 0): \(st.verdict.kind) vs \(e.original)") }
             } catch {
                 rec.entries[i].status = .rollbackFailed; rec.entries[i].note = "rollback error: \(error)"; log(&rec, "ROLLBACK FAILED #\(e.cgWindowID ?? 0): \(error)")
             }
@@ -224,10 +266,13 @@ public enum Executor {
                 continue
             }
             do {
-                let a = try AXWindowControl.setFrame(el, to: e.original)
+                let a0 = try AXWindowControl.setFrame(el, to: e.original)
+                log("restore write #\(e.cgWindowID ?? 0): AX read-back (immediate) \(a0)")
+                let st = settle(el, cgID: e.cgWindowID, target: e.original, label: "restore #\(e.cgWindowID ?? 0)", log: log)
+                let a = st.verdict.settledFrame ?? a0
                 rec.entries[p.index].actual = a
-                if a.approx(e.original, tol: 1) { rec.entries[p.index].status = .restored; log("restored #\(e.cgWindowID ?? 0) \(e.app) to \(a) (Δ=\(String(format: "%.2f", a.maxDelta(e.original)))pt)") }
-                else { rec.entries[p.index].status = .restoreFailed; rec.entries[p.index].note = "read back \(a), expected \(e.original)"; log("RESTORE MISMATCH #\(e.cgWindowID ?? 0): \(a) vs \(e.original)") }
+                if case .reached = st.verdict { rec.entries[p.index].status = .restored; log("restored #\(e.cgWindowID ?? 0) \(e.app) to \(a) (AX==CG, stable, Δ=\(String(format: "%.2f", a.maxDelta(e.original)))pt)") }
+                else { rec.entries[p.index].status = .restoreFailed; rec.entries[p.index].note = "restore \(st.verdict.kind): \(st.polls.last.map { "\($0)" } ?? "-"), expected \(e.original)"; log("RESTORE MISMATCH #\(e.cgWindowID ?? 0): \(st.verdict.kind) vs \(e.original)") }
             } catch {
                 rec.entries[p.index].status = .restoreFailed; rec.entries[p.index].note = "\(error)"; log("RESTORE FAILED #\(e.cgWindowID ?? 0): \(error)")
             }

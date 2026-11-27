@@ -157,5 +157,81 @@ test("undo matcher (window gone / moved / staged / ambiguous)") {
     f = good(1, frame: moved); f.sizeSettable = false
     if case .notControllable = UndoMatcher.match(entry, candidates: [f]) { check(true) } else { check(false, "not controllable") }
 }
+
+// ---- Phase 03.1 stability wait (fixtures from live run 20261127-220920, TextEdit #4988) ----
+struct FakeClock { var t = 0 }
+func runWait(_ seq: [FrameReading], target: YRect, params: StabilityParams = .default) -> (StabilityResult, Int, Int) {
+    var clock = FakeClock(); var i = 0; var reads = 0
+    let r = StabilityWaiter.wait(target: target, params: params,
+        read: { reads += 1; let v = seq[min(i, seq.count - 1)]; i += 1; clock.t += 5; return v },
+        sleepMs: { clock.t += $0 }, nowMs: { clock.t })
+    return (r, reads, clock.t)
+}
+let t220920 = YRect(x: 194, y: 41, w: 651, h: 870)
+let orig220920 = YRect(x: 143, y: 284, w: 586, h: 488)
+let lag220920 = FrameReading(ax: t220920, cg: YRect(x: 194, y: 41, w: 651, h: 634))   // exact post-verify reading
+let ok220920 = FrameReading(ax: t220920, cg: t220920)
+
+test("stability: 220920 transient AX/CG mismatch that converges -> reached") {
+    let (r, reads, _) = runWait([lag220920, lag220920, ok220920, ok220920, ok220920], target: t220920)
+    check(r.verdict == .reached(t220920), "verdict \(r.verdict)")
+    check(reads == 4, "reads \(reads)")          // 2 mismatch + 2 consecutive agreeing reads
+    check(r.polls.filter { !$0.agree }.count == 2, "mismatch polls logged")
+}
+test("stability: never converges -> notConverged (caller must roll back), bounded") {
+    let (r, reads, t) = runWait([lag220920], target: t220920)
+    if case .notConverged(let a, let c) = r.verdict { check(a == t220920 && c?.h == 634) } else { check(false, "verdict \(r.verdict)") }
+    check(reads <= StabilityParams.default.maxPolls, "reads \(reads)")
+    check(t <= StabilityParams.default.timeoutMs + StabilityParams.default.intervalMs + 10, "elapsed \(t)")
+}
+test("stability: single agreeing read is not enough (needs consecutive stable reads)") {
+    let (r, _, _) = runWait([ok220920, lag220920, lag220920, lag220920], target: t220920, params: .init(maxPolls: 4))
+    if case .notConverged = r.verdict { check(true) } else { check(false, "verdict \(r.verdict)") }
+}
+test("stability: app/Stage Manager clamps size (AX==CG==634, stable) -> sizeClamped, not success") {
+    let clamped = YRect(x: 194, y: 41, w: 651, h: 634)
+    let (r, _, _) = runWait([lag220920, FrameReading(ax: clamped, cg: clamped)], target: t220920)
+    check(r.verdict == .sizeClamped(clamped), "verdict \(r.verdict)"); check(!r.verdict.isSuccess)
+}
+test("stability: settled at wrong origin -> positionOff") {
+    let off = YRect(x: 200, y: 41, w: 651, h: 870)
+    let (r, _, _) = runWait([FrameReading(ax: off, cg: off)], target: t220920)
+    check(r.verdict == .positionOff(off), "verdict \(r.verdict)")
+}
+test("stability: tolerance not widened (CG 3pt off AX never agrees)") {
+    let near = YRect(x: 194, y: 41, w: 651, h: 867)
+    let (r, _, _) = runWait([FrameReading(ax: t220920, cg: near)], target: t220920)
+    if case .notConverged = r.verdict { check(true) } else { check(false, "verdict \(r.verdict)") }
+    check(StabilityParams.default.axCgTol == 2 && StabilityParams.default.targetTol == 1)
+}
+test("stability: 1pt rounding difference AX vs CG still agrees (existing tol 2)") {
+    let cg1 = YRect(x: 194, y: 41, w: 651, h: 869)
+    let (r, _, _) = runWait([FrameReading(ax: t220920, cg: cg1)], target: t220920)
+    check(r.verdict.isSuccess, "verdict \(r.verdict)")
+}
+test("stability: unreadable window -> unreadable") {
+    let (r, _, _) = runWait([FrameReading(ax: nil, cg: nil)], target: t220920, params: .init(maxPolls: 3))
+    check(r.verdict == .unreadable, "verdict \(r.verdict)")
+}
+test("stability: absurd params are clamped to hard bounds (≤2000ms, ≤40 polls)") {
+    let b = StabilityParams(intervalMs: 10_000, maxPolls: 10_000, timeoutMs: 60_000).bounded
+    check(b.timeoutMs == 2000 && b.maxPolls == 40 && b.intervalMs == 250)
+    let (_, reads, t) = runWait([lag220920], target: t220920, params: .init(intervalMs: 10_000, maxPolls: 10_000, timeoutMs: 60_000))
+    check(reads <= 40 && t <= 2000 + 250 + 10, "reads \(reads) t \(t)")
+}
+test("stability: rollback completeness — restore converges to original") {
+    let (r, _, _) = runWait([FrameReading(ax: orig220920, cg: t220920), FrameReading(ax: orig220920, cg: orig220920), FrameReading(ax: orig220920, cg: orig220920)], target: orig220920)
+    check(r.verdict == .reached(orig220920), "verdict \(r.verdict)")
+}
+test("stability: rollback completeness — restore stuck (CG keeps written frame) -> not complete") {
+    let (r, _, _) = runWait([FrameReading(ax: orig220920, cg: YRect(x: 194, y: 41, w: 651, h: 634))], target: orig220920)
+    check(!r.verdict.isSuccess, "verdict \(r.verdict)")
+}
+test("rollback completeness: 220920 pre vs post-rollback summary (strip/others unchanged) -> no violations") {
+    let pre = base(); var post = pre; post.takenAt = "later"
+    check(Verifier.rollbackResidue(pre: pre, post: post).isEmpty)
+    var moved = pre; if let k = moved.windowBounds.keys.sorted().first { moved.windowBounds[k] = YRect(x: 999, y: 999, w: 10, h: 10) }
+    check(!Verifier.rollbackResidue(pre: pre, post: moved).isEmpty, "moved window must be reported")
+}
 print("ywcore-tests: \(passed) checks passed, \(failed) failed (layout matrix cases: \(matrix))")
 exit(failed == 0 ? 0 : 1)

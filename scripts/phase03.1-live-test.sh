@@ -559,8 +559,16 @@ for CY in 1 2 3; do
   "${YW}" move-test --apply --cg-id "${CGID}" --confirm >"${RUNDIR}/c${CY}-apply.txt" 2>&1 || ARC=$?
   echo "apply exit=${ARC}"
   cat "${RUNDIR}/c${CY}-apply.txt"
-  if grep -q "RESTORE INCOMPLETE" "${RUNDIR}/c${CY}-apply.txt"; then
-    die "第 ${CY} 轮 APPLY 报告 RESTORE INCOMPLETE。已立即停止，不再尝试写入。请查看 ${RUNDIR}/c${CY}-apply.txt"
+  echo "----- 第 ${CY} 轮 稳定性等待 / 回滚 摘要 -----"
+  grep -E "stability:|STOP:|rolled back|ROLLBACK|post-rollback|APPLY OUTCOME" "${RUNDIR}/c${CY}-apply.txt" || true
+  if grep -qE "RESTORE INCOMPLETE|ROLLBACK INCOMPLETE" "${RUNDIR}/c${CY}-apply.txt"; then
+    echo "【需要人工处理】自动回滚未能完全恢复。请不要再运行本脚本；把文本编辑窗口手动拖回原位即可（它只是空白测试文档）。"
+    die "第 ${CY} 轮 APPLY 报告 ROLLBACK/RESTORE INCOMPLETE。已立即停止，不再尝试写入。请查看 ${RUNDIR}/c${CY}-apply.txt"
+  fi
+  if grep -q "sizeClamped" "${RUNDIR}/c${CY}-apply.txt"; then
+    echo "结论: sizeClamped —— AX 与 CG 一致且稳定，但应用/系统没有接受目标尺寸（真实结果，不是时序问题）。已自动回滚。"
+  elif grep -q "axCgNotConverged" "${RUNDIR}/c${CY}-apply.txt"; then
+    echo "结论: axCgNotConverged —— 在有上限的稳定等待内 AX 与 CG 始终不一致。已自动回滚。"
   fi
   if grep -q "^MODE: DRY-RUN" "${RUNDIR}/c${CY}-apply.txt"; then
     die "第 ${CY} 轮 APPLY 仍处于 DRY-RUN（未真正写入）。已停止。"

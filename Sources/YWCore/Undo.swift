@@ -44,6 +44,8 @@ public struct UndoRecord: Codable, Equatable, Sendable {
     public var log: [String]
     public var preSummary: StateSummary?
     public var postSummary: StateSummary?
+    /// State captured after an automatic rollback (Phase 03.1 fix). Optional: older records decode fine.
+    public var postRollbackSummary: StateSummary?
     public init(id: String, createdAt: String, command: String, displayID: UInt32?, stripInset: StripInsetResolution?, params: LayoutParams?,
                 entries: [UndoEntry], outcome: String = "pending", log: [String] = []) {
         self.version = UndoRecord.currentVersion; self.id = id; self.createdAt = createdAt; self.command = command; self.displayID = displayID
