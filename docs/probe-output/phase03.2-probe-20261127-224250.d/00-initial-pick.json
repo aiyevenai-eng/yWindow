@@ -1,0 +1,120 @@
+{
+  "status": "not_found",
+  "message": "主舞台与左侧条里都没有看到文本编辑（TextEdit）窗口。",
+  "axTrusted": true,
+  "stageManager": {
+    "enabled": true,
+    "autoHide": false
+  },
+  "stripInset": {
+    "value": 184.0,
+    "source": "measured + margin(8)",
+    "measuredRightEdge": "176.0"
+  },
+  "strip": "(-6.0,165.0 182.0x706.0)",
+  "usable": "(192.0,41.0 1312.0x870.0)",
+  "params": "gap=8.0 padding=8.0 stripInset=184.0 min=200x150",
+  "chosen": [],
+  "ids": "",
+  "all_pass": false,
+  "plan": [],
+  "planValid": false,
+  "planErrors": [
+    "split2 needs exactly 2 eligible ACTIVE windows, found 1; pass --cg-ids to choose"
+  ],
+  "fingerprint": null,
+  "others": [
+    {
+      "cgID": 4369,
+      "z": 20,
+      "app": "Grok Bot",
+      "title": "Grok Bot",
+      "cg": "(172.0,113.0 1040.0x760.0)",
+      "ax": "(172.0,113.0 1040.0x760.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4190,
+      "z": 23,
+      "app": "Cursor",
+      "title": "",
+      "cg": "(16.0,165.0 126.0x165.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 459,
+      "z": 28,
+      "app": "ChatGPT",
+      "title": "",
+      "cg": "(15.0,364.0 115.0x137.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 5747,
+      "z": 30,
+      "app": "终端",
+      "title": "",
+      "cg": "(86.0,349.0 90.0x94.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 4924,
+      "z": 32,
+      "app": "终端",
+      "title": "",
+      "cg": "(43.0,340.0 94.0x89.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 83,
+      "z": 35,
+      "app": "Clash-Neo",
+      "title": "",
+      "cg": "(16.0,526.0 118.0x149.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 1630,
+      "z": 38,
+      "app": "系统设置",
+      "title": "",
+      "cg": "(16.0,689.0 83.0x161.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    }
+  ],
+  "workAppTargets": []
+}

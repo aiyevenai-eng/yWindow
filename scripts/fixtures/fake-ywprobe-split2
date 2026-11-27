@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Fake ywprobe for Phase 03.2 split2 control-flow tests. NEVER touches real windows or AX.
+
+State: $YW_FAKE_STATE (json). Call log: $YW_FAKE_LOG. Scenario: $YW_FAKE_SCENARIO
+  happy | second-fails | size-clamped | never-converge | identity-after-yes | group-change-once |
+  group-change-always | strip-change | other-window-moved | rollback-incomplete | one-textedit | staged | too-many
+"""
+import json, os, sys
+
+SC = os.environ.get("YW_FAKE_SCENARIO", "happy")
+STATE = os.environ.get("YW_FAKE_STATE", "/tmp/yw-fake2-state.json")
+LOGF = os.environ.get("YW_FAKE_LOG", "/tmp/yw-fake2-log.json")
+
+A, B, TERM = 6001, 6002, 5747
+ORIG = {A: (300, 150, 500, 400), B: (420, 260, 500, 400)}
+STRIP = (-6, 173, 184, 690)
+
+
+def load():
+    try:
+        return json.load(open(STATE))
+    except Exception:
+        return {"phase": "original", "dry": 0, "apply": 0, "undo": 0, "planfp": 0}
+
+
+def save(st):
+    json.dump(st, open(STATE, "w"))
+
+
+def logcall(argv):
+    try:
+        calls = json.load(open(LOGF))
+    except Exception:
+        calls = []
+    calls.append(argv)
+    json.dump(calls, open(LOGF, "w"))
+
+
+def fmt(r):
+    return "(%.1f,%.1f %.1fx%.1f)" % r
+
+
+def world(st):
+    """inset, strip, active ids, staged ids, windows dict id->(app,title,frame,reason)."""
+    inset, strip = 186.0, STRIP
+    changed = False
+    n = st["planfp"]  # number of targeted dry-runs so far
+    if SC == "group-change-once" and n >= 2:      # group changes while the YES prompt is open, then stays
+        changed = True
+    if SC == "group-change-always" and n >= 2 and n % 2 == 0:   # keeps flipping: never stable
+        changed = True
+    if SC == "strip-change" and n >= 3:          # first in-cycle probe
+        changed = True
+    if changed:
+        inset, strip = 150.0, (-6, 181, 148, 674)
+    wins = {TERM: ("终端", "yWindow — bash scripts/phase03.2-live-test.sh", (414, 238, 860, 535), "eligible")}
+    tA = (194.0, 41.0, 651.0, 870.0) if inset == 186.0 else (158.0, 41.0, 669.0, 870.0)
+    tB = (853.0, 41.0, 651.0, 870.0) if inset == 186.0 else (835.0, 41.0, 669.0, 870.0)
+    fa, fb = ORIG[A], ORIG[B]
+    if st["phase"] == "applied":
+        fa, fb = tA, tB
+    if SC not in ("staged",):
+        wins[A] = ("文本编辑", "未命名", fa, "eligible")
+        if SC != "one-textedit" or st.get("second_created"):
+            wins[B] = ("文本编辑", "未命名2", fb, "eligible")
+    else:
+        wins[A] = ("文本编辑", "", (16, 400, 110, 140), "C1: staged (rule AB)")
+    if SC == "too-many":
+        wins[6003] = ("文本编辑", "未命名3", (500, 300, 500, 400), "eligible")
+    if SC == "identity-after-yes" and n >= 2:
+        wins.pop(B, None)
+        wins[6099] = ("文本编辑", "未命名2", fb, "eligible")
+    if changed and SC in ("group-change-once", "group-change-always"):
+        wins[459] = ("ChatGPT", "开发工具App", (72, 69, 1050, 823), "eligible")
+    staged = {4369: ("Grok Bot", "", (16, 363, 115, 129)), 4190: ("Cursor", "", (16, 674, 126, 168))}
+    if changed:
+        staged.pop(4190)
+    return inset, strip, wins, staged, (tA, tB)
+
+
+def header(st):
+    inset, strip, wins, staged, _ = world(st)
+    out = ["taken: 2026-11-27T23:00:00.000+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false",
+           "mouse CG (700,700)",
+           "  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=%s" % fmt(strip),
+           "  strip inset: %.1fpt [measured + margin(8)] measured right edge: %.1f" % (inset, inset - 8),
+           "  AXWindowsIDs groups: %s   frontmost pid: 100" % [[k] for k in sorted(staged)],
+           "  windows considered (on-screen, layer 0, regular apps):"]
+    z = 20
+    for i, (app, title, fr, reason) in wins.items():
+        ax = fmt(fr) if reason == "eligible" else "-"
+        flags = "A=n B=n IDs=n axMatch=1" if reason == "eligible" else "A=Y B=Y IDs=Y axMatch=0"
+        out.append('    #%d z=%d %s "%s" cg=%s ax=%s %s -> %s' % (i, z, app, title, fmt(fr), ax, flags, reason)); z += 1
+    for i, (app, title, fr) in staged.items():
+        out.append('    #%d z=%d %s "%s" cg=%s ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)' % (i, z, app, title, fmt(fr))); z += 1
+    return out
+
+
+def fingerprint(st, ids):
+    inset, strip, wins, staged, (tA, tB) = world(st)
+    active = sorted(k for k, v in wins.items() if v[3] == "eligible")
+    tg = {}
+    for i, t in zip(sorted(ids), (tA, tB)):
+        tg[i] = t
+    usable = (inset + 8, 41.0, 1512 - 8 - (inset + 8), 870.0)
+    r = lambda x: "%.1f,%.1f,%.1f,%.1f" % x
+    return "v1|screen=1|inset=%.1f|usable=%s|active=%s|staged=%s|targets=%s" % (
+        inset, r(usable), ",".join(map(str, active)), ",".join(map(str, sorted(staged))),
+        ";".join("%d:%s" % (i, r(tg[i])) for i in sorted(tg)))
+
+
+def summary(st):
+    inset, strip, wins, staged, _ = world(st)
+    wb = {}
+    for i, v in wins.items():
+        fr = v[2]
+        wb[str(i)] = {"x": fr[0], "y": fr[1], "w": fr[2], "h": fr[3]}
+    for i, v in staged.items():
+        fr = v[2]
+        wb[str(i)] = {"x": fr[0], "y": fr[1], "w": fr[2], "h": fr[3]}
+    if SC == "other-window-moved" and st["phase"] == "applied":
+        wb[str(TERM)] = {"x": 500, "y": 238, "w": 860, "h": 535}
+    return {"takenAt": "t", "mouseDisplayID": 1, "frontmostPID": 100,
+            "stripRect": {"x": strip[0], "y": strip[1], "w": strip[2], "h": strip[3]},
+            "stagedCGIDs": sorted(staged), "axWindowIDGroups": [[k] for k in sorted(staged)],
+            "activeCGIDs": sorted(k for k, v in wins.items() if v[3] == "eligible"), "windowBounds": wb}
+
+
+def val(args, name):
+    return args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else None
+
+
+def cmd_split2(args, st):
+    apply = "--apply" in args
+    if apply and "--confirm" not in args:
+        print("REFUSED: --apply requires --confirm. Nothing was changed."); return 2
+    ids_s = val(args, "--cg-ids")
+    ids = [int(x) for x in ids_s.split(",")] if ids_s else None
+    if apply and (not ids or len(ids) != 2):
+        print("REFUSED: split2 --apply requires --cg-ids A,B"); return 2
+    if ids and not apply:
+        st["planfp"] += 1
+    out = ["== ywprobe " + " ".join(args), "MODE: %s   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo" %
+           ("APPLY (real AX writes)" if apply else "DRY-RUN (no window will be modified)")]
+    out += header(st)
+    inset, strip, wins, staged, (tA, tB) = world(st)
+    out += ["-- PLAN split2", "  params: gap=8.0 padding=8.0 stripInset=%.1f min=200x150" % inset,
+            "  usable area: (%.1f,41.0 %.1fx870.0)" % (inset + 8, 1512 - 16 - inset)]
+    fp = None
+    if ids:
+        missing = [i for i in ids if i not in wins or wins[i][3] != "eligible"]
+        if missing:
+            out.append("  ERROR: cg id %d not found on screen" % missing[0])
+        else:
+            for i, t in zip(sorted(ids), (tA, tB)):
+                out.append('  MOVE #%d %s "%s"\n       original %s\n       target   %s' % (i, wins[i][0], wins[i][1], fmt(wins[i][2]), fmt(t)))
+            fp = fingerprint(st, ids)
+            out.append("PLAN-FINGERPRINT: %s" % fp)
+    else:
+        out.append("  ERROR: split2 needs exactly 2 eligible ACTIVE windows, found %d; pass --cg-ids to choose" % sum(1 for v in wins.values() if v[3] == "eligible"))
+    exp = val(args, "--expect-fingerprint")
+    if exp is not None:
+        if fp is None or fp != exp:
+            out.append("PLAN CHANGED since confirmation (1 difference(s)); refusing to use new targets silently. Nothing was changed.")
+            out.append("  - [fake] live %s" % fp)
+            print("\n".join(out)); save(st); return 3
+        out.append("EXPECT: live plan matches the approved fingerprint")
+    if not apply:
+        out.append("DRY-RUN OK: no window was modified." if fp else "DRY-RUN: plan has errors; nothing would be applied. No window was modified.")
+        print("\n".join(out)); save(st); return 0 if fp else 1
+    # ---- apply (fake) ----
+    st["apply"] += 1
+    a, b = sorted(ids)
+    LAG = lambda i, t: "AX %s CG %s MISMATCH" % (fmt(t), fmt(ORIG[i]))
+    OK = lambda t: "AX %s CG %s agree" % (fmt(t), fmt(t))
+    out.append("  · original frames persisted to /tmp/yw-fake-undo/fake.json")
+    out.append("  · wrote 文本编辑 #%d: target %s AX read-back (immediate) %s" % (a, fmt(tA), fmt(tA)))
+    fail = None
+    if SC == "size-clamped":
+        cl = (tA[0], tA[1], tA[2], 634.0)
+        out += ["  · post-write #%d poll 1 t+0ms %s" % (a, LAG(a, tA)), "  · post-write #%d poll 2 t+66ms AX %s CG %s agree" % (a, fmt(cl), fmt(cl)),
+                "  · post-write #%d poll 3 t+132ms AX %s CG %s agree" % (a, fmt(cl), fmt(cl)), "  · post-write #%d stability: sizeClamped after 3 read(s), 132 ms" % a]
+        fail = "sizeClamped: window %d settled at %s (AX==CG) but target is %s" % (a, fmt(cl), fmt(tA))
+        written = [a]
+    else:
+        out += ["  · post-write #%d poll 1 t+0ms %s" % (a, LAG(a, tA)), "  · post-write #%d poll 2 t+66ms %s" % (a, OK(tA)),
+                "  · post-write #%d poll 3 t+132ms %s" % (a, OK(tA)), "  · post-write #%d stability: reached after 3 read(s), 132 ms" % a,
+                "  · mid-transaction guard passed after #%d; writing next window" % a,
+                "  · wrote 文本编辑 #%d: target %s AX read-back (immediate) %s" % (b, fmt(tB), fmt(tB))]
+        written = [a, b]
+        if SC in ("second-fails", "never-converge", "rollback-incomplete"):
+            out += ["  · post-write #%d poll %d t+%dms %s" % (b, k + 1, k * 65, LAG(b, tB)) for k in range(23)]
+            out.append("  · post-write #%d stability: notConverged after 23 read(s), 1430 ms" % b)
+            fail = "axCgNotConverged: window %d AX %s vs CG %s after 23 reads / 1430 ms" % (b, fmt(tB), fmt(ORIG[b]))
+        else:
+            out += ["  · post-write #%d poll 1 t+0ms %s" % (b, LAG(b, tB)), "  · post-write #%d poll 2 t+65ms %s" % (b, OK(tB)),
+                    "  · post-write #%d poll 3 t+130ms %s" % (b, OK(tB)), "  · post-write #%d stability: reached after 3 read(s), 130 ms" % b]
+    if fail:
+        out.append("  · STOP: %s" % fail)
+        incomplete = SC == "rollback-incomplete"
+        for i in reversed(written):
+            out.append("  · rollback write #%d: AX read-back (immediate) %s" % (i, fmt(ORIG[i])))
+            if incomplete and i == a:
+                out.append("  · ROLLBACK MISMATCH #%d: notConverged vs %s" % (i, fmt(ORIG[i])))
+            else:
+                out.append("  · rollback #%d stability: reached after 3 read(s), 133 ms" % i)
+                out.append("  · rolled back #%d to %s (AX==CG, stable)" % (i, fmt(ORIG[i])))
+        if incomplete:
+            out.append("APPLY OUTCOME: ROLLBACK INCOMPLETE (%s) — see entries / post-rollback residue" % fail)
+        else:
+            out.append("  · post-rollback check: state matches pre-write snapshot (strip, staged, groups, all window bounds)")
+            out.append("APPLY OUTCOME: rolled back (%s)" % fail)
+        st["rollback_order"] = list(reversed(written))
+        print("\n".join(out)); save(st); return 1
+    st["phase"] = "applied"
+    out += ["  · post-verify passed", "APPLY OUTCOME: applied",
+            "  #%d 文本编辑: written original %s target %s actual %s" % (a, fmt(ORIG[a]), fmt(tA), fmt(tA)),
+            "  #%d 文本编辑: written original %s target %s actual %s" % (b, fmt(ORIG[b]), fmt(tB), fmt(tB)),
+            "undo record: /tmp/yw-fake-undo/fake.json"]
+    print("\n".join(out)); save(st); return 0
+
+
+def cmd_undo(args, st):
+    if "--apply" not in args:
+        print("DRY-RUN: no window was modified."); return 0
+    st["undo"] += 1
+    st["phase"] = "original"
+    save(st)
+    print("MODE: APPLY (real AX writes)")
+    for i in (B, A):
+        print("  · restore #%d stability: reached after 3 read(s), 133 ms" % i)
+        print("  · restored #%d 文本编辑 to %s (AX==CG, stable, Δ=0.00pt)" % (i, fmt(ORIG[i])))
+    print("UNDO OUTCOME: restored")
+    return 0
+
+
+def cmd_verify(args, st):
+    print("== ywprobe " + " ".join(args))
+    print("\n".join(header(st)))
+    p = val(args, "--save")
+    if p:
+        json.dump(summary(st), open(p, "w"), indent=2)
+        print("summary saved to %s" % p)
+    if val(args, "--record"):
+        print("record fake outcome: restored")
+        for i in (A, B):
+            print("  #%d 文本编辑 status=restored current=%s Δoriginal=0.00pt Δtarget=400.00pt" % (i, fmt(ORIG[i])))
+    return 0
+
+
+def main():
+    argv = sys.argv[1:]
+    logcall(argv)
+    st = load()
+    if not argv:
+        return 2
+    c = argv[0]
+    if c == "split2":
+        return cmd_split2(argv, st)
+    if c == "undo":
+        return cmd_undo(argv, st)
+    if c == "verify":
+        return cmd_verify(argv, st)
+    if c == "list":
+        print(json.dumps({"classified": []})); return 0
+    if c == "fake-create-second":   # used by the script's simulated "make new document"
+        st["second_created"] = True; save(st); return 0
+    if c == "move-test":
+        print("REFUSED: fake split2 stub does not implement move-test"); return 2
+    return 2
+
+
+sys.exit(main())

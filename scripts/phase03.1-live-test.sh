@@ -422,6 +422,11 @@ esac
 
 ORIG="$(lib_get "${PICK}" planMove.original)"
 TARGET="${PLAN_TARGET}"
+# Approved plan fingerprint (Phase 03.2 lesson from run 222752: never silently use a changed plan after YES).
+FP1="$(sed -n 's/^PLAN-FINGERPRINT: //p' "${RUNDIR}/02-move-test-id.txt" | tail -1)"
+if [[ -z "${FP1}" && "${SIMULATE}" -ne 1 ]]; then
+  die "ywprobe 没有输出 PLAN-FINGERPRINT（请先 swift build）。不会写入。"
+fi
 CHOSEN_TITLE="$(lib_get "${PICK}" chosen.title)"
 
 echo
@@ -492,7 +497,12 @@ if ! reverify_target "post-yes" "${CGID}"; then
   lib_plan "${RUNDIR}/post-yes-pick.json" 2>/dev/null || true
   die "YES 之后的再验证失败。未执行任何 --apply。"
 fi
-# Refresh origin/target from the just-remeasured --cg-id dry-run.
+LFP1="$(sed -n 's/^PLAN-FINGERPRINT: //p' "${RUNDIR}/post-yes-move-test.txt" | tail -1)"
+if [[ "${LFP1}" != "${FP1}" ]]; then
+  echo "确认时的计划指纹: ${FP1}"
+  echo "YES 之后的计划指纹: ${LFP1}"
+  die "YES 之后现场计划已变化（活动组 / 左侧条 / 目标）。不会静默使用新目标。请重新运行脚本，核对新计划后再确认。未执行任何 --apply。"
+fi
 ORIG="$(lib_get "${RUNDIR}/post-yes-pick.json" planMove.original)"
 TARGET="$(lib_get "${RUNDIR}/post-yes-pick.json" planMove.target)"
 echo "$(ts) 再验证通过。本轮现场目标: #${CGID}  ${ORIG}  ->  ${TARGET}"
@@ -556,7 +566,11 @@ for CY in 1 2 3; do
   echo
   echo "$(ts) APPLY: ${YW} move-test --apply --cg-id ${CGID} --confirm"
   ARC=0
-  "${YW}" move-test --apply --cg-id "${CGID}" --confirm >"${RUNDIR}/c${CY}-apply.txt" 2>&1 || ARC=$?
+  if [[ -n "${FP1}" ]]; then
+    "${YW}" move-test --apply --cg-id "${CGID}" --confirm --expect-fingerprint "${FP1}" >"${RUNDIR}/c${CY}-apply.txt" 2>&1 || ARC=$?
+  else
+    "${YW}" move-test --apply --cg-id "${CGID}" --confirm >"${RUNDIR}/c${CY}-apply.txt" 2>&1 || ARC=$?
+  fi
   echo "apply exit=${ARC}"
   cat "${RUNDIR}/c${CY}-apply.txt"
   echo "----- 第 ${CY} 轮 稳定性等待 / 回滚 摘要 -----"

@@ -233,5 +233,62 @@ test("rollback completeness: 220920 pre vs post-rollback summary (strip/others u
     var moved = pre; if let k = moved.windowBounds.keys.sorted().first { moved.windowBounds[k] = YRect(x: 999, y: 999, w: 10, h: 10) }
     check(!Verifier.rollbackResidue(pre: pre, post: moved).isEmpty, "moved window must be reported")
 }
+
+// ---- Phase 03.2: plan fingerprint (approved-vs-live) + transactional rollback order ----
+// Fixture: 03.1 run 20261127-222752 — plan shown before YES vs plan after YES (ChatGPT joined stage, strip shrank).
+let fpBefore = PlanFingerprint(screenID: 1, stripInset: 187, usable: YRect(x: 195, y: 41, w: 1309, h: 870),
+    targets: [4988: YRect(x: 195, y: 41, w: 650, h: 870)], activeIDs: [5747, 4924, 4094, 4054, 4047, 4988], stagedIDs: [4190, 4369, 83, 459, 1630])
+let fpAfter = PlanFingerprint(screenID: 1, stripInset: 150, usable: YRect(x: 158, y: 41, w: 1346, h: 870),
+    targets: [4988: YRect(x: 158, y: 41, w: 669, h: 870)], activeIDs: [5747, 459, 4924, 4094, 4054, 4047, 4988], stagedIDs: [4190, 4369, 83, 1630])
+test("fingerprint: encode/decode round-trip, whitespace-free") {
+    let e = fpBefore.encoded
+    check(!e.contains(" "), "no spaces: \(e)")
+    check(PlanFingerprint.decode(e) == fpBefore, "round trip \(e)")
+    let two = PlanFingerprint(screenID: 1, stripInset: 150, usable: YRect(x: 158, y: 41, w: 1346, h: 870),
+        targets: [5001: YRect(x: 158, y: 41, w: 669, h: 870), 5002: YRect(x: 835, y: 41, w: 669, h: 870)], activeIDs: [3, 1, 2], stagedIDs: [])
+    check(PlanFingerprint.decode(two.encoded) == two, "two-window round trip")
+    check(two.encoded.contains("staged=|"), "empty staged encodes")
+}
+test("fingerprint: 222752 drift after YES is detected (inset, usable, target, active group, staged)") {
+    let k = Set(fpBefore.differences(to: fpAfter).map(\.kind))
+    check(k == ["stripInset", "usable", "target", "activeGroup", "staged"], "kinds \(k)")
+}
+test("fingerprint: identical live plan -> no differences; sub-tolerance jitter ignored") {
+    check(fpBefore.differences(to: fpBefore).isEmpty)
+    var j = fpBefore; j.targets[4988] = YRect(x: 195.4, y: 41, w: 650, h: 870)
+    check(fpBefore.differences(to: j).isEmpty)
+    j.targets[4988] = YRect(x: 196, y: 41, w: 650, h: 870)
+    check(fpBefore.differences(to: j).map(\.kind) == ["target"])
+}
+test("fingerprint: target set / screen change detected") {
+    var o = fpBefore; o.targets = [4999: YRect(x: 195, y: 41, w: 650, h: 870)]
+    check(fpBefore.differences(to: o).map(\.kind) == ["targetSet"])
+    o = fpBefore; o.screenID = 2
+    check(fpBefore.differences(to: o).map(\.kind) == ["screen"])
+}
+test("fingerprint: malformed strings rejected") {
+    for bad in ["", "v2|screen=1", "v1|screen=x|inset=1|usable=1,2,3,4|active=|staged=|targets=1:1,2,3,4",
+                "v1|screen=1|inset=1|usable=1,2,3|active=|staged=|targets=1:1,2,3,4", "v1|screen=1|inset=1|usable=1,2,3,4|active=|staged=|targets="] {
+        check(PlanFingerprint.decode(bad) == nil, "should reject [\(bad)]")
+    }
+}
+test("transaction: rollback order is reverse, only touched entries") {
+    check(RollbackOrder.indices([.written, .written]) == [1, 0])
+    check(RollbackOrder.indices([.written, .writeFailed]) == [1, 0], "second failed -> roll back second then first")
+    check(RollbackOrder.indices([.written, .pending]) == [0], "second never written -> only first")
+    check(RollbackOrder.indices([.pending, .pending]).isEmpty)
+    check(RollbackOrder.indices([.rolledBack, .written]) == [1])
+}
+test("transaction: split2 targets for live 222752 strip (inset 150) stay right of strip, no overlap, within visible") {
+    let scr = YRect(x: 0, y: 0, w: 1512, h: 982), vis = YRect(x: 0, y: 33, w: 1512, h: 886)
+    for inset in [150.0, 187.0] {
+        let p = YWConfig().layoutParams(stripInset: inset)
+        guard let sl = try? LayoutEngine.layout(.split2, screen: scr, visible: vis, params: p), sl.count == 2 else { check(false, "layout"); continue }
+        check(sl[0].minX >= inset - 0.5, "left slot x \(sl[0].minX) inset \(inset)")
+        check(Verifier.overlapping(sl).isEmpty, "no overlap")
+        check(sl.allSatisfy { $0.maxY <= vis.maxY + 0.5 && $0.minY >= vis.minY - 0.5 }, "inside visible vertically")
+        check(abs((sl[1].minX - sl[0].maxX) - p.gap) < 0.6, "gap")
+    }
+}
 print("ywcore-tests: \(passed) checks passed, \(failed) failed (layout matrix cases: \(matrix))")
 exit(failed == 0 ? 0 : 1)

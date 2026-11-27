@@ -1,0 +1,24 @@
+============================================================
+yWindow Phase 03.2  双窗口左右分屏 / 事务式写入 / 撤销测试
+开始时间: 2026-11-27 22:42:50 CST
+工作目录: /Users/wuyelin/Projects/yWindow
+日志文件: docs/probe-output/phase03.2-probe-20261127-224250.txt
+分步输出: docs/probe-output/phase03.2-probe-20261127-224250.d
+============================================================
+MODE: --probe-only（只读：选择两个目标并展示定向 dry-run 计划；不会请求 YES，不会 --apply，不会新建文档）
+2026-11-27 22:42:50 CST ywprobe: ./.build/debug/ywprobe
+
+2026-11-27 22:42:50 CST 第一轮只读探测（不激活文本编辑，以免切换台前调度分组）
+
+----- 2026-11-27 22:42:50 CST READ-ONLY: ./.build/debug/ywprobe split2 -----
+exit=1  saved docs/probe-output/phase03.2-probe-20261127-224250.d/00-initial-split2.txt
+  strip inset: 184.0pt [measured + margin(8)] measured right edge: 176.0
+  usable area: (192.0,41.0 1312.0x870.0)
+  ERROR: split2 needs exactly 2 eligible ACTIVE windows, found 1; pass --cg-ids to choose
+2026-11-27 22:42:51 CST 初探状态: not_found  主舞台与左侧条里都没有看到文本编辑（TextEdit）窗口。
+
+【停止】2026-11-27 22:42:51 CST  探测未看到文本编辑窗口（--probe-only / --simulate 不会打开任何应用）。真实运行时脚本会自动打开文本编辑并准备两个空白文档。
+未继续执行任何进一步的 --apply。系统保持当前状态。
+完整日志: docs/probe-output/phase03.2-probe-20261127-224250.txt
+分步输出: docs/probe-output/phase03.2-probe-20261127-224250.d
+摘要: docs/probe-output/phase03.2-probe-20261127-224250.json

@@ -150,7 +150,6 @@ public enum Executor {
         }
 
         // 3. write one window at a time
-        let ms = plan.snapshot.mouseScreen!
         var failure: String? = nil
         for (i, it) in plan.items.enumerated() {
             do {
@@ -180,6 +179,15 @@ public enum Executor {
                 failure = "write failed: \(error)"
             }
             if let f = failure { log("STOP: \(f)"); break }
+            // Transaction guard between windows: before writing the next target, nothing else may have changed
+            // (strip, staged set, groups, active set, non-target windows, not-yet-written targets).
+            if i < plan.items.count - 1 {
+                let sMid = SnapshotTaker.capture(plan.options)
+                let written = Set(plan.items[0...i].compactMap { $0.window.facts.cgID })
+                let mv = Verifier.compare(before: plan.snapshot.summary, after: sMid.summary, expectedChanged: written)
+                if !mv.isEmpty { failure = "mid-transaction guard: " + mv.map { "\($0)" }.joined(separator: "; "); log("STOP: \(failure!)"); break }
+                log("mid-transaction guard passed after #\(it.window.facts.cgID ?? 0); writing next window")
+            }
         }
         if failure == nil {
             let actuals = rec.entries.compactMap { $0.actual }
@@ -214,7 +222,8 @@ public enum Executor {
     /// Restore every entry whose window may have been changed (written / writeFailed).
     static func rollback(_ rec: inout UndoRecord, elements: [AXUIElement]) {
         func log(_ r: inout UndoRecord, _ s: String) { r.log.append("\(iso()) \(s)"); print("  · \(s)") }
-        for i in rec.entries.indices where rec.entries[i].status == .written || rec.entries[i].status == .writeFailed {
+        // Reverse order: undo the most recent write first (transactional rollback).
+        for i in RollbackOrder.indices(rec.entries.map { $0.status }) {
             let el = elements[i]
             let e = rec.entries[i]
             if e.status == .writeFailed, let cur = AXWindowControl.readFrame(el), cur.approx(e.original, tol: 1) {
@@ -257,7 +266,7 @@ public enum Executor {
         let s = SnapshotTaker.capture(options)
         let pv = undoPreview(rec, snapshot: s)
         if pv.isEmpty { log("nothing to restore") }
-        for p in pv {
+        for p in pv.reversed() {
             let e = rec.entries[p.index]
             guard case .matched = p.match, let w = p.window, let el = w.element else {
                 rec.entries[p.index].status = .restoreSkipped

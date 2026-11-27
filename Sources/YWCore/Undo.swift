@@ -155,3 +155,11 @@ public enum UndoMatcher {
         return .matched(index: idx)
     }
 }
+
+/// Transactional rollback order (pure): every entry that may have been modified
+/// (written / writeFailed), most recent first. Pending entries were never touched.
+public enum RollbackOrder {
+    public static func indices(_ statuses: [EntryStatus]) -> [Int] {
+        statuses.indices.reversed().filter { statuses[$0] == .written || statuses[$0] == .writeFailed }
+    }
+}

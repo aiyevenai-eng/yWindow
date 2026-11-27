@@ -29,10 +29,11 @@ enum Phase03CLI {
             guard kind.windowCount == 1 else { print("--layout must be left-half or right-half"); return 2 }
             let id = val("--cg-id").flatMap(UInt32.init)
             if apply && id == nil { print("REFUSED: --apply requires an explicit --cg-id"); return 2 }
-            return planAndMaybeApply(kind, command: args.joined(separator: " "), ids: id.map { [$0] }, apply: apply, opts: opts, store: store)
+            return planAndMaybeApply(kind, command: args.joined(separator: " "), ids: id.map { [$0] }, apply: apply, opts: opts, store: store, expect: val("--expect-fingerprint"))
         case "split2":
             let ids = val("--cg-ids").map { $0.split(separator: ",").compactMap { UInt32($0.trimmingCharacters(in: .whitespaces)) } }
-            return planAndMaybeApply(.split2, command: args.joined(separator: " "), ids: ids, apply: apply, opts: opts, store: store)
+            if apply && (ids?.count ?? 0) != 2 { print("REFUSED: split2 --apply requires --cg-ids A,B (exactly two explicit CG ids)"); return 2 }
+            return planAndMaybeApply(.split2, command: args.joined(separator: " "), ids: ids, apply: apply, opts: opts, store: store, expect: val("--expect-fingerprint"))
         case "undo":
             let rec: UndoRecord
             do { rec = try val("--id").map { try store.load(id: $0) } ?? store.latest() }
@@ -87,11 +88,33 @@ enum Phase03CLI {
         }
     }
 
-    static func planAndMaybeApply(_ kind: LayoutKind, command: String, ids: [UInt32]?, apply: Bool, opts: SnapshotOptions, store: UndoStore) -> Int32 {
+    /// Fingerprint of a valid plan: what the user is asked to approve.
+    static func fingerprint(_ p: Plan) -> PlanFingerprint? {
+        guard p.errors.isEmpty, !p.items.isEmpty, let ms = p.snapshot.mouseScreen, let pr = p.params, let u = p.usable else { return nil }
+        var t: [UInt32: YRect] = [:]
+        for it in p.items { guard let id = it.window.facts.cgID else { return nil }; t[id] = it.target }
+        return PlanFingerprint(screenID: ms.displayID, stripInset: pr.stripInset, usable: u, targets: t,
+                               activeIDs: p.snapshot.summary.activeCGIDs, stagedIDs: p.snapshot.summary.stagedCGIDs)
+    }
+
+    static func planAndMaybeApply(_ kind: LayoutKind, command: String, ids: [UInt32]?, apply: Bool, opts: SnapshotOptions, store: UndoStore, expect: String? = nil) -> Int32 {
         let s = SnapshotTaker.capture(opts)
         printHeader(s)
         let plan = Planner.plan(kind, command: command, snapshot: s, options: opts, cgIDs: ids)
         printPlan(plan)
+        let live = fingerprint(plan)
+        if let f = live { print("PLAN-FINGERPRINT: \(f.encoded)") }
+        if let e = expect {
+            guard let approved = PlanFingerprint.decode(e) else { print("REFUSED: --expect-fingerprint is malformed. Nothing was changed."); return 2 }
+            guard let l = live else { print("PLAN CHANGED: live plan has errors / no targets (approved plan no longer valid). Nothing was changed."); return 3 }
+            let d = approved.differences(to: l)
+            if !d.isEmpty {
+                print("PLAN CHANGED since confirmation (\(d.count) difference(s)); refusing to use new targets silently. Nothing was changed.")
+                d.forEach { print("  - \($0)") }
+                return 3
+            }
+            print("EXPECT: live plan matches the approved fingerprint")
+        }
         guard apply else {
             print(plan.errors.isEmpty ? "DRY-RUN OK: no window was modified." : "DRY-RUN: plan has errors; nothing would be applied. No window was modified.")
             return plan.errors.isEmpty ? 0 : 1

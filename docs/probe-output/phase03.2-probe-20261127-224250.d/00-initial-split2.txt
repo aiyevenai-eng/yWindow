@@ -1,0 +1,20 @@
+== ywprobe split2
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:42:51.278+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (602,611)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,165.0 182.0x706.0)
+  strip inset: 184.0pt [measured + margin(8)] measured right edge: 176.0
+  AXWindowsIDs groups: [[4190], [459, 5747, 4924], [83], [1630]]   frontmost pid: 66466
+  windows considered (on-screen, layer 0, regular apps):
+    #4369 z=20 Grok Bot "Grok Bot" cg=(172.0,113.0 1040.0x760.0) ax=(172.0,113.0 1040.0x760.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4190 z=23 Cursor "" cg=(16.0,165.0 126.0x165.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #459 z=28 ChatGPT "" cg=(15.0,364.0 115.0x137.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #5747 z=30 终端 "" cg=(86.0,349.0 90.0x94.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4924 z=32 终端 "" cg=(43.0,340.0 94.0x89.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=35 Clash-Neo "" cg=(16.0,526.0 118.0x149.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=38 系统设置 "" cg=(16.0,689.0 83.0x161.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN split2
+  params: gap=8.0 padding=8.0 stripInset=184.0 min=200x150
+  usable area: (192.0,41.0 1312.0x870.0)
+  ERROR: split2 needs exactly 2 eligible ACTIVE windows, found 1; pass --cg-ids to choose
+DRY-RUN: plan has errors; nothing would be applied. No window was modified.

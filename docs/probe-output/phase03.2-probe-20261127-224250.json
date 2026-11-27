@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "completedCycles": 0,
+  "reason": "探测未看到文本编辑窗口（--probe-only / --simulate 不会打开任何应用）。真实运行时脚本会自动打开文本编辑并准备两个空白文档。",
+  "cgIDs": "",
+  "approvedFingerprint": "",
+  "reprompts": 0,
+  "log": "docs/probe-output/phase03.2-probe-20261127-224250.txt",
+  "rundir": "docs/probe-output/phase03.2-probe-20261127-224250.d"
+}
