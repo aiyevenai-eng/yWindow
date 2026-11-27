@@ -1,0 +1,12 @@
+== ywprobe undo --apply --confirm
+MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+record 20261127-222824-404  created 2026-11-27T22:28:24+08:00  command: move-test --apply --cg-id 4988 --confirm  outcome: applied
+  #4988 文本编辑 "未命名2"  status=written  now→original (158.0,41.0 669.0x870.0) → (143.0,284.0 586.0x488.0)  match=matched(index: 6)
+  · restore write #4988: AX read-back (immediate) (143.0,284.0 586.0x488.0)
+  · restore #4988 poll 1 t+13ms AX (143.0,284.0 586.0x488.0) CG (158.0,41.0 669.0x870.0) MISMATCH
+  · restore #4988 poll 2 t+80ms AX (143.0,284.0 586.0x488.0) CG (143.0,284.0 586.0x488.0) agree
+  · restore #4988 poll 3 t+147ms AX (143.0,284.0 586.0x488.0) CG (143.0,284.0 586.0x488.0) agree
+  · restore #4988 stability: reached after 3 read(s), 147 ms
+  · restored #4988 文本编辑 to (143.0,284.0 586.0x488.0) (AX==CG, stable, Δ=0.00pt)
+UNDO OUTCOME: restored
+  #4988 文本编辑: restored 

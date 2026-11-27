@@ -1,0 +1,35 @@
+{
+  "phase": "after-apply",
+  "ok": true,
+  "problems": [],
+  "notes": [
+    "strip max-component Δ=0.00pt  right-edge Δ=0.00pt  (tol 2pt)",
+    "target vs planned left-half  Δ=0.00pt  actual={'h': 870, 'w': 669, 'x': 158, 'y': 41}  planned={'x': 158.0, 'y': 41.0, 'w': 669.0, 'h': 870.0}"
+  ],
+  "beforeStrip": {
+    "h": 674,
+    "w": 148,
+    "x": -6,
+    "y": 181
+  },
+  "afterStrip": {
+    "h": 674,
+    "w": 148,
+    "x": -6,
+    "y": 181
+  },
+  "targetBefore": {
+    "h": 488,
+    "w": 586,
+    "x": 143,
+    "y": 284
+  },
+  "targetAfter": {
+    "h": 870,
+    "w": 669,
+    "x": 158,
+    "y": 41
+  },
+  "deltaOriginalVerify": null,
+  "deltaTargetVerify": null
+}

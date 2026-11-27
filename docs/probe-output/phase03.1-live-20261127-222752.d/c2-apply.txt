@@ -1,0 +1,36 @@
+== ywprobe move-test --apply --cg-id 4988 --confirm
+MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:28:19.499+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (545,489)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,181.0 148.0x674.0)
+  strip inset: 150.0pt [measured + margin(8)] measured right edge: 142.0
+  AXWindowsIDs groups: [[4190], [4369], [83], [1630]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5747 z=19 终端 "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(621.0,204.0 860.0x535.0) ax=(621.0,204.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=24 ChatGPT "开发工具App" cg=(72.0,69.0 1050.0x823.0) ax=(72.0,69.0 1050.0x823.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=25 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4190 z=28 Cursor "" cg=(16.0,181.0 126.0x164.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=31 Grok Bot "" cg=(16.0,356.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=34 Clash-Neo "" cg=(16.0,511.0 118.0x148.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=37 系统设置 "" cg=(16.0,674.0 83.0x160.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=150.0 min=200x150
+  usable area: (158.0,41.0 1346.0x870.0)
+  MOVE #4988 文本编辑 "未命名2"
+       original (143.0,284.0 586.0x488.0)
+       target   (158.0,41.0 669.0x870.0)
+  · original frames persisted to /Users/wuyelin/Library/Application Support/yWindow/undo/20261127-222819-500.json
+  · wrote 文本编辑 #4988: target (158.0,41.0 669.0x870.0) AX read-back (immediate) (158.0,41.0 669.0x870.0)
+  · post-write #4988 poll 1 t+0ms AX (158.0,41.0 669.0x870.0) CG (143.0,284.0 669.0x634.0) MISMATCH
+  · post-write #4988 poll 2 t+65ms AX (158.0,41.0 669.0x870.0) CG (158.0,41.0 669.0x870.0) agree
+  · post-write #4988 poll 3 t+130ms AX (158.0,41.0 669.0x870.0) CG (158.0,41.0 669.0x870.0) agree
+  · post-write #4988 stability: reached after 3 read(s), 131 ms
+  · post-verify passed
+APPLY OUTCOME: applied
+  #4988 文本编辑: written original (143.0,284.0 586.0x488.0) target (158.0,41.0 669.0x870.0) actual (158.0,41.0 669.0x870.0) 
+undo record: /Users/wuyelin/Library/Application Support/yWindow/undo/20261127-222819-500.json
+  undo with: .build/debug/ywprobe undo --id 20261127-222819-500 --apply --confirm

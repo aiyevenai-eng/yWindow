@@ -1,0 +1,36 @@
+{
+  "phase": "after-undo",
+  "ok": true,
+  "problems": [],
+  "notes": [
+    "strip max-component Δ=0.00pt  right-edge Δ=0.00pt  (tol 2pt)",
+    "target vs original  Δ=0.00pt  actual={'h': 488, 'w': 586, 'x': 143, 'y': 284}  original={'x': 143.0, 'y': 284.0, 'w': 586.0, 'h': 488.0}",
+    "verify --record last  Δoriginal=0.00pt  Δtarget=382.00pt"
+  ],
+  "beforeStrip": {
+    "h": 674,
+    "w": 148,
+    "x": -6,
+    "y": 181
+  },
+  "afterStrip": {
+    "h": 674,
+    "w": 148,
+    "x": -6,
+    "y": 181
+  },
+  "targetBefore": {
+    "h": 488,
+    "w": 586,
+    "x": 143,
+    "y": 284
+  },
+  "targetAfter": {
+    "h": 488,
+    "w": 586,
+    "x": 143,
+    "y": 284
+  },
+  "deltaOriginalVerify": 0.0,
+  "deltaTargetVerify": 382.0
+}

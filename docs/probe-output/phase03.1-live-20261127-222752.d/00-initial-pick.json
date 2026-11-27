@@ -1,0 +1,917 @@
+{
+  "status": "ok",
+  "message": "",
+  "axTrusted": true,
+  "stageManager": {
+    "enabled": true,
+    "autoHide": false
+  },
+  "stripInset": {
+    "value": 186.0,
+    "source": "measured + margin(8)",
+    "measuredRightEdge": "178.0"
+  },
+  "strip": "(-6.0,173.0 184.0x690.0)",
+  "usable": "(194.0,41.0 1310.0x870.0)",
+  "params": "gap=8.0 padding=8.0 stripInset=186.0 min=200x150",
+  "planError": null,
+  "planMove": null,
+  "defaultPlanDiscarded": {
+    "cgID": 5747,
+    "app": "终端",
+    "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+    "original": "(414.0,238.0 860.0x535.0)",
+    "target": "(194.0,41.0 651.0x870.0)"
+  },
+  "chosen": {
+    "cgID": 4988,
+    "z": 24,
+    "app": "文本编辑",
+    "title": "未命名2",
+    "cg": "(143.0,284.0 586.0x488.0)",
+    "ax": "(143.0,284.0 586.0x488.0)",
+    "ruleA": false,
+    "ruleB": false,
+    "inAXWindowIDs": false,
+    "axMatch": 1,
+    "reason": "eligible"
+  },
+  "conditions": {
+    "C1_ACTIVE_not_rule_AB": true,
+    "C2_unique_pid_bounds_ax_match": true,
+    "C3_not_in_AXWindowsIDs": true,
+    "C4_standard_nonmin_nonfs": true,
+    "C5_position_and_size_settable": true,
+    "reason": "eligible",
+    "eligible": true,
+    "ruleA": false,
+    "ruleB": false,
+    "inAXWindowIDs": false,
+    "axMatch": 1,
+    "all_pass": true
+  },
+  "textEditWindows": [
+    {
+      "cgID": 4988,
+      "z": 24,
+      "app": "文本编辑",
+      "title": "未命名2",
+      "cg": "(143.0,284.0 586.0x488.0)",
+      "ax": "(143.0,284.0 586.0x488.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    }
+  ],
+  "eligibleTextEditWindows": [
+    {
+      "cgID": 4988,
+      "z": 24,
+      "app": "文本编辑",
+      "title": "未命名2",
+      "cg": "(143.0,284.0 586.0x488.0)",
+      "ax": "(143.0,284.0 586.0x488.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    }
+  ],
+  "allWindows": [
+    {
+      "cgID": 5747,
+      "z": 19,
+      "app": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "cg": "(414.0,238.0 860.0x535.0)",
+      "ax": "(414.0,238.0 860.0x535.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4924,
+      "z": 20,
+      "app": "终端",
+      "title": "yWindow — -zsh — 120×30",
+      "cg": "(322.0,243.0 860.0x499.0)",
+      "ax": "(322.0,243.0 860.0x499.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4094,
+      "z": 21,
+      "app": "终端",
+      "title": "wuyelin — run-ax-probe.sh — 120×30",
+      "cg": "(293.0,214.0 860.0x499.0)",
+      "ax": "(293.0,214.0 860.0x499.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4054,
+      "z": 22,
+      "app": "终端",
+      "title": "wuyelin — yw-prompt.command — 120×30",
+      "cg": "(264.0,185.0 860.0x499.0)",
+      "ax": "(264.0,185.0 860.0x499.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4047,
+      "z": 23,
+      "app": "终端",
+      "title": "wuyelin — yw-diag.command — 120×30",
+      "cg": "(235.0,156.0 860.0x499.0)",
+      "ax": "(235.0,156.0 860.0x499.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4988,
+      "z": 24,
+      "app": "文本编辑",
+      "title": "未命名2",
+      "cg": "(143.0,284.0 586.0x488.0)",
+      "ax": "(143.0,284.0 586.0x488.0)",
+      "ruleA": false,
+      "ruleB": false,
+      "inAXWindowIDs": false,
+      "axMatch": 1,
+      "reason": "eligible"
+    },
+    {
+      "cgID": 4190,
+      "z": 27,
+      "app": "Cursor",
+      "title": "",
+      "cg": "(16.0,173.0 126.0x165.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 4369,
+      "z": 30,
+      "app": "Grok Bot",
+      "title": "",
+      "cg": "(16.0,348.0 115.0x131.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 83,
+      "z": 33,
+      "app": "Clash-Neo",
+      "title": "",
+      "cg": "(16.0,504.0 118.0x148.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 459,
+      "z": 37,
+      "app": "ChatGPT",
+      "title": "",
+      "cg": "(16.0,684.0 114.0x158.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    },
+    {
+      "cgID": 1630,
+      "z": 39,
+      "app": "系统设置",
+      "title": "",
+      "cg": "(102.0,668.0 76.0x155.0)",
+      "ax": "-",
+      "ruleA": true,
+      "ruleB": true,
+      "inAXWindowIDs": true,
+      "axMatch": 0,
+      "reason": "C1: staged (rule AB)"
+    }
+  ],
+  "frontmostPid": "60825",
+  "mode": "DRY-RUN (no window will be modified)",
+  "listFrontmostApp": "终端",
+  "listAxTrusted": true,
+  "listClassified": [
+    {
+      "cgWindowID": 5057,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 4988,
+      "classification": "ACTIVE",
+      "owner": "文本编辑",
+      "title": "未命名2",
+      "pid": 74234,
+      "bounds": {
+        "h": 488,
+        "w": 586,
+        "x": 143,
+        "y": 284
+      },
+      "reason": "on-screen layer0 on mouse screen, not in strip, 81% occluded, overlaps strip edge x<178",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 81
+      }
+    },
+    {
+      "cgWindowID": 4190,
+      "classification": "STAGED",
+      "owner": "Cursor",
+      "title": null,
+      "pid": 51728,
+      "bounds": {
+        "h": 165,
+        "w": 126,
+        "x": 16,
+        "y": 173
+      },
+      "reason": "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "signals": {
+        "axMatch": "unmatched",
+        "axWindowIDs": true,
+        "cgRuleA": true,
+        "cgRuleB": true,
+        "occludedPct": 100
+      }
+    },
+    {
+      "cgWindowID": 4094,
+      "classification": "ACTIVE",
+      "owner": "终端",
+      "title": "wuyelin — run-ax-probe.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 499,
+        "w": 860,
+        "x": 293,
+        "y": 214
+      },
+      "reason": "on-screen layer0 on mouse screen, not in strip, 90% occluded",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 90
+      }
+    },
+    {
+      "cgWindowID": 4017,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 1630,
+      "classification": "STAGED",
+      "owner": "系统设置",
+      "title": null,
+      "pid": 42320,
+      "bounds": {
+        "h": 155,
+        "w": 76,
+        "x": 102,
+        "y": 668
+      },
+      "reason": "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "signals": {
+        "axMatch": "unmatched",
+        "axWindowIDs": true,
+        "cgRuleA": true,
+        "cgRuleB": true,
+        "occludedPct": 100
+      }
+    },
+    {
+      "cgWindowID": 5644,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 5246,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 5747,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "AX<->CG match ambiguous (same pid + same bounds)",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 0
+      }
+    },
+    {
+      "cgWindowID": 5736,
+      "classification": "UNCERTAIN",
+      "owner": "终端",
+      "title": "yWindow — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 535,
+        "w": 860,
+        "x": 414,
+        "y": 238
+      },
+      "reason": "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "signals": {
+        "axMatch": "ambiguous",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 4924,
+      "classification": "ACTIVE",
+      "owner": "终端",
+      "title": "yWindow — -zsh — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 499,
+        "w": 860,
+        "x": 322,
+        "y": 243
+      },
+      "reason": "on-screen layer0 on mouse screen, not in strip, 90% occluded",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 90
+      }
+    },
+    {
+      "cgWindowID": 4054,
+      "classification": "ACTIVE",
+      "owner": "终端",
+      "title": "wuyelin — yw-prompt.command — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 499,
+        "w": 860,
+        "x": 264,
+        "y": 185
+      },
+      "reason": "on-screen layer0 on mouse screen, not in strip, 90% occluded",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 90
+      }
+    },
+    {
+      "cgWindowID": 83,
+      "classification": "STAGED",
+      "owner": "Clash-Neo",
+      "title": null,
+      "pid": 486,
+      "bounds": {
+        "h": 148,
+        "w": 118,
+        "x": 16,
+        "y": 504
+      },
+      "reason": "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "signals": {
+        "axMatch": "unmatched",
+        "axWindowIDs": true,
+        "cgRuleA": true,
+        "cgRuleB": true,
+        "occludedPct": 100
+      }
+    },
+    {
+      "cgWindowID": 4047,
+      "classification": "ACTIVE",
+      "owner": "终端",
+      "title": "wuyelin — yw-diag.command — 120×30",
+      "pid": 60825,
+      "bounds": {
+        "h": 499,
+        "w": 860,
+        "x": 235,
+        "y": 156
+      },
+      "reason": "on-screen layer0 on mouse screen, not in strip, 90% occluded",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": false,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false,
+        "occludedPct": 90
+      }
+    },
+    {
+      "cgWindowID": 459,
+      "classification": "STAGED",
+      "owner": "ChatGPT",
+      "title": null,
+      "pid": 28445,
+      "bounds": {
+        "h": 158,
+        "w": 114,
+        "x": 16,
+        "y": 684
+      },
+      "reason": "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "signals": {
+        "axMatch": "unmatched",
+        "axWindowIDs": true,
+        "cgRuleA": true,
+        "cgRuleB": true,
+        "occludedPct": 100
+      }
+    },
+    {
+      "cgWindowID": 117,
+      "classification": "MINIMIZED",
+      "owner": "夸克",
+      "title": "新标签页 - 夸克",
+      "pid": 492,
+      "bounds": {
+        "h": 749,
+        "w": 976,
+        "x": 536,
+        "y": 33
+      },
+      "reason": "AXMinimized=true",
+      "signals": {
+        "axMatch": "matched",
+        "axMinimized": true,
+        "axWindowIDs": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": 4369,
+      "classification": "STAGED",
+      "owner": "Grok Bot",
+      "title": null,
+      "pid": 66466,
+      "bounds": {
+        "h": 131,
+        "w": 115,
+        "x": 16,
+        "y": 348
+      },
+      "reason": "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "signals": {
+        "axMatch": "unmatched",
+        "axWindowIDs": true,
+        "cgRuleA": true,
+        "cgRuleB": true,
+        "occludedPct": 100
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "备忘录",
+      "title": "备忘录 – 4个备忘录",
+      "pid": 449,
+      "bounds": {
+        "h": 859,
+        "w": 1134,
+        "x": 221,
+        "y": 33
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "Clash-Neo",
+      "title": "Clash Neo",
+      "pid": 486,
+      "bounds": {
+        "h": 859,
+        "w": 1072,
+        "x": 171,
+        "y": 33
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "访达",
+      "title": "下载",
+      "pid": 498,
+      "bounds": {
+        "h": 652,
+        "w": 827,
+        "x": 340,
+        "y": 196
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "访达",
+      "title": null,
+      "pid": 498,
+      "bounds": {
+        "h": 982,
+        "w": 1512,
+        "x": 0,
+        "y": 0
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "ChatGPT",
+      "title": "ChatGPT",
+      "pid": 28445,
+      "bounds": {
+        "h": 1867,
+        "w": 1132,
+        "x": 372,
+        "y": -53
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "ChatGPT",
+      "title": "开发工具App",
+      "pid": 28445,
+      "bounds": {
+        "h": 823,
+        "w": 1050,
+        "x": -15,
+        "y": 69
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "Tailscale",
+      "title": "",
+      "pid": 32582,
+      "bounds": {
+        "h": 566,
+        "w": 890,
+        "x": 311,
+        "y": 117
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "Antigravity",
+      "title": "Antigravity",
+      "pid": 41723,
+      "bounds": {
+        "h": 725,
+        "w": 1234,
+        "x": 221,
+        "y": 93
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "系统设置",
+      "title": "Wi‑Fi",
+      "pid": 42320,
+      "bounds": {
+        "h": 859,
+        "w": 723,
+        "x": 630,
+        "y": 66
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "日历",
+      "title": "日历",
+      "pid": 43495,
+      "bounds": {
+        "h": 859,
+        "w": 911,
+        "x": 597,
+        "y": 33
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "Cursor",
+      "title": "Cursor Agents",
+      "pid": 51728,
+      "bounds": {
+        "h": 859,
+        "w": 1148,
+        "x": 275,
+        "y": 51
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "天气",
+      "title": "惠城区",
+      "pid": 52921,
+      "bounds": {
+        "h": 640,
+        "w": 1048,
+        "x": 284,
+        "y": 171
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "Grok Bot",
+      "title": "Grok Bot",
+      "pid": 66466,
+      "bounds": {
+        "h": 760,
+        "w": 1040,
+        "x": 689,
+        "y": 95
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "抖音",
+      "title": "抖音",
+      "pid": 68168,
+      "bounds": {
+        "h": 737,
+        "w": 960,
+        "x": 552,
+        "y": 81
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "文本编辑",
+      "title": "未命名",
+      "pid": 74234,
+      "bounds": {
+        "h": 488,
+        "w": 586,
+        "x": 152,
+        "y": 73
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    },
+    {
+      "cgWindowID": null,
+      "classification": "UNCERTAIN",
+      "owner": "ySync",
+      "title": "总览",
+      "pid": 80289,
+      "bounds": {
+        "h": 720,
+        "w": 1100,
+        "x": 221,
+        "y": 116
+      },
+      "reason": "AX window with no CG bounds match",
+      "signals": {
+        "axMatch": "unmatched",
+        "axMinimized": false,
+        "cgRuleA": false,
+        "cgRuleB": false
+      }
+    }
+  ]
+}
