@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Stub ywprobe for --simulate tests. Never performs AX writes or calls the real binary."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+# Hard refusal: never exec the real tool even if someone points us at it.
+REAL_MARKERS = (".build/debug/ywprobe", "/ywprobe")
+
+SHANGHAI = timezone(timedelta(hours=8))
+
+# Fixture frames (from the 14:13 / 14:29 class of logs; test-only, not used by the live picker).
+TE_ID = 4988
+TE_ORIG = {"x": 143.0, "y": 284.0, "w": 586.0, "h": 488.0}
+TE_TARGET = {"x": 194.0, "y": 41.0, "w": 651.0, "h": 868.0}
+STAGED_TE = 4958
+TERM_ID = 5246
+TERM = {"x": 652.0, "y": 127.0, "w": 860.0, "h": 535.0}
+STAGED = {"x": 16.0, "y": 542.0, "w": 79.0, "h": 101.0}
+STRIP = {"x": -6.0, "y": 198.0, "w": 184.0, "h": 640.0}
+
+OTHER_STAGED = {
+    459: {"x": 16.0, "y": 222.0, "w": 114.0, "h": 150.0},
+    1630: {"x": 102.0, "y": 198.0, "w": 76.0, "h": 152.0},
+    4369: {"x": 16.0, "y": 388.0, "w": 115.0, "h": 129.0},
+    4190: {"x": 16.0, "y": 652.0, "w": 126.0, "h": 165.0},
+}
+
+
+def log_call(args):
+    path = os.environ.get("YW_FAKE_LOG")
+    if not path:
+        return
+    p = Path(path)
+    recs = []
+    if p.exists():
+        try:
+            recs = json.loads(p.read_text())
+        except Exception:
+            recs = []
+    recs.append({"args": args, "has_apply": "--apply" in args})
+    p.write_text(json.dumps(recs, ensure_ascii=False, indent=2))
+
+
+def state_path() -> Path:
+    p = os.environ.get("YW_FAKE_STATE")
+    if not p:
+        p = str(Path(os.environ.get("TMPDIR", "/tmp")) / "yw-fake-state.json")
+    return Path(p)
+
+
+def load_state():
+    p = state_path()
+    if p.exists():
+        return json.loads(p.read_text())
+    return {"phase": "original", "apply_count": 0, "undo_count": 0, "verify_saves": 0}
+
+
+def save_state(st):
+    state_path().parent.mkdir(parents=True, exist_ok=True)
+    state_path().write_text(json.dumps(st, indent=2))
+
+
+def fmt(r):
+    return "({:.1f},{:.1f} {:.1f}x{:.1f})".format(r["x"], r["y"], r["w"], r["h"])
+
+
+def te_frame(st):
+    if st["phase"] == "applied":
+        return dict(TE_TARGET)
+    return dict(TE_ORIG)
+
+
+def bounds(st, extra_term=None):
+    b = {
+        str(TE_ID): te_frame(st),
+        str(STAGED_TE): dict(STAGED),
+        str(TERM_ID): dict(extra_term or TERM),
+    }
+    for i, r in OTHER_STAGED.items():
+        b[str(i)] = dict(r)
+    return b
+
+
+def staged_ids(st, scenario, after_write=False):
+    ids = [459, 1630, 4369, STAGED_TE, 4190]
+    if after_write and scenario == "staging-change":
+        ids = ids + [TERM_ID]
+    return ids
+
+
+def summary(st, scenario, after_write=False):
+    term = dict(TERM)
+    if after_write and scenario == "other-window-moved":
+        term = {"x": 700.0, "y": 127.0, "w": 860.0, "h": 535.0}
+    now = datetime.now(SHANGHAI).isoformat(timespec="milliseconds")
+    return {
+        "takenAt": now,
+        "activeCGIDs": [TE_ID, TERM_ID],
+        "stagedCGIDs": staged_ids(st, scenario, after_write=after_write),
+        "axWindowIDGroups": [[459, 1630], [4369], [STAGED_TE], [4190]],
+        "frontmostPID": 60825,
+        "mouseDisplayID": 1,
+        "stripRect": dict(STRIP),
+        "windowBounds": bounds(st, extra_term=term),
+    }
+
+
+def print_move_test(st, args, scenario):
+    # Optional identity-mismatch: after some targeted calls, pretend the id is gone / not TextEdit.
+    cg = None
+    if "--cg-id" in args:
+        i = args.index("--cg-id")
+        if i + 1 < len(args):
+            try:
+                cg = int(args[i + 1])
+            except ValueError:
+                cg = None
+
+    targeted_calls = st.get("targeted_dry_runs", 0)
+    # Count this invocation if it is a targeted dry-run or apply.
+    if cg is not None:
+        st["targeted_dry_runs"] = targeted_calls + 1
+        save_state(st)
+
+    mismatch = scenario == "identity-mismatch" and st.get("targeted_dry_runs", 0) >= 2
+
+    te_reason = "eligible"
+    te_flags = "A=n B=n IDs=n axMatch=1"
+    te_ax = fmt(te_frame(st))
+    te_app = "文本编辑"
+    te_title = "未命名2"
+    if mismatch:
+        te_reason = "C2: no AX window matches (pid+bounds ±2pt)"
+        te_flags = "A=n B=n IDs=n axMatch=0"
+        te_ax = "-"
+        te_app = "未知"
+        te_title = ""
+
+    fr = te_frame(st)
+    taken = datetime.now(SHANGHAI).isoformat(timespec="milliseconds")
+    lines = [
+        "== ywprobe move-test" + (" --cg-id %s" % cg if cg is not None else ""),
+        "MODE: %s   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo"
+        % ("APPLY (real AX writes)" if "--apply" in args else "DRY-RUN (no window will be modified)"),
+        "taken: %s  AXIsProcessTrusted: true  StageManager: true autoHide: false" % taken,
+        "mouse CG (805,311)",
+        "  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x884.0)  <- mouse strip=(-6.0,198.0 184.0x640.0)",
+        "  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0",
+        "  AXWindowsIDs groups: [[459, 1630], [4369], [4958], [4190]]   frontmost pid: 60825",
+        "  windows considered (on-screen, layer 0, regular apps):",
+        '    #5246 z=19 终端 "wuyelin — ywprobe — 120×30" cg=%s ax=%s A=n B=n IDs=n axMatch=1 -> eligible'
+        % (fmt(TERM), fmt(TERM)),
+        '    #%s z=24 %s "%s" cg=%s ax=%s %s -> %s'
+        % (TE_ID, te_app, te_title, fmt(fr), te_ax, te_flags, te_reason),
+        '    #4958 z=36 文本编辑 "" cg=%s ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)'
+        % fmt(STAGED),
+        "-- PLAN left-half",
+        "  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150",
+        "  usable area: (194.0,41.0 1310.0x868.0)",
+    ]
+    if mismatch:
+        lines.append("  ERROR: cg id %s not eligible: %s" % (cg, te_reason))
+        lines.append("DRY-RUN: plan has errors; nothing would be applied. No window was modified.")
+        print("\n".join(lines))
+        return 1
+    if cg is None:
+        lines.append('  MOVE #5246 终端 "wuyelin — ywprobe — 120×30"')
+        lines.append("       original %s" % fmt(TERM))
+        lines.append("       target   %s" % fmt(TE_TARGET))
+        lines.append("  note: no --cg-id given: picked the frontmost eligible window (5246); --apply requires an explicit --cg-id")
+    else:
+        lines.append('  MOVE #%s 文本编辑 "未命名2"' % TE_ID)
+        lines.append("       original %s" % fmt(fr))
+        lines.append("       target   %s" % fmt(TE_TARGET))
+        lines.append("  note: targeted dry-run with --cg-id")
+    if "--apply" in args:
+        lines.append("APPLY OUTCOME: written")
+        lines.append("  #%s 文本编辑: written original %s target %s actual %s" % (TE_ID, fmt(TE_ORIG), fmt(TE_TARGET), fmt(TE_TARGET)))
+    else:
+        lines.append("DRY-RUN OK: no window was modified.")
+    print("\n".join(lines))
+    return 0
+
+
+def cmd_list(args):
+    print(json.dumps({"classified": [], "axTrusted": True, "frontmostApp": "Terminal"}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_move_test(args, st, scenario):
+    if "--apply" in args:
+        if "--confirm" not in args:
+            print("REFUSED: --apply requires --confirm. Nothing was changed.")
+            return 2
+        if scenario == "restore-incomplete":
+            print("MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo")
+            print("APPLY OUTCOME: RESTORE INCOMPLETE")
+            print("RESTORE INCOMPLETE: post-check failed and rollback did not fully restore.")
+            return 1
+        st["phase"] = "applied"
+        st["apply_count"] = st.get("apply_count", 0) + 1
+        save_state(st)
+        return print_move_test(st, args, scenario)
+    return print_move_test(st, args, scenario)
+
+
+def cmd_undo(args, st, scenario):
+    if "--apply" in args:
+        if scenario == "restore-incomplete-undo":
+            print("MODE: APPLY (real AX writes)")
+            print("UNDO OUTCOME: RESTORE INCOMPLETE")
+            print("RESTORE INCOMPLETE")
+            return 1
+        st["phase"] = "original"
+        st["undo_count"] = st.get("undo_count", 0) + 1
+        save_state(st)
+        print("MODE: APPLY (real AX writes)   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo")
+        print("UNDO OUTCOME: restored")
+        print("  #%s 文本编辑: restored" % TE_ID)
+        return 0
+    print("MODE: DRY-RUN (no window will be modified)")
+    print("DRY-RUN: no window was modified. Add --apply --confirm to restore (from Terminal.app).")
+    return 0
+
+
+def cmd_verify(args, st, scenario):
+    save_to = None
+    if "--save" in args:
+        i = args.index("--save")
+        if i + 1 < len(args):
+            save_to = args[i + 1]
+    after_write = st.get("phase") == "applied"
+    data = summary(st, scenario, after_write=after_write)
+    if save_to:
+        Path(save_to).write_text(json.dumps(data, ensure_ascii=False, indent=2))
+        print("summary saved to %s" % save_to)
+        st["verify_saves"] = st.get("verify_saves", 0) + 1
+        save_state(st)
+    if "--record" in args:
+        cur = te_frame(st)
+        if st["phase"] == "original":
+            d_orig, d_tgt = 0.00, 123.00
+        else:
+            d_orig, d_tgt = 123.00, 0.00
+        print("record last outcome: %s" % ("restored" if st["phase"] == "original" else "written"))
+        print(
+            "  #%s 文本编辑 status=written current=%s Δoriginal=%.2fpt Δtarget=%.2fpt"
+            % (TE_ID, fmt(cur), d_orig, d_tgt)
+        )
+    print("taken: %s  AXIsProcessTrusted: true  StageManager: true autoHide: false" % data["takenAt"])
+    return 0
+
+
+def main(argv):
+    # Safety: if this stub is somehow replaced or asked to chain, refuse.
+    for a in argv:
+        if "AXUIElementSetAttributeValue" in a:
+            print("REFUSED: stub will not perform AX writes", file=sys.stderr)
+            return 2
+    log_call(argv)
+    scenario = os.environ.get("YW_FAKE_SCENARIO", "happy")
+    st = load_state()
+    if not argv:
+        print("usage: ywprobe list|move-test|undo|verify ...")
+        return 2
+    cmd = argv[0]
+    if cmd == "list":
+        return cmd_list(argv)
+    if cmd == "move-test":
+        return cmd_move_test(argv, st, scenario)
+    if cmd == "undo":
+        return cmd_undo(argv, st, scenario)
+    if cmd == "verify":
+        return cmd_verify(argv, st, scenario)
+    print("unknown subcommand")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

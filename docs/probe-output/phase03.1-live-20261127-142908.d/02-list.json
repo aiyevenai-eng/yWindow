@@ -1,0 +1,4685 @@
+{
+  "axMatchStats" : {
+    "ambiguous" : 1,
+    "cgClaimedByMultipleAX" : 0,
+    "matched" : 6,
+    "unmatched" : 15
+  },
+  "axNote" : "AX trusted. AX<->CG matching = pid + bounds (±2pt), no private _AXUIElementGetWindow.",
+  "axTrusted" : true,
+  "axWindowIDsEnabled" : true,
+  "axWindowIDsMapping" : [
+    {
+      "cgBounds" : {
+        "h" : 145,
+        "w" : 115,
+        "x" : 16,
+        "y" : 198
+      },
+      "cgOnScreen" : true,
+      "cgOwner" : "Grok Bot",
+      "id" : 4369,
+      "kind" : "app window (layer 0)"
+    },
+    {
+      "cgBounds" : {
+        "h" : 145,
+        "w" : 126,
+        "x" : 16,
+        "y" : 356
+      },
+      "cgOnScreen" : true,
+      "cgOwner" : "Cursor",
+      "id" : 4190,
+      "kind" : "app window (layer 0)"
+    },
+    {
+      "cgBounds" : {
+        "h" : 99,
+        "w" : 79,
+        "x" : 16,
+        "y" : 528
+      },
+      "cgOnScreen" : true,
+      "cgOwner" : "文本编辑",
+      "id" : 4958,
+      "kind" : "app window (layer 0)"
+    },
+    {
+      "cgBounds" : {
+        "h" : 155,
+        "w" : 114,
+        "x" : 16,
+        "y" : 662
+      },
+      "cgOnScreen" : true,
+      "cgOwner" : "ChatGPT",
+      "id" : 459,
+      "kind" : "app window (layer 0)"
+    },
+    {
+      "cgBounds" : {
+        "h" : 154,
+        "w" : 76,
+        "x" : 102,
+        "y" : 645
+      },
+      "cgOnScreen" : true,
+      "cgOwner" : "系统设置",
+      "id" : 1630,
+      "kind" : "app window (layer 0)"
+    }
+  ],
+  "axWindowIDsRaw" : [
+    4369,
+    4190,
+    4958,
+    459,
+    1630
+  ],
+  "axWindows" : [
+    {
+      "app" : "备忘录",
+      "bundleID" : "com.apple.Notes",
+      "focused" : false,
+      "frame" : {
+        "h" : 859,
+        "w" : 1134,
+        "x" : 221,
+        "y" : 33
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 449,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "备忘录 – 4个备忘录"
+    },
+    {
+      "app" : "Clash-Neo",
+      "bundleID" : "io.github.clash-neo",
+      "focused" : false,
+      "frame" : {
+        "h" : 859,
+        "w" : 1072,
+        "x" : 171,
+        "y" : 33
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 486,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Clash Neo"
+    },
+    {
+      "app" : "夸克",
+      "bundleID" : "com.quark.desktop",
+      "focused" : false,
+      "frame" : {
+        "h" : 749,
+        "w" : 976,
+        "x" : 536,
+        "y" : 33
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        117
+      ],
+      "minimized" : true,
+      "pid" : 492,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "新标签页 - 夸克"
+    },
+    {
+      "app" : "访达",
+      "bundleID" : "com.apple.finder",
+      "focused" : false,
+      "frame" : {
+        "h" : 652,
+        "w" : 827,
+        "x" : 340,
+        "y" : 196
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 498,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "下载"
+    },
+    {
+      "app" : "访达",
+      "bundleID" : "com.apple.finder",
+      "focused" : false,
+      "frame" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "main" : false,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 498,
+      "positionSettable" : false,
+      "role" : "AXScrollArea",
+      "sizeSettable" : false
+    },
+    {
+      "app" : "ChatGPT",
+      "bundleID" : "com.openai.codex",
+      "focused" : false,
+      "frame" : {
+        "h" : 1867,
+        "w" : 1138,
+        "x" : 368,
+        "y" : 6
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 28445,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : false,
+      "subrole" : "AXDialog",
+      "title" : "ChatGPT"
+    },
+    {
+      "app" : "ChatGPT",
+      "bundleID" : "com.openai.codex",
+      "focused" : false,
+      "frame" : {
+        "h" : 823,
+        "w" : 1050,
+        "x" : 167,
+        "y" : 66
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 28445,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "开发工具App"
+    },
+    {
+      "app" : "Tailscale",
+      "bundleID" : "io.tailscale.ipn.macsys",
+      "focused" : false,
+      "frame" : {
+        "h" : 566,
+        "w" : 890,
+        "x" : 311,
+        "y" : 117
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 32582,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : ""
+    },
+    {
+      "app" : "Antigravity",
+      "bundleID" : "com.google.antigravity",
+      "focused" : false,
+      "frame" : {
+        "h" : 725,
+        "w" : 1234,
+        "x" : 221,
+        "y" : 93
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 41723,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Antigravity"
+    },
+    {
+      "app" : "系统设置",
+      "bundleID" : "com.apple.systempreferences",
+      "focused" : false,
+      "frame" : {
+        "h" : 859,
+        "w" : 723,
+        "x" : 630,
+        "y" : 66
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 42320,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Wi‑Fi"
+    },
+    {
+      "app" : "日历",
+      "bundleID" : "com.apple.iCal",
+      "focused" : false,
+      "frame" : {
+        "h" : 859,
+        "w" : 911,
+        "x" : 597,
+        "y" : 33
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 43495,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "日历"
+    },
+    {
+      "app" : "Cursor",
+      "bundleID" : "com.todesktop.230313mzl4w4u92",
+      "focused" : false,
+      "frame" : {
+        "h" : 859,
+        "w" : 1148,
+        "x" : 275,
+        "y" : 51
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 51728,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Cursor Agents"
+    },
+    {
+      "app" : "天气",
+      "bundleID" : "com.apple.weather",
+      "focused" : false,
+      "frame" : {
+        "h" : 640,
+        "w" : 1048,
+        "x" : 284,
+        "y" : 171
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 52921,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "惠城区"
+    },
+    {
+      "app" : "终端",
+      "bundleID" : "com.apple.Terminal",
+      "focused" : false,
+      "frame" : {
+        "h" : 535,
+        "w" : 860,
+        "x" : 652,
+        "y" : 127
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "ambiguous",
+      "matchedCGWindowIDs" : [
+        5057,
+        4017,
+        5246
+      ],
+      "minimized" : false,
+      "pid" : 60825,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "yWindow — ywprobe ◂ bash scripts\/phase03.1-live-test.sh — 120×30"
+    },
+    {
+      "app" : "终端",
+      "bundleID" : "com.apple.Terminal",
+      "focused" : false,
+      "frame" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 322,
+        "y" : 243
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        4924
+      ],
+      "minimized" : false,
+      "pid" : 60825,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "yWindow — -zsh — 120×30"
+    },
+    {
+      "app" : "终端",
+      "bundleID" : "com.apple.Terminal",
+      "focused" : false,
+      "frame" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 293,
+        "y" : 214
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        4094
+      ],
+      "minimized" : false,
+      "pid" : 60825,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "wuyelin — run-ax-probe.sh — 120×30"
+    },
+    {
+      "app" : "终端",
+      "bundleID" : "com.apple.Terminal",
+      "focused" : false,
+      "frame" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 264,
+        "y" : 185
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        4054
+      ],
+      "minimized" : false,
+      "pid" : 60825,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "wuyelin — yw-prompt.command — 120×30"
+    },
+    {
+      "app" : "终端",
+      "bundleID" : "com.apple.Terminal",
+      "focused" : false,
+      "frame" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 235,
+        "y" : 156
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        4047
+      ],
+      "minimized" : false,
+      "pid" : 60825,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "wuyelin — yw-diag.command — 120×30"
+    },
+    {
+      "app" : "Grok Bot",
+      "bundleID" : "com.anysphere.sand",
+      "focused" : false,
+      "frame" : {
+        "h" : 760,
+        "w" : 1040,
+        "x" : 236,
+        "y" : 47
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 66466,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "Grok Bot"
+    },
+    {
+      "app" : "抖音",
+      "bundleID" : "com.bytedance.douyin.desktop",
+      "focused" : false,
+      "frame" : {
+        "h" : 737,
+        "w" : 960,
+        "x" : 552,
+        "y" : 81
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 68168,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "抖音"
+    },
+    {
+      "app" : "文本编辑",
+      "bundleID" : "com.apple.TextEdit",
+      "focused" : false,
+      "frame" : {
+        "h" : 488,
+        "w" : 586,
+        "x" : 143,
+        "y" : 284
+      },
+      "fullScreen" : false,
+      "main" : true,
+      "match" : "matched",
+      "matchedCGWindowIDs" : [
+        4988
+      ],
+      "minimized" : false,
+      "pid" : 74234,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "未命名2"
+    },
+    {
+      "app" : "文本编辑",
+      "bundleID" : "com.apple.TextEdit",
+      "focused" : false,
+      "frame" : {
+        "h" : 488,
+        "w" : 586,
+        "x" : 152,
+        "y" : 73
+      },
+      "fullScreen" : false,
+      "main" : false,
+      "match" : "unmatched",
+      "matchedCGWindowIDs" : [
+
+      ],
+      "minimized" : false,
+      "pid" : 74234,
+      "positionSettable" : true,
+      "role" : "AXWindow",
+      "sizeSettable" : true,
+      "subrole" : "AXStandardWindow",
+      "title" : "未命名"
+    }
+  ],
+  "cgAllCount" : 270,
+  "cgOnScreen" : [
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 18,
+        "w" : 9,
+        "x" : 975,
+        "y" : 628
+      },
+      "id" : 3,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 2147483630,
+      "owner" : "Window Server",
+      "pid" : 166,
+      "zIndex" : 0
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 29,
+        "w" : 29,
+        "x" : 1331,
+        "y" : 2
+      },
+      "id" : 5403,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 2147483630,
+      "name" : "StatusIndicator",
+      "owner" : "Window Server",
+      "pid" : 166,
+      "zIndex" : 1
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 29,
+        "w" : 29,
+        "x" : 1331,
+        "y" : 2
+      },
+      "id" : 5402,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 2147483630,
+      "name" : "StatusIndicator",
+      "owner" : "Window Server",
+      "pid" : 166,
+      "zIndex" : 2
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 34,
+        "w" : 268,
+        "x" : 622,
+        "y" : 0
+      },
+      "id" : 5394,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "ynotch",
+      "pid" : 2686,
+      "zIndex" : 3
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 36,
+        "x" : 898,
+        "y" : 0
+      },
+      "id" : 217,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 4
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 32,
+        "x" : 934,
+        "y" : 0
+      },
+      "id" : 4512,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 5
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 34,
+        "x" : 966,
+        "y" : 0
+      },
+      "id" : 109,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 6
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 16,
+        "x" : 1000,
+        "y" : 0
+      },
+      "id" : 262,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 7
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 38,
+        "x" : 1016,
+        "y" : 0
+      },
+      "id" : 203,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 8
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 27,
+        "x" : 1054,
+        "y" : 0
+      },
+      "id" : 218,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 9
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 38,
+        "x" : 1081,
+        "y" : 0
+      },
+      "id" : 193,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 10
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 38,
+        "x" : 1119,
+        "y" : 0
+      },
+      "id" : 116,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 11
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 38,
+        "x" : 1157,
+        "y" : 0
+      },
+      "id" : 30,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 12
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 44,
+        "x" : 1195,
+        "y" : 0
+      },
+      "id" : 186,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 13
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 42,
+        "x" : 1239,
+        "y" : 0
+      },
+      "id" : 22,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 14
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 32,
+        "x" : 1281,
+        "y" : 0
+      },
+      "id" : 52,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 15
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 42,
+        "x" : 1313,
+        "y" : 0
+      },
+      "id" : 32,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 16
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 159,
+        "x" : 1355,
+        "y" : 0
+      },
+      "id" : 28,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 25,
+      "owner" : "控制中心",
+      "pid" : 495,
+      "zIndex" : 17
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "id" : 4546,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 24,
+      "name" : "Menubar",
+      "owner" : "Window Server",
+      "pid" : 166,
+      "zIndex" : 18
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "id" : 13,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 20,
+      "owner" : "程序坞",
+      "pid" : 494,
+      "zIndex" : 19
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 1867,
+        "w" : 1138,
+        "x" : 368,
+        "y" : 6
+      },
+      "id" : 1230,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 3,
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "zIndex" : 20
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 1,
+        "w" : 1,
+        "x" : 1511,
+        "y" : 981
+      },
+      "id" : 192,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 3,
+      "owner" : "PixPin",
+      "pid" : 2677,
+      "zIndex" : 21
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 535,
+        "w" : 860,
+        "x" : 652,
+        "y" : 127
+      },
+      "id" : 5246,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "终端",
+      "pid" : 60825,
+      "zIndex" : 22
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 322,
+        "y" : 243
+      },
+      "id" : 4924,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "终端",
+      "pid" : 60825,
+      "zIndex" : 23
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 293,
+        "y" : 214
+      },
+      "id" : 4094,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "终端",
+      "pid" : 60825,
+      "zIndex" : 24
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 264,
+        "y" : 185
+      },
+      "id" : 4054,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "终端",
+      "pid" : 60825,
+      "zIndex" : 25
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 235,
+        "y" : 156
+      },
+      "id" : 4047,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "终端",
+      "pid" : 60825,
+      "zIndex" : 26
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 488,
+        "w" : 586,
+        "x" : 143,
+        "y" : 284
+      },
+      "id" : 4988,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "zIndex" : 27
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 284
+      },
+      "id" : 5404,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 28
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 115,
+        "x" : 16,
+        "y" : 198
+      },
+      "id" : 1635,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 29
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 115,
+        "x" : 16,
+        "y" : 198
+      },
+      "id" : 4369,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "zIndex" : 30
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 458
+      },
+      "id" : 5401,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 31
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 126,
+        "x" : 16,
+        "y" : 356
+      },
+      "id" : 1632,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 32
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 126,
+        "x" : 16,
+        "y" : 356
+      },
+      "id" : 4190,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "zIndex" : 33
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 584
+      },
+      "id" : 5242,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 34
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 99,
+        "w" : 79,
+        "x" : 16,
+        "y" : 528
+      },
+      "id" : 2525,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 35
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 99,
+        "w" : 79,
+        "x" : 16,
+        "y" : 528
+      },
+      "id" : 4958,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "zIndex" : 36
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : 30,
+        "y" : 774
+      },
+      "id" : 5320,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 37
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 774
+      },
+      "id" : 5319,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 38
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 155,
+        "w" : 114,
+        "x" : 16,
+        "y" : 662
+      },
+      "id" : 2555,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 39
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 155,
+        "w" : 114,
+        "x" : 16,
+        "y" : 662
+      },
+      "id" : 459,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "zIndex" : 40
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 154,
+        "w" : 76,
+        "x" : 102,
+        "y" : 645
+      },
+      "id" : 1767,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 41
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 154,
+        "w" : 76,
+        "x" : 102,
+        "y" : 645
+      },
+      "id" : 1630,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "zIndex" : 42
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 180,
+        "w" : 180,
+        "x" : 188,
+        "y" : 41
+      },
+      "id" : 62,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : -2147483601,
+      "owner" : "通知中心",
+      "pid" : 545,
+      "zIndex" : 43
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 180,
+        "w" : 360,
+        "x" : 8,
+        "y" : 221
+      },
+      "id" : 63,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : -2147483601,
+      "owner" : "通知中心",
+      "pid" : 545,
+      "zIndex" : 44
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 180,
+        "w" : 180,
+        "x" : 8,
+        "y" : 41
+      },
+      "id" : 61,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : -2147483601,
+      "owner" : "通知中心",
+      "pid" : 545,
+      "zIndex" : 45
+    }
+  ],
+  "classified" : [
+    {
+      "bounds" : {
+        "h" : 535,
+        "w" : 860,
+        "x" : 652,
+        "y" : 127
+      },
+      "cgWindowID" : 5057,
+      "classification" : "UNCERTAIN",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "ambiguous",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "yWindow — ywprobe ◂ bash scripts\/phase03.1-live-test.sh — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 488,
+        "w" : 586,
+        "x" : 143,
+        "y" : 284
+      },
+      "cgWindowID" : 4988,
+      "classification" : "ACTIVE",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "on-screen layer0 on mouse screen, not in strip, 78% occluded, overlaps strip edge x<178",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 78
+      },
+      "title" : "未命名2"
+    },
+    {
+      "bounds" : {
+        "h" : 125,
+        "w" : 162,
+        "x" : -178,
+        "y" : 385
+      },
+      "cgWindowID" : 4506,
+      "classification" : "OFF_SCREEN",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4505,
+      "classification" : "IGNORED",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4503,
+      "classification" : "IGNORED",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4502,
+      "classification" : "IGNORED",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 4372,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4368,
+      "classification" : "IGNORED",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4367,
+      "classification" : "IGNORED",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4366,
+      "classification" : "IGNORED",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4365,
+      "classification" : "IGNORED",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 123,
+        "w" : 209,
+        "x" : -225,
+        "y" : 386
+      },
+      "cgWindowID" : 4195,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 145,
+        "w" : 126,
+        "x" : 16,
+        "y" : 356
+      },
+      "cgWindowID" : 4190,
+      "classification" : "STAGED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : true,
+        "cgRuleA" : true,
+        "cgRuleB" : true,
+        "occludedPct" : 100
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 293,
+        "y" : 214
+      },
+      "cgWindowID" : 4094,
+      "classification" : "ACTIVE",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "on-screen layer0 on mouse screen, not in strip, 93% occluded",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 93
+      },
+      "title" : "wuyelin — run-ax-probe.sh — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 4075,
+      "classification" : "OFF_SCREEN",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4016,
+      "classification" : "IGNORED",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 3048,
+      "classification" : "IGNORED",
+      "owner" : "Gemini",
+      "pid" : 53609,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 3045,
+      "classification" : "IGNORED",
+      "owner" : "Gemini",
+      "pid" : 53609,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 3043,
+      "classification" : "HIDDEN_APP",
+      "owner" : "Gemini",
+      "pid" : 53609,
+      "reason" : "NSRunningApplication.isHidden",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2978,
+      "classification" : "IGNORED",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2976,
+      "classification" : "IGNORED",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2975,
+      "classification" : "IGNORED",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1762,
+      "classification" : "IGNORED",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1761,
+      "classification" : "IGNORED",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1760,
+      "classification" : "IGNORED",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1759,
+      "classification" : "IGNORED",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 535,
+        "w" : 860,
+        "x" : 652,
+        "y" : 127
+      },
+      "cgWindowID" : 4017,
+      "classification" : "UNCERTAIN",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "in AX list (current Space?) but not on-screen; staged overflow or other state -> skip",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "ambiguous",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "yWindow — ywprobe ◂ bash scripts\/phase03.1-live-test.sh — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4014,
+      "classification" : "IGNORED",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1561,
+      "classification" : "IGNORED",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1560,
+      "classification" : "IGNORED",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1559,
+      "classification" : "IGNORED",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1558,
+      "classification" : "IGNORED",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 154,
+        "w" : 76,
+        "x" : 102,
+        "y" : 645
+      },
+      "cgWindowID" : 1630,
+      "classification" : "STAGED",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : true,
+        "cgRuleA" : true,
+        "cgRuleB" : true,
+        "occludedPct" : 100
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1627,
+      "classification" : "IGNORED",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4955,
+      "classification" : "IGNORED",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2934,
+      "classification" : "IGNORED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4504,
+      "classification" : "IGNORED",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 97,
+        "w" : 151,
+        "x" : -167,
+        "y" : 399
+      },
+      "cgWindowID" : 906,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 111,
+        "w" : 140,
+        "x" : -156,
+        "y" : 392
+      },
+      "cgWindowID" : 672,
+      "classification" : "OFF_SCREEN",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 670,
+      "classification" : "IGNORED",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 3047,
+      "classification" : "IGNORED",
+      "owner" : "Gemini",
+      "pid" : 53609,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 535,
+        "w" : 860,
+        "x" : 652,
+        "y" : 127
+      },
+      "cgWindowID" : 5246,
+      "classification" : "UNCERTAIN",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "AX<->CG match ambiguous (same pid + same bounds)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "ambiguous",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 0
+      },
+      "title" : "yWindow — ywprobe ◂ bash scripts\/phase03.1-live-test.sh — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 457,
+      "classification" : "IGNORED",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 409,
+      "classification" : "OFF_SCREEN",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 206,
+      "classification" : "IGNORED",
+      "owner" : "Downie → Music",
+      "pid" : 2648,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 2982,
+      "classification" : "OFF_SCREEN",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 109,
+        "w" : 177,
+        "x" : -193,
+        "y" : 393
+      },
+      "cgWindowID" : 2980,
+      "classification" : "OFF_SCREEN",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 620,
+        "w" : 900,
+        "x" : 306,
+        "y" : 97
+      },
+      "cgWindowID" : 201,
+      "classification" : "OFF_SCREEN",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2977,
+      "classification" : "IGNORED",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 99,
+        "w" : 79,
+        "x" : 16,
+        "y" : 528
+      },
+      "cgWindowID" : 4958,
+      "classification" : "STAGED",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : true,
+        "cgRuleA" : true,
+        "cgRuleB" : true,
+        "occludedPct" : 100
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 4957,
+      "classification" : "OFF_SCREEN",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4956,
+      "classification" : "IGNORED",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4954,
+      "classification" : "IGNORED",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4953,
+      "classification" : "IGNORED",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 32,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 33
+      },
+      "cgWindowID" : 178,
+      "classification" : "IGNORED",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 145,
+        "w" : 154,
+        "x" : -170,
+        "y" : 375
+      },
+      "cgWindowID" : 1763,
+      "classification" : "OFF_SCREEN",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 949,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 33
+      },
+      "cgWindowID" : 166,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 2944,
+      "classification" : "IGNORED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 165,
+      "classification" : "IGNORED",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 164,
+      "classification" : "IGNORED",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 163,
+      "classification" : "IGNORED",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 162,
+      "classification" : "IGNORED",
+      "owner" : "Arc",
+      "pid" : 476,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 322,
+        "y" : 243
+      },
+      "cgWindowID" : 4924,
+      "classification" : "ACTIVE",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "on-screen layer0 on mouse screen, not in strip, 51% occluded",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 51
+      },
+      "title" : "yWindow — -zsh — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 160,
+      "classification" : "IGNORED",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 159,
+      "classification" : "IGNORED",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 158,
+      "classification" : "IGNORED",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 157,
+      "classification" : "IGNORED",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 156,
+      "classification" : "OFF_SCREEN",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2933,
+      "classification" : "IGNORED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2932,
+      "classification" : "IGNORED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 2931,
+      "classification" : "IGNORED",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 4517,
+      "classification" : "OFF_SCREEN",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 145,
+        "w" : 192,
+        "x" : -208,
+        "y" : 375
+      },
+      "cgWindowID" : 149,
+      "classification" : "OFF_SCREEN",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 680,
+        "w" : 1040,
+        "x" : 236,
+        "y" : 81
+      },
+      "cgWindowID" : 146,
+      "classification" : "OFF_SCREEN",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 910,
+      "classification" : "IGNORED",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 264,
+        "y" : 185
+      },
+      "cgWindowID" : 4054,
+      "classification" : "ACTIVE",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "on-screen layer0 on mouse screen, not in strip, 93% occluded",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 93
+      },
+      "title" : "wuyelin — yw-prompt.command — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 145,
+        "w" : 181,
+        "x" : -197,
+        "y" : 375
+      },
+      "cgWindowID" : 83,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 499,
+        "w" : 860,
+        "x" : 235,
+        "y" : 156
+      },
+      "cgWindowID" : 4047,
+      "classification" : "ACTIVE",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "on-screen layer0 on mouse screen, not in strip, 92% occluded",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : false,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false,
+        "occludedPct" : 92
+      },
+      "title" : "wuyelin — yw-diag.command — 120×30"
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 77,
+      "classification" : "IGNORED",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 76,
+      "classification" : "IGNORED",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 75,
+      "classification" : "IGNORED",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 3046,
+      "classification" : "IGNORED",
+      "owner" : "Gemini",
+      "pid" : 53609,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 70,
+      "classification" : "IGNORED",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 155,
+        "w" : 114,
+        "x" : 16,
+        "y" : 662
+      },
+      "cgWindowID" : 459,
+      "classification" : "STAGED",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : true,
+        "cgRuleA" : true,
+        "cgRuleB" : true,
+        "occludedPct" : 100
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 456,
+      "classification" : "IGNORED",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 455,
+      "classification" : "IGNORED",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 454,
+      "classification" : "IGNORED",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 48,
+      "classification" : "IGNORED",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4015,
+      "classification" : "IGNORED",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 45,
+      "classification" : "IGNORED",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 4013,
+      "classification" : "IGNORED",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 43,
+      "classification" : "IGNORED",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 392,
+        "w" : 480,
+        "x" : 516,
+        "y" : 155
+      },
+      "cgWindowID" : 238,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Downie → Music",
+      "pid" : 2648,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1629,
+      "classification" : "IGNORED",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 41,
+      "classification" : "IGNORED",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1628,
+      "classification" : "IGNORED",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 1626,
+      "classification" : "IGNORED",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 131,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 130,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 129,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 128,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 1,
+        "w" : 1,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 119,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 1,
+        "w" : 1,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 118,
+      "classification" : "IGNORED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 749,
+        "w" : 976,
+        "x" : 536,
+        "y" : 33
+      },
+      "cgWindowID" : 117,
+      "classification" : "MINIMIZED",
+      "owner" : "夸克",
+      "pid" : 492,
+      "reason" : "AXMinimized=true",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "matched",
+        "axMinimized" : true,
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "新标签页 - 夸克"
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 909,
+      "classification" : "IGNORED",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 908,
+      "classification" : "IGNORED",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 907,
+      "classification" : "IGNORED",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 500,
+        "w" : 500,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 113,
+      "classification" : "OFF_SCREEN",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "not in CG on-screen list (shelved \/ other Space \/ internal)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 205,
+      "classification" : "IGNORED",
+      "owner" : "Downie → Music",
+      "pid" : 2648,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 211,
+      "classification" : "IGNORED",
+      "owner" : "Downie → Music",
+      "pid" : 2648,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 33,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgWindowID" : 210,
+      "classification" : "IGNORED",
+      "owner" : "Downie → Music",
+      "pid" : 2648,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : 0,
+        "y" : 482
+      },
+      "cgWindowID" : 4019,
+      "classification" : "IGNORED",
+      "owner" : "终端",
+      "pid" : 60825,
+      "reason" : "tiny \/ menu-bar-sized helper (<80x60)",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 145,
+        "w" : 115,
+        "x" : 16,
+        "y" : 198
+      },
+      "cgWindowID" : 4369,
+      "classification" : "STAGED",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axWindowIDs" : true,
+        "cgRuleA" : true,
+        "cgRuleB" : true,
+        "occludedPct" : 100
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 859,
+        "w" : 1134,
+        "x" : 221,
+        "y" : 33
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "备忘录",
+      "pid" : 449,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "备忘录 – 4个备忘录"
+    },
+    {
+      "bounds" : {
+        "h" : 859,
+        "w" : 1072,
+        "x" : 171,
+        "y" : 33
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "Clash-Neo",
+      "pid" : 486,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "Clash Neo"
+    },
+    {
+      "bounds" : {
+        "h" : 652,
+        "w" : 827,
+        "x" : 340,
+        "y" : 196
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "下载"
+    },
+    {
+      "bounds" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "访达",
+      "pid" : 498,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      }
+    },
+    {
+      "bounds" : {
+        "h" : 1867,
+        "w" : 1138,
+        "x" : 368,
+        "y" : 6
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "ChatGPT"
+    },
+    {
+      "bounds" : {
+        "h" : 823,
+        "w" : 1050,
+        "x" : 167,
+        "y" : 66
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "ChatGPT",
+      "pid" : 28445,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "开发工具App"
+    },
+    {
+      "bounds" : {
+        "h" : 566,
+        "w" : 890,
+        "x" : 311,
+        "y" : 117
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "Tailscale",
+      "pid" : 32582,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : ""
+    },
+    {
+      "bounds" : {
+        "h" : 725,
+        "w" : 1234,
+        "x" : 221,
+        "y" : 93
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "Antigravity",
+      "pid" : 41723,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "Antigravity"
+    },
+    {
+      "bounds" : {
+        "h" : 859,
+        "w" : 723,
+        "x" : 630,
+        "y" : 66
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "系统设置",
+      "pid" : 42320,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "Wi‑Fi"
+    },
+    {
+      "bounds" : {
+        "h" : 859,
+        "w" : 911,
+        "x" : 597,
+        "y" : 33
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "日历",
+      "pid" : 43495,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "日历"
+    },
+    {
+      "bounds" : {
+        "h" : 859,
+        "w" : 1148,
+        "x" : 275,
+        "y" : 51
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "Cursor",
+      "pid" : 51728,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "Cursor Agents"
+    },
+    {
+      "bounds" : {
+        "h" : 640,
+        "w" : 1048,
+        "x" : 284,
+        "y" : 171
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "天气",
+      "pid" : 52921,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "惠城区"
+    },
+    {
+      "bounds" : {
+        "h" : 760,
+        "w" : 1040,
+        "x" : 236,
+        "y" : 47
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "Grok Bot",
+      "pid" : 66466,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "Grok Bot"
+    },
+    {
+      "bounds" : {
+        "h" : 737,
+        "w" : 960,
+        "x" : 552,
+        "y" : 81
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "抖音",
+      "pid" : 68168,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "抖音"
+    },
+    {
+      "bounds" : {
+        "h" : 488,
+        "w" : 586,
+        "x" : 152,
+        "y" : 73
+      },
+      "classification" : "UNCERTAIN",
+      "owner" : "文本编辑",
+      "pid" : 74234,
+      "reason" : "AX window with no CG bounds match",
+      "screenIndex" : 0,
+      "signals" : {
+        "axMatch" : "unmatched",
+        "axMinimized" : false,
+        "cgRuleA" : false,
+        "cgRuleB" : false
+      },
+      "title" : "未命名"
+    }
+  ],
+  "comparison" : {
+    "agree_not_staged" : 6,
+    "agree_staged" : 5
+  },
+  "config" : {
+    "stripInsetFallback" : 190,
+    "stripMargin" : 8,
+    "useAXWindowIDs" : true
+  },
+  "configPath" : "config\/ywindow.json",
+  "executablePath" : ".\/.build\/debug\/ywprobe",
+  "frontmostApp" : "终端",
+  "mouseCG" : [
+    979.19921875,
+    637.96875
+  ],
+  "mouseCocoa" : [
+    979.19921875,
+    344.03125
+  ],
+  "mouseScreenIndex" : 0,
+  "osVersion" : "Version 26.4 (Build 25E246)",
+  "pid" : 79922,
+  "ppid" : 79816,
+  "processName" : "ywprobe",
+  "screenCaptureAccess" : false,
+  "screens" : [
+    {
+      "backingScale" : 2,
+      "cgBounds" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cgVisibleFrame" : {
+        "h" : 886,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 33
+      },
+      "cocoaFrame" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "cocoaVisibleFrame" : {
+        "h" : 886,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 63
+      },
+      "containsMouse" : true,
+      "displayID" : 1,
+      "index" : 0,
+      "isMain" : true,
+      "name" : "Built-in Retina Display"
+    }
+  ],
+  "stageManager" : {
+    "AppWindowGroupingBehavior" : "1",
+    "AutoHide" : "0",
+    "GloballyEnabled" : "1",
+    "HideDesktop" : "1",
+    "StageManagerHideWidgets" : "0",
+    "StandardHideWidgets" : "0",
+    "dock.orientation" : "nil(bottom)"
+  },
+  "stripAXTree" : [
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXTitle",
+        "AXChildren",
+        "AXFocusedUIElement"
+      ],
+      "depth" : 0,
+      "frame" : {
+        "h" : 0,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "role" : "AXApplication",
+      "title" : "WindowManager"
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXFocused",
+        "AXParent",
+        "AXChildren",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame"
+      ],
+      "depth" : 1,
+      "frame" : {
+        "h" : 982,
+        "w" : 1512,
+        "x" : 0,
+        "y" : 0
+      },
+      "role" : "AXGroup"
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXEnabled",
+        "AXFocused",
+        "AXOrientation",
+        "AXParent",
+        "AXChildren",
+        "AXSelectedChildren",
+        "AXVisibleChildren",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame"
+      ],
+      "depth" : 2,
+      "frame" : {
+        "h" : 0,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "role" : "AXList"
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXTitle",
+        "AXEnabled",
+        "AXFocused",
+        "AXParent",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame",
+        "AXWindowsIDs"
+      ],
+      "depth" : 3,
+      "frame" : {
+        "h" : 128.13487881981033,
+        "w" : 175.34246575342465,
+        "x" : 16,
+        "y" : 198.0194942044257
+      },
+      "role" : "AXButton",
+      "windowIDs" : [
+        4369
+      ]
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXTitle",
+        "AXEnabled",
+        "AXFocused",
+        "AXParent",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame",
+        "AXWindowsIDs"
+      ],
+      "depth" : 3,
+      "frame" : {
+        "h" : 144.82613277133825,
+        "w" : 193.55110642781875,
+        "x" : 16,
+        "y" : 356.154373024236
+      },
+      "role" : "AXButton",
+      "windowIDs" : [
+        4190
+      ]
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXTitle",
+        "AXEnabled",
+        "AXFocused",
+        "AXParent",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame",
+        "AXWindowsIDs"
+      ],
+      "depth" : 3,
+      "frame" : {
+        "h" : 96,
+        "w" : 115.27868852459017,
+        "x" : 16,
+        "y" : 530.9805057955743
+      },
+      "role" : "AXButton",
+      "windowIDs" : [
+        4958
+      ]
+    },
+    {
+      "attributeNames" : [
+        "AXRole",
+        "AXRoleDescription",
+        "AXTitle",
+        "AXEnabled",
+        "AXFocused",
+        "AXParent",
+        "AXTopLevelUIElement",
+        "AXWindow",
+        "AXPosition",
+        "AXSize",
+        "AXFrame",
+        "AXWindowsIDs"
+      ],
+      "depth" : 3,
+      "frame" : {
+        "h" : 160.0000000000001,
+        "w" : 205.60978115688897,
+        "x" : 16,
+        "y" : 656.9805057955741
+      },
+      "role" : "AXButton",
+      "windowIDs" : [
+        459,
+        1630
+      ]
+    }
+  ],
+  "stripInset" : {
+    "fallback" : 190,
+    "margin" : 8,
+    "measuredRightEdge" : 178,
+    "source" : "measured (WindowManager on-screen windows) + margin",
+    "value" : 186
+  },
+  "stripMeasuredCG" : {
+    "h" : 640,
+    "w" : 184,
+    "x" : -6,
+    "y" : 198
+  },
+  "stripWindowsCG" : [
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 284
+      },
+      "id" : 5404,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 28
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 458
+      },
+      "id" : 5401,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 31
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 486,
+        "w" : 585,
+        "x" : 142,
+        "y" : 283
+      },
+      "id" : 4990,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 498,
+        "w" : 856,
+        "x" : 292,
+        "y" : 213
+      },
+      "id" : 4650,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 4514,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 498,
+        "w" : 856,
+        "x" : 263,
+        "y" : 184
+      },
+      "id" : 4989,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 4528,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 3734,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 99,
+        "w" : 79,
+        "x" : 16,
+        "y" : 528
+      },
+      "id" : 2525,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 35
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 534,
+        "w" : 854,
+        "x" : 649,
+        "y" : 126
+      },
+      "id" : 2490,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 2313,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 154,
+        "w" : 76,
+        "x" : 102,
+        "y" : 645
+      },
+      "id" : 1767,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 41
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 155,
+        "w" : 114,
+        "x" : 16,
+        "y" : 662
+      },
+      "id" : 2555,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 39
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 115,
+        "x" : 16,
+        "y" : 198
+      },
+      "id" : 1635,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 29
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 126,
+        "x" : 16,
+        "y" : 356
+      },
+      "id" : 1632,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 32
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 123,
+        "w" : 209,
+        "x" : -225,
+        "y" : 386
+      },
+      "id" : 1478,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 1017,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 181,
+        "x" : -197,
+        "y" : 375
+      },
+      "id" : 1001,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 154,
+        "x" : -170,
+        "y" : 375
+      },
+      "id" : 985,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 584
+      },
+      "id" : 5242,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 34
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 145,
+        "w" : 192,
+        "x" : -208,
+        "y" : 375
+      },
+      "id" : 1217,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 2991,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 109,
+        "w" : 177,
+        "x" : -193,
+        "y" : 393
+      },
+      "id" : 987,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 97,
+        "w" : 151,
+        "x" : -167,
+        "y" : 399
+      },
+      "id" : 986,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 125,
+        "w" : 162,
+        "x" : -178,
+        "y" : 385
+      },
+      "id" : 984,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 498,
+        "w" : 855,
+        "x" : 321,
+        "y" : 242
+      },
+      "id" : 983,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 498,
+        "w" : 856,
+        "x" : 234,
+        "y" : 155
+      },
+      "id" : 982,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : 30,
+        "y" : 774
+      },
+      "id" : 5320,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 37
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -6,
+        "y" : 774
+      },
+      "id" : 5319,
+      "inOnScreenOnlyList" : true,
+      "isOnscreen" : true,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452,
+      "zIndex" : 38
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 4237,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 64,
+        "w" : 64,
+        "x" : -102,
+        "y" : 415
+      },
+      "id" : 2025,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    },
+    {
+      "alpha" : 1,
+      "bounds" : {
+        "h" : 111,
+        "w" : 140,
+        "x" : -156,
+        "y" : 392
+      },
+      "id" : 1988,
+      "inOnScreenOnlyList" : false,
+      "isOnscreen" : false,
+      "layer" : 0,
+      "owner" : "WindowManager",
+      "pid" : 452
+    }
+  ],
+  "timestamp" : "2026-11-27T14:29:10+08:00"
+}

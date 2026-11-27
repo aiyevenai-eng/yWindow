@@ -174,6 +174,25 @@ def test_blank_content_does_not_rely_on_title():
     check(lib.is_blank_document_text("x") is False, "non-empty is not blank")
 
 
+
+def test_live_script_does_not_expand_unbraced_title_before_unicode():
+    """The 14:29 crash: macOS Bash 3.2 + set -u treated “$title” as a variable named title”/title?."""
+    script = Path(__file__).resolve().parent / "phase03.1-live-test.sh"
+    text = script.read_text(encoding="utf-8")
+    check(script.is_file(), "live-test.sh exists")
+    check("${title}" in text, "script uses braced ${title}")
+    check("$title”" not in text and "$title?" not in text, "no unbraced $title before typographic quote or ?")
+    import re
+    bad = 0
+    for line in text.splitlines():
+        for m in re.finditer(r"\$([A-Za-z_][A-Za-z0-9_]*)(?!\{)", line):
+            after = line[m.end():m.end() + 1]
+            if after and ord(after) > 127:
+                bad += 1
+                print("unbraced $%s before unicode: %s" % (m.group(1), line.strip()))
+    check(bad == 0, "no unbraced $VAR immediately before a non-ASCII character")
+
+
 def main() -> int:
     test_141347_one_eligible_and_one_staged_is_not_ambiguous()
     test_default_dry_run_plan_is_not_shown_for_other_window()
@@ -181,6 +200,7 @@ def main() -> int:
     test_two_eligible_textedits_are_ambiguous()
     test_unavailable_windows_do_not_count()
     test_blank_content_does_not_rely_on_title()
+    test_live_script_does_not_expand_unbraced_title_before_unicode()
     print(f"test_phase03.1-live-lib: {passed} checks passed, {failed} failed")
     return 0 if failed == 0 else 1
 

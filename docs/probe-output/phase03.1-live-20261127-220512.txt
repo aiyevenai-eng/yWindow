@@ -1,0 +1,71 @@
+============================================================
+yWindow Phase 03.1  单窗口真实移动 / 缩放 / 撤销测试
+开始时间: 2026-11-27 22:05:12 CST
+工作目录: /Users/wuyelin/Projects/yWindow
+日志文件: docs/probe-output/phase03.1-live-20261127-220512.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-220512.d
+============================================================
+MODE: --probe-only（只读：选择目标并展示定向 dry-run 计划；不会请求 YES，不会 --apply）
+2026-11-27 22:05:12 CST ywprobe: ./.build/debug/ywprobe  (Nov 27 11:55 ./.build/debug/ywprobe)
+
+2026-11-27 22:05:12 CST 第一轮只读探测（先看当前舞台是否已有空白文本编辑窗口；
+          此时还不主动激活已在运行的 TextEdit，以免切换台前调度分组）
+2026-11-27 22:05:12 CST list --json exit=0  (docs/probe-output/phase03.1-live-20261127-220512.d/00-initial-list.json)
+
+----- 2026-11-27 22:05:12 CST READ-ONLY: ./.build/debug/ywprobe move-test -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-220512.d/00-initial-move-test.txt
+== ywprobe move-test
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T22:05:13.240+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (547,559)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,176.0 184.0x684.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[4190], [5473], [83], [459, 1630]]   frontmost pid: 66466
+  windows considered (on-screen, layer 0, regular apps):
+    #4369 z=21 Grok Bot "Grok Bot" cg=(236.0,47.0 1040.0x760.0) ax=(236.0,47.0 1040.0x760.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4190 z=24 Cursor "" cg=(16.0,176.0 126.0x165.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #5473 z=27 ySync "" cg=(16.0,351.0 121.0x125.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #83 z=30 Clash-Neo "" cg=(16.0,501.0 118.0x148.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #459 z=34 ChatGPT "" cg=(16.0,681.0 114.0x158.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=36 系统设置 "" cg=(102.0,664.0 76.0x156.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x870.0)
+  MOVE #4369 Grok Bot "Grok Bot"
+       original (236.0,47.0 1040.0x760.0)
+       target   (194.0,41.0 651.0x870.0)
+  note: no --cg-id given: picked the frontmost eligible window (4369); --apply requires an explicit --cg-id
+DRY-RUN OK: no window was modified.
+{"status": "not_found", "id": null, "message": "探测未看到任何文本编辑（TextEdit）窗口。"}
+2026-11-27 22:05:13 CST 初探状态: not_found
+
+==================== 测试计划（只读，尚未写入） ====================
+辅助功能 AXIsProcessTrusted: True
+台前调度: enabled=True  autoHide=False
+本轮实测保护宽度: 186.0pt  [measured + margin(8)]  条右缘: 178.0
+条区域: (-6.0,176.0 184.0x684.0)
+本轮计算的可用区: (194.0,41.0 1310.0x870.0)
+布局参数: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+MODE: DRY-RUN (no window will be modified)
+
+探测到的文本编辑窗口:
+  （无）
+
+
+五项写入条件（外加不得为 STAGED）:
+
+其他窗口（Grok Bot、终端等）只观察、不操作:
+  #4369  Grok Bot  “Grok Bot”  cg=(236.0,47.0 1040.0x760.0)  -> eligible
+  #4190  Cursor  “”  cg=(16.0,176.0 126.0x165.0)  -> C1: staged (rule AB)
+  #5473  ySync  “”  cg=(16.0,351.0 121.0x125.0)  -> C1: staged (rule AB)
+  #83  Clash-Neo  “”  cg=(16.0,501.0 118.0x148.0)  -> C1: staged (rule AB)
+  #459  ChatGPT  “”  cg=(16.0,681.0 114.0x158.0)  -> C1: staged (rule AB)
+  #1630  系统设置  “”  cg=(102.0,664.0 76.0x156.0)  -> C1: staged (rule AB)
+
+说明: 探测未看到任何文本编辑（TextEdit）窗口。
+====================================================================
+
+【停止】2026-11-27 22:05:13 CST  探测未看到文本编辑窗口（--probe-only / --simulate 不会打开或激活任何窗口）。
+未继续执行任何进一步的 --apply。系统保持当前状态。
+完整日志: docs/probe-output/phase03.1-live-20261127-220512.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-220512.d
