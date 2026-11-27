@@ -1,5 +1,6 @@
 // Phase 03 subcommands: move-test, split2, undo, verify. Default = dry-run (no writes).
 import AppKit
+import ApplicationServices
 import Foundation
 import YWCore
 import YWSystem
@@ -54,6 +55,8 @@ enum Phase03CLI {
             print("UNDO OUTCOME: \(out.outcome)")
             for e in out.entries { print("  #\(e.cgWindowID ?? 0) \(e.app): \(e.status.rawValue) \(e.note ?? "")") }
             return out.outcome == "restored" ? 0 : 1
+        case "diag-app":
+            return diagApp(pid: val("--pid").flatMap(Int32.init), bundle: val("--bundle"), name: val("--name"))
         case "verify":
             let s = SnapshotTaker.capture(opts)
             printHeader(s)
@@ -127,6 +130,55 @@ enum Phase03CLI {
         for e in r.record.entries { print("  #\(e.cgWindowID ?? 0) \(e.app): \(e.status.rawValue) original \(e.original) target \(e.target) actual \(e.actual.map { "\($0)" } ?? "-") \(e.note ?? "")") }
         if let u = r.recordURL { print("undo record: \(u.path)\n  undo with: .build/debug/ywprobe undo --id \(r.record.id) --apply --confirm") }
         return r.succeeded ? 0 : 1
+    }
+
+    /// READ-ONLY diagnostics for a "target not found" path: process state, the app's AX windows,
+    /// its windows in the FULL CG list (kCGWindowListOptionAll, incl. off-screen) and the on-screen visible list.
+    /// Never writes, never activates anything.
+    static func diagApp(pid: Int32?, bundle: String?, name: String?) -> Int32 {
+        let apps = NSWorkspace.shared.runningApplications.filter { a in
+            if let p = pid { return a.processIdentifier == p }
+            if let b = bundle { return a.bundleIdentifier == b }
+            if let n = name { return a.localizedName == n || a.executableURL?.lastPathComponent == n }
+            return false
+        }
+        print("DIAG target: pid=\(pid.map(String.init) ?? "-") bundle=\(bundle ?? "-") name=\(name ?? "-")")
+        if apps.isEmpty { print("DIAG process: NOT RUNNING (no NSRunningApplication matches) — app quit or never launched") }
+        let onIDs = Set(((CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]]) ?? [])
+            .compactMap { $0[kCGWindowNumber as String] as? Int })
+        let all = (CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as? [[String: Any]]) ?? []
+        func bounds(_ d: [String: Any]) -> String {
+            guard let b = d[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b) else { return "-" }
+            return String(format: "(%.0f,%.0f %.0fx%.0f)", r.origin.x, r.origin.y, r.size.width, r.size.height)
+        }
+        for a in apps {
+            print("DIAG process: pid=\(a.processIdentifier) name=\(a.localizedName ?? "-") bundle=\(a.bundleIdentifier ?? "-") hidden=\(a.isHidden) terminated=\(a.isTerminated) active=\(a.isActive) finishedLaunching=\(a.isFinishedLaunching) policy=\(a.activationPolicy.rawValue)")
+            let el = AXUIElementCreateApplication(a.processIdentifier)
+            var v: CFTypeRef?
+            let err = AXUIElementCopyAttributeValue(el, "AXWindows" as CFString, &v)
+            let wins = (v as? [AXUIElement]) ?? []
+            print("DIAG AX windows: count=\(wins.count) (AXError \(err.rawValue))")
+            for w in wins {
+                func str(_ k: String) -> String { var x: CFTypeRef?; AXUIElementCopyAttributeValue(w, k as CFString, &x); return (x as? String) ?? (x.map { "\($0)" } ?? "-") }
+                var pv: CFTypeRef?, sv: CFTypeRef?
+                AXUIElementCopyAttributeValue(w, "AXPosition" as CFString, &pv); AXUIElementCopyAttributeValue(w, "AXSize" as CFString, &sv)
+                var p = CGPoint.zero, s = CGSize.zero
+                if let pv { AXValueGetValue(pv as! AXValue, .cgPoint, &p) }
+                if let sv { AXValueGetValue(sv as! AXValue, .cgSize, &s) }
+                print(String(format: "  AX \"%@\" subrole=%@ minimized=%@ frame=(%.0f,%.0f %.0fx%.0f)", str("AXTitle"), str("AXSubrole"), str("AXMinimized"), p.x, p.y, s.width, s.height))
+            }
+            let mine = all.filter { ($0[kCGWindowOwnerPID as String] as? Int32) == a.processIdentifier }
+            print("DIAG CG windows (optionAll) for pid: count=\(mine.count)")
+            for d in mine {
+                let id = d[kCGWindowNumber as String] as? Int ?? 0
+                print("  CG #\(id) layer=\(d[kCGWindowLayer as String] ?? "-") onScreen=\(onIDs.contains(id)) alpha=\(d[kCGWindowAlpha as String] ?? "-") name=\(d[kCGWindowName as String] ?? "-") bounds=\(bounds(d))")
+            }
+        }
+        print("DIAG on-screen visible list (layer 0):")
+        for d in all where onIDs.contains(d[kCGWindowNumber as String] as? Int ?? -1) && (d[kCGWindowLayer as String] as? Int) == 0 {
+            print("  #\(d[kCGWindowNumber as String] ?? "-") \(d[kCGWindowOwnerName as String] ?? "-") pid=\(d[kCGWindowOwnerPID as String] ?? "-") \(bounds(d))")
+        }
+        return apps.isEmpty ? 1 : 0
     }
 
     static func printHeader(_ s: Snapshot) {

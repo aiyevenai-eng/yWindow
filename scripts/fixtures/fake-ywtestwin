@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Fake ywtestwin for --simulate. NEVER creates real windows. Mimics the control protocol of the real app:
+writes --ready-file (pid, token, CG ids 6001/6002, titles), polls --control-dir for `activate` (-> writes
+`activated`, sets stage=testwin, bumps act counter) and `quit` (-> writes quit-ack, exits).
+Env: YW_FAKE_TW_NOREADY=1 -> never writes the ready file (launch failure); YW_FAKE_TW_NOACTIVATE=1 -> ignores
+activation (stage stays terminal)."""
+import json, os, sys, time
+
+a = sys.argv[1:]
+v = lambda n: a[a.index(n) + 1] if n in a else None
+tok, ready, ctl = v("--token") or "tok", v("--ready-file"), v("--control-dir")
+os.makedirs(ctl, exist_ok=True)
+open(os.path.join(ctl, "stage"), "w").write("terminal 0")
+if os.environ.get("YW_FAKE_TW_NOREADY") != "1":
+    json.dump({"pid": os.getpid(), "token": tok, "windows": [
+        {"letter": "A", "title": "yWindow-Test-A-%s" % tok, "cgWindowID": 6001},
+        {"letter": "B", "title": "yWindow-Test-B-%s" % tok, "cgWindowID": 6002}]}, open(ready + ".tmp", "w"))
+    os.replace(ready + ".tmp", ready)
+t0 = time.time()
+while time.time() - t0 < 120:
+    if os.path.exists(os.path.join(ctl, "quit")):
+        open(os.path.join(ctl, "quit-ack"), "w").write("quit\n")
+        sys.exit(0)
+    p = os.path.join(ctl, "activate")
+    if os.path.exists(p):
+        os.remove(p)
+        if os.environ.get("YW_FAKE_TW_NOACTIVATE") != "1":
+            n = int(open(os.path.join(ctl, "stage")).read().split()[1]) + 1
+            open(os.path.join(ctl, "stage"), "w").write("testwin %d" % n)
+            with open(os.path.join(ctl, "activations"), "a") as f:
+                f.write("%d\n" % n)
+        open(os.path.join(ctl, "activated"), "w").write("ok\n")
+    time.sleep(0.05)

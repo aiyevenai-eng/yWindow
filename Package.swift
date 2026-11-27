@@ -20,6 +20,12 @@ let package = Package(
             path: "Sources/ywprobe",
             linkerSettings: [.linkedFramework("AppKit"), .linkedFramework("ApplicationServices")]
         ),
+        // Project-owned test windows for live tests (AppKit, CLT only). Never touches other apps.
+        .executableTarget(
+            name: "ywtestwin",
+            path: "Sources/ywtestwin",
+            linkerSettings: [.linkedFramework("AppKit")]
+        ),
         .executableTarget(
             name: "ywcore-tests",
             dependencies: ["YWCore"],

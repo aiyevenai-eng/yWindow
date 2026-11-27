@@ -3,7 +3,11 @@
 
 State: $YW_FAKE_STATE (json). Call log: $YW_FAKE_LOG. Scenario: $YW_FAKE_SCENARIO
   happy | second-fails | size-clamped | never-converge | identity-after-yes | group-change-once |
-  group-change-always | strip-change | other-window-moved | rollback-incomplete | one-textedit | staged | too-many
+  group-change-always | strip-change | other-window-moved | rollback-incomplete | one-textedit | staged | too-many |
+  no-textedit | tw-vanish-after-yes
+Test-window mode: active when $YW_TESTWIN_READY points to a ready file written by fixtures/fake-ywtestwin.
+  The stage (terminal|testwin + activation count) is read from <control-dir>/stage; `fake-activate-terminal`
+  sets it back to terminal. Scenario triggers are keyed on activation count (1 = preview, 2 = after YES, ...).
 """
 import json, os, sys
 
@@ -40,7 +44,71 @@ def fmt(r):
     return "(%.1f,%.1f %.1fx%.1f)" % r
 
 
+READY = os.environ.get("YW_TESTWIN_READY", "")
+
+
+def tw():
+    """(ready dict, stage, activation count) in test-window mode, else None."""
+    if not READY or not os.path.exists(READY):
+        return None
+    d = json.load(open(READY))
+    stage, n = "terminal", 0
+    try:
+        stage, n = open(os.path.join(os.path.dirname(READY), "stage")).read().split()
+        n = int(n)
+    except Exception:
+        pass
+    return d, stage, n
+
+
 def world(st):
+    t = tw()
+    if t is not None:
+        return world_tw(st, *t)
+    return world_te(st)
+
+
+def world_tw(st, ready, stage, act):
+    inset, strip = 186.0, STRIP
+    changed = False
+    if SC == "group-change-once" and act >= 2:
+        changed = True
+    if SC == "group-change-always" and act >= 2 and act % 2 == 0:
+        changed = True
+    if SC == "strip-change" and st.get("expect_dry", 0) >= 1:
+        changed = True
+    if changed:
+        inset, strip = 150.0, (-6, 181, 148, 674)
+    tA = (194.0, 41.0, 651.0, 870.0) if inset == 186.0 else (158.0, 41.0, 669.0, 870.0)
+    tB = (853.0, 41.0, 651.0, 870.0) if inset == 186.0 else (835.0, 41.0, 669.0, 870.0)
+    titles = {int(w["cgWindowID"]): w["title"] for w in ready["windows"]}
+    fa, fb = ORIG[A], ORIG[B]
+    if st["phase"] == "applied":
+        fa, fb = tA, tB
+    wins = {}
+    staged = {4369: ("Grok Bot", "", (16, 363, 115, 129)), 4190: ("Cursor", "", (16, 674, 126, 168))}
+    gone = SC == "tw-vanish-after-yes" and act >= 2
+    if stage == "testwin":
+        if not gone:
+            wins[A] = ("ywtestwin", titles[A], fa, "eligible")
+            if not (SC == "identity-after-yes" and act >= 2):
+                wins[B] = ("ywtestwin", titles[B], fb, "eligible")
+            else:
+                wins[6099] = ("ywtestwin", "yWindow-Test-B-other", fb, "eligible")
+        staged[TERM] = ("终端", "", (16, 520, 97, 94))
+    else:
+        wins[TERM] = ("终端", "yWindow — bash scripts/phase03.2-live-test.sh", (414, 238, 860, 535), "eligible")
+        if not gone:
+            staged[A] = ("ywtestwin", "", (16, 690, 82, 112))
+            staged[B] = ("ywtestwin", "", (32, 690, 81, 112))
+    if changed and SC in ("group-change-once", "group-change-always"):
+        wins[459] = ("ChatGPT", "开发工具App", (72, 69, 1050, 823), "eligible")
+    if changed:
+        staged.pop(4190)
+    return inset, strip, wins, staged, (tA, tB)
+
+
+def world_te(st):
     """inset, strip, active ids, staged ids, windows dict id->(app,title,frame,reason)."""
     inset, strip = 186.0, STRIP
     changed = False
@@ -59,7 +127,9 @@ def world(st):
     fa, fb = ORIG[A], ORIG[B]
     if st["phase"] == "applied":
         fa, fb = tA, tB
-    if SC not in ("staged",):
+    if SC == "no-textedit":
+        pass
+    elif SC not in ("staged",):
         wins[A] = ("文本编辑", "未命名", fa, "eligible")
         if SC != "one-textedit" or st.get("second_created"):
             wins[B] = ("文本编辑", "未命名2", fb, "eligible")
@@ -140,6 +210,8 @@ def cmd_split2(args, st):
         print("REFUSED: split2 --apply requires --cg-ids A,B"); return 2
     if ids and not apply:
         st["planfp"] += 1
+        if val(args, "--expect-fingerprint") is not None:
+            st["expect_dry"] = st.get("expect_dry", 0) + 1
     out = ["== ywprobe " + " ".join(args), "MODE: %s   config: config/ywindow.json   undo dir: /tmp/yw-fake-undo" %
            ("APPLY (real AX writes)" if apply else "DRY-RUN (no window will be modified)")]
     out += header(st)
@@ -263,6 +335,27 @@ def main():
         return cmd_verify(argv, st)
     if c == "list":
         print(json.dumps({"classified": []})); return 0
+    if c == "fake-activate-terminal":   # simulated `tell application "Terminal" to activate`
+        t = tw()
+        if t is not None:
+            open(os.path.join(os.path.dirname(READY), "stage"), "w").write("terminal %d" % t[2])
+        return 0
+    if c == "diag-app":
+        t = tw()
+        if t is not None and not (SC == "tw-vanish-after-yes" and t[2] >= 2):
+            print("DIAG process: pid=%s name=ywtestwin hidden=false terminated=false" % t[0]["pid"])
+            print("DIAG AX windows: count=2")
+            print("DIAG CG windows (optionAll) for pid: count=2")
+        elif t is not None:
+            print("DIAG process: pid=%s name=ywtestwin hidden=false terminated=false" % t[0]["pid"])
+            print("DIAG AX windows: count=0 (AXError 0)")
+            print("DIAG CG windows (optionAll) for pid: count=0")
+        else:
+            print("DIAG process: pid=74234 name=文本编辑 bundle=com.apple.TextEdit hidden=false terminated=false")
+            print("DIAG AX windows: count=0 (AXError 0)")
+            print("DIAG CG windows (optionAll) for pid: count=0")
+        print("DIAG on-screen visible list (layer 0):")
+        return 0
     if c == "fake-create-second":   # used by the script's simulated "make new document"
         st["second_created"] = True; save(st); return 0
     if c == "move-test":

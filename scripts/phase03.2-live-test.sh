@@ -1,6 +1,13 @@
 #!/bin/bash
 # phase03.2-live-test.sh
-# Phase 03.2 live test: left/right split of TWO blank TextEdit windows (split2), undo, verify.
+# Phase 03.2 live test: left/right split of TWO test windows (split2), undo, verify.
+# DEFAULT targets: the project-owned test app `ywtestwin` (two blank, resizable windows without close/minimize
+# buttons, automatic/sudden termination disabled, unique per-run titles "yWindow-Test-A/B-<token>").
+# The script launches it, brings ITS OWN stage forward by asking the app to activate itself, computes the plan,
+# returns to Terminal for the uppercase YES, re-activates the test app, re-checks the plan fingerprint, writes,
+# and quits the test app at the end (always, via trap). No user window is ever a target.
+# --textedit : legacy fallback using two blank TextEdit documents (not recommended: in run 224727 two clicks in
+#              TextEdit closed the empty documents while the YES prompt was open).
 # MUST be launched from Terminal.app. Prints the plan for both windows, waits for uppercase YES,
 # re-checks the plan after YES (re-prompts at most 2 times if it changed), then runs up to 3 cycles of
 #   split2 --apply --cg-ids A,B --confirm --expect-fingerprint <approved>  ->  undo --apply --confirm  ->  verify
@@ -14,6 +21,7 @@ set -o pipefail
 
 PROBE_ONLY=0
 SIMULATE=0
+TARGET_SOURCE="testwin"
 SIMULATE_ANSWER=""
 _next=""
 for _arg in "$@"; do
@@ -27,6 +35,7 @@ for _arg in "$@"; do
   case "${_arg}" in
     --probe-only) PROBE_ONLY=1 ;;
     --simulate) SIMULATE=1 ;;
+    --textedit) TARGET_SOURCE="textedit" ;;
     --answer) _next="--answer" ;;
     --apply|--confirm)
       echo "REFUSED: 本脚本不接受 ${_arg} 作为自身参数。真实写入只能在终端交互中输入 YES 之后，由脚本内部调用 ywprobe。"
@@ -74,10 +83,10 @@ exec > >(tee -a "${LOG}") 2>&1
 
 write_summary() {
   # write_summary <ok:true|false> <completedCycles> <reason>
-  "${PYTHON}" - "${SUM}" "$1" "$2" "$3" "${IDS:-}" "${LOG}" "${RUNDIR}" "${FP:-}" "${REPROMPTS:-0}" <<'PY'
+  "${PYTHON}" - "${SUM}" "$1" "$2" "$3" "${IDS:-}" "${LOG}" "${RUNDIR}" "${FP:-}" "${REPROMPTS:-0}" "${TARGET_SOURCE:-}" <<'PY'
 import json, sys
-p, ok, cyc, reason, ids, log, rundir, fp, rep = sys.argv[1:10]
-json.dump({"ok": ok == "true", "completedCycles": int(cyc), "reason": reason, "cgIDs": ids, "approvedFingerprint": fp,
+p, ok, cyc, reason, ids, log, rundir, fp, rep, src = sys.argv[1:11]
+json.dump({"ok": ok == "true", "completedCycles": int(cyc), "reason": reason, "targetSource": src, "cgIDs": ids, "approvedFingerprint": fp,
            "reprompts": int(rep), "log": log, "rundir": rundir}, open(p, "w"), ensure_ascii=False, indent=2)
 PY
 }
@@ -149,7 +158,8 @@ assert_no_apply() {
 
 activate_terminal() {
   # Only re-focuses Terminal itself (where this script runs). Never activates/raises any other app.
-  if [[ "${PROBE_ONLY}" -eq 1 || "${SIMULATE}" -eq 1 ]]; then return 0; fi
+  if [[ "${SIMULATE}" -eq 1 ]]; then "${YW}" fake-activate-terminal >/dev/null 2>&1 || true; return 0; fi
+  if [[ "${PROBE_ONLY}" -eq 1 ]]; then return 0; fi   # probe-only never activates Terminal (Stage Manager restores the stage when the test app quits)
   osascript -e 'tell application "Terminal" to activate' >/dev/null 2>&1 || true
   sleep 0.5
 }
@@ -168,7 +178,11 @@ probe() {
   "${cmd[@]}" >"${RUNDIR}/${tag}-split2.txt" 2>&1 || rc=$?
   echo "exit=${rc}  saved ${RUNDIR}/${tag}-split2.txt"
   grep -E "strip inset|usable area|MOVE #|original|target |ERROR|PLAN-FINGERPRINT|PLAN CHANGED|EXPECT|^  - " "${RUNDIR}/${tag}-split2.txt" || true
-  lib2 pick2 "${RUNDIR}/${tag}-split2.txt" "${RUNDIR}/${tag}-pick.json" >/dev/null
+  if [[ "${TARGET_SOURCE}" == "testwin" && -n "${READY}" ]]; then
+    lib2 pick2 "${RUNDIR}/${tag}-split2.txt" "${RUNDIR}/${tag}-pick.json" "${READY}" >/dev/null
+  else
+    lib2 pick2 "${RUNDIR}/${tag}-split2.txt" "${RUNDIR}/${tag}-pick.json" >/dev/null
+  fi
   return ${rc}
 }
 
@@ -200,6 +214,7 @@ check_document_blank() {
 # both_blank <pick.json> <tag>
 both_blank() {
   local pick="$1" tag="$2" t0="" t1=""
+  if [[ "${TARGET_SOURCE}" == "testwin" ]]; then return 0; fi   # own test windows have no document content
   t0="$(lib2 title "${pick}" 0)"
   t1="$(lib2 title "${pick}" 1)"
   check_document_blank "${t0}" "${RUNDIR}/${tag}-content-0.json" || return 1
@@ -212,13 +227,14 @@ print_stage_instructions() {
 
 【需要您手动操作一次 —— 脚本不会改台前调度分组，也不会写入】
 
+（仅 --textedit 模式；只有在左侧条中确实检测到文本编辑缩略图时才会显示本提示）
 两个空白「文本编辑」窗口必须和这个「终端」窗口同时在主舞台上。
 请只做这一步：
   把屏幕左侧台前调度条里「文本编辑」那一组的缩略图，拖到主舞台（当前终端窗口所在的区域）上松开。
   （不要点击缩略图——点击会切换整个舞台，终端会被收起。）
 然后在本终端重新运行：
 
-  cd ~/Projects/yWindow && bash scripts/phase03.2-live-test.sh
+  cd ~/Projects/yWindow && bash scripts/phase03.2-live-test.sh --textedit
 
 脚本现在退出。没有对任何窗口执行 AX 写入。
 TXT
@@ -262,111 +278,218 @@ read_answer() {
   echo "您输入了: [${ANSWER}]"
 }
 
+# ------------------------------------------------------------------ diagnostics (read-only)
+diag_dump() {
+  # diag_dump <tag> : process state, the app's AX windows, its windows in the FULL CG list (incl. off-screen),
+  # and the on-screen visible list. Read-only. Used on every "target not found" path.
+  local tag="$1" out="${RUNDIR}/${1}-diag.txt"
+  echo
+  echo "----- $(ts) 只读诊断（目标未找到 / 消失）: ${tag} -----"
+  if [[ "${TARGET_SOURCE}" == "testwin" ]]; then
+    "${YW}" diag-app --pid "${TESTWIN_APP_PID:-0}" >"${out}" 2>&1 || true
+    if [[ -n "${TESTWIN_PID:-}" ]] && kill -0 "${TESTWIN_PID}" 2>/dev/null; then echo "测试程序进程 ${TESTWIN_PID}: 仍在运行" >>"${out}"; else echo "测试程序进程 ${TESTWIN_PID:-?}: 已退出" >>"${out}"; fi
+  else
+    "${YW}" diag-app --bundle com.apple.TextEdit >"${out}" 2>&1 || true
+    if [[ "${SIMULATE}" -ne 1 ]] && pgrep -x TextEdit >/dev/null 2>&1; then
+      osascript -e 'tell application "TextEdit" to get count of documents' >>"${out}" 2>&1 || true
+    fi
+  fi
+  cat "${out}"
+  echo "诊断已保存: ${out}"
+}
+
+# ------------------------------------------------------------------ test-window app (default targets)
+TESTWIN_PID=""
+TESTWIN_APP_PID=""
+TW_DIR=""
+READY=""
+cleanup_testwin() {
+  if [[ -z "${TW_DIR}" ]]; then return 0; fi
+  touch "${TW_DIR}/quit" 2>/dev/null || true
+  local i=""
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+    if [[ -z "${TESTWIN_PID}" ]] || ! kill -0 "${TESTWIN_PID}" 2>/dev/null; then break; fi
+    sleep 0.2
+  done
+  if [[ -n "${TESTWIN_PID}" ]] && kill -0 "${TESTWIN_PID}" 2>/dev/null; then kill "${TESTWIN_PID}" 2>/dev/null || true; fi
+  echo "$(ts) 测试窗口程序已退出（仅关闭本脚本自己启动的 ywtestwin）。"
+  TW_DIR=""
+  activate_terminal
+}
+trap cleanup_testwin EXIT
+
+launch_testwin() {
+  local bin=""
+  if [[ "${SIMULATE}" -eq 1 ]]; then
+    bin="${YW_TESTWIN:-scripts/fixtures/fake-ywtestwin}"
+  else
+    bin="./.build/debug/ywtestwin"
+    if [[ ! -x "${bin}" ]]; then
+      echo "$(ts) 编译测试窗口程序 ywtestwin（不修改源码）…"
+      swift build --product ywtestwin || die "swift build --product ywtestwin 失败"
+    fi
+  fi
+  TW_TOKEN="$(date +%H%M%S)$$"
+  TW_DIR="${RUNDIR}/testwin"
+  mkdir -p "${TW_DIR}"
+  READY="${TW_DIR}/ready.json"
+  export YW_TESTWIN_READY="${ROOT}/${READY}"
+  echo "$(ts) 启动项目自带测试窗口程序（后台启动，不移动任何窗口）: ${bin} --token ${TW_TOKEN}"
+  "${bin}" --token "${TW_TOKEN}" --count 2 --ready-file "${READY}" --control-dir "${TW_DIR}" >"${TW_DIR}/app.log" 2>&1 &
+  TESTWIN_PID=$!
+  local i=""
+  for i in $(seq 1 40); do
+    if [[ -s "${READY}" ]]; then break; fi
+    sleep 0.25
+  done
+  if [[ ! -s "${READY}" ]]; then
+    diag_dump "testwin-launch"
+    die "测试窗口程序未能在 10 秒内就绪（见 ${TW_DIR}/app.log）。没有写入。"
+  fi
+  TESTWIN_APP_PID="$(get "${READY}" pid)"
+  echo "$(ts) 测试窗口已创建: $(tr -d '\n ' < "${READY}")"
+}
+
+# Ask the test app to activate ITSELF (its own Stage Manager group comes to the stage; Terminal's group goes to
+# the strip). Then wait until both targets are ACTIVE + eligible and the plan fingerprint is stable twice.
+TW_STAGE_OK=0
+bring_testwin_to_stage() {
+  local tag="$1" i="" prev="" cur=""
+  TW_STAGE_OK=0
+  rm -f "${TW_DIR}/activated"
+  touch "${TW_DIR}/activate"
+  for i in $(seq 1 20); do
+    if [[ -f "${TW_DIR}/activated" ]]; then break; fi
+    sleep 0.15
+  done
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    sleep 0.5
+    probe "${tag}-${i}" "${TW_IDS}" >/dev/null 2>&1 || true
+    LAST_PICK="${RUNDIR}/${tag}-${i}-pick.json"
+    cur=""
+    if [[ "$(get "${LAST_PICK}" status)" == "ok" && "$(get "${LAST_PICK}" planValid)" == "true" ]]; then
+      cur="$(get "${LAST_PICK}" fingerprint)"
+    fi
+    if [[ -n "${cur}" && "${cur}" == "${prev}" ]]; then
+      TW_STAGE_OK=1
+      echo "$(ts) 测试窗口已在主舞台，计划连续两次一致（${tag}-${i}）。"
+      return 0
+    fi
+    prev="${cur}"
+  done
+  echo "$(ts) 测试窗口未能稳定出现在主舞台（最后状态: $(get "${LAST_PICK}" status) $(get "${LAST_PICK}" message)）。"
+  return 1
+}
+
 # ------------------------------------------------------------------ selection
 COMPLETED=0
 REPROMPTS=0
 IDS=""
 FP=""
-echo
-echo "$(ts) 第一轮只读探测（不激活文本编辑，以免切换台前调度分组）"
-probe "00-initial" || true
-PICK="${RUNDIR}/00-initial-pick.json"
-STATUS="$(get "${PICK}" status)"
-echo "$(ts) 初探状态: ${STATUS}  $(get "${PICK}" message)"
 
-if [[ "${STATUS}" == "not_found" ]]; then
-  if [[ "${PROBE_ONLY}" -eq 1 || "${SIMULATE}" -eq 1 ]]; then
-    die "探测未看到文本编辑窗口（--probe-only / --simulate 不会打开任何应用）。真实运行时脚本会自动打开文本编辑并准备两个空白文档。"
-  fi
-  if pgrep -x TextEdit >/dev/null 2>&1; then
-    print_stage_instructions
-    write_summary false 0 "TextEdit running but not on stage" || true
-    exit 1
-  fi
-  echo "$(ts) 打开文本编辑（不设置窗口位置或大小）…"
-  open -a TextEdit
-  sleep 1.5
-  _n="$(textedit_untitled_count)"
-  [[ "${_n}" =~ ^[0-9]+$ ]] || _n=0
-  while [[ "${_n}" -lt 2 ]]; do make_blank_doc || break; _n=$(( _n + 1 )); sleep 0.5; done
-  activate_terminal
-  for _i in 1 2 3 4 5 6 7 8 9 10; do
-    probe "01-wait${_i}" || true
-    PICK="${RUNDIR}/01-wait${_i}-pick.json"
-    STATUS="$(get "${PICK}" status)"
-    if [[ "${STATUS}" == "ok" ]]; then break; fi
-    sleep 0.5
-  done
-fi
-
-if [[ "${STATUS}" == "need_second" ]]; then
+if [[ "${TARGET_SOURCE}" == "testwin" ]]; then
   if [[ "${PROBE_ONLY}" -eq 1 ]]; then
-    lib2 plan2 "${PICK}"
-    echo "$(ts) --probe-only：主舞台上只有 1 个合格的文本编辑窗口。真实运行时脚本会先确认它是空白文档，再自动新建第 2 个空白文档。"
-    write_summary true 0 "probe-only: need_second" || true
-    echo "未请求 YES，未执行 --apply，没有新建文档，没有移动任何窗口。"
+    echo "$(ts) --probe-only（测试窗口模式）：会启动并在结束时关闭项目自带的测试窗口程序，只做 dry-run，不请求 YES，不写入。"
+  fi
+  launch_testwin
+  TW_IDS="$("${PYTHON}" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(",".join(str(w["cgWindowID"]) for w in sorted(d["windows"], key=lambda w: w["cgWindowID"])))' "${READY}")"
+  [[ "${TW_IDS}" =~ ^[0-9]+,[0-9]+$ ]] || die "内部错误：测试窗口 ID 无效 [${TW_IDS}]"
+  echo "$(ts) 预览：让测试窗口程序把自己的分组带到主舞台（终端分组会暂时进入左侧条），计算分屏计划…"
+  if ! bring_testwin_to_stage "01-preview"; then
+    lib2 plan2 "${LAST_PICK}"
+    diag_dump "01-preview"
+    die "测试窗口无法稳定进入主舞台。台前调度分组未被脚本修改；没有写入。"
+  fi
+  PICK="${LAST_PICK}"
+  IDS="$(get "${PICK}" ids)"
+  [[ "${IDS}" == "${TW_IDS}" ]] || die "内部错误：选中的目标 ${IDS} 不是本次启动的测试窗口 ${TW_IDS}"
+  [[ "$(get "${PICK}" all_pass)" == "true" ]] || die "测试窗口未全部通过五项写入条件。不会写入。"
+  echo "$(ts) 身份核验：pid=${TESTWIN_APP_PID}，CG id 与标题（令牌 ${TW_TOKEN}）均来自测试程序自身报告；测试窗口无文档内容，不需要空白检查。"
+  FP="$(get "${PICK}" fingerprint)"
+  APPROVED_PICK="${PICK}"
+  activate_terminal
+  lib2 plan2 "${PICK}"
+  if [[ "${PROBE_ONLY}" -eq 1 ]]; then
+    echo
+    echo "$(ts) --probe-only 完成：测试窗口 ${IDS} 已到达计划阶段，五项条件全部通过，计划指纹已生成。"
+    write_summary true 0 "probe-only ok (testwin)" || true
+    echo "未请求 YES，未执行 --apply，没有移动任何窗口。测试窗口程序将自动退出。"
     exit 0
   fi
-  _t0="$(lib2 title "${PICK}" 0)"
-  if ! check_document_blank "${_t0}" "${RUNDIR}/00-first-content.json"; then
-    die "主舞台上唯一的文本编辑窗口 [${_t0}] 不是空白文档。不会把它当作测试目标。"
-  fi
-  make_blank_doc || die "无法新建第 2 个空白文档。"
-  activate_terminal
-  for _i in 1 2 3 4 5 6 7 8 9 10; do
-    probe "01-second${_i}" || true
-    PICK="${RUNDIR}/01-second${_i}-pick.json"
-    STATUS="$(get "${PICK}" status)"
-    if [[ "${STATUS}" == "ok" ]]; then break; fi
-    sleep 0.5
-  done
-fi
-
-if [[ "${STATUS}" == "staged" || "${STATUS}" == "need_second" || "${STATUS}" == "not_found" ]]; then
-  lib2 plan2 "${PICK}"
-  print_stage_instructions
-  write_summary false 0 "targets not on main stage (${STATUS})" || true
-  exit 1
-fi
-if [[ "${STATUS}" != "ok" ]]; then
-  lib2 plan2 "${PICK}"
-  die "$(get "${PICK}" message)（status=${STATUS}）。请只保留两个空白文本编辑文档后重跑。"
-fi
-
-IDS="$(get "${PICK}" ids)"
-[[ "${IDS}" =~ ^[0-9]+,[0-9]+$ ]] || die "内部错误：目标 ID 无效 [${IDS}]"
-echo "$(ts) 已识别两个文本编辑窗口: ${IDS}"
-activate_terminal
-probe "02-plan" "${IDS}" || true
-PICK="${RUNDIR}/02-plan-pick.json"
-lib2 plan2 "${PICK}"
-[[ "$(get "${PICK}" status)" == "ok" ]] || die "定向 dry-run 状态异常: $(get "${PICK}" status)"
-[[ "$(get "${PICK}" ids)" == "${IDS}" ]] || die "定向 dry-run 的目标 ID 与识别结果不一致。"
-[[ "$(get "${PICK}" all_pass)" == "true" ]] || die "两个窗口未全部通过五项写入条件。不会写入。"
-[[ "$(get "${PICK}" planValid)" == "true" ]] || die "未能为两个窗口计算出有效分屏计划（见上方 ERROR）。不会写入。"
-both_blank "${PICK}" "02" || die "两个目标未全部通过空白文档内容检查。不会写入。"
-FP="$(get "${PICK}" fingerprint)"
-APPROVED_PICK="${PICK}"
-
-if [[ "${PROBE_ONLY}" -eq 1 ]]; then
+else
+  # -------- legacy TextEdit fallback (--textedit) --------
   echo
-  echo "$(ts) --probe-only 完成。已选定文本编辑 ${IDS}，两者均为空白文档，五项条件全部通过。"
-  write_summary true 0 "probe-only ok" || true
-  echo "未请求 YES，未执行 --apply，没有移动任何窗口。"
-  echo "完整日志: ${LOG}"
-  exit 0
+  echo "$(ts) [--textedit] 第一轮只读探测（不激活文本编辑，以免切换台前调度分组）"
+  probe "00-initial" || true
+  PICK="${RUNDIR}/00-initial-pick.json"
+  STATUS="$(get "${PICK}" status)"
+  echo "$(ts) 初探状态: ${STATUS}  $(get "${PICK}" message)"
+  if [[ "${STATUS}" == "not_found" ]]; then
+    diag_dump "00-textedit-not-found"
+    die "检测不到任何文本编辑窗口（文本编辑可能没有打开的文档，见上方诊断）。脚本不会要求您拖动不存在的缩略图。建议直接运行默认模式（不加 --textedit），使用项目自带测试窗口。"
+  fi
+  if [[ "${STATUS}" == "need_second" ]]; then
+    if [[ "${PROBE_ONLY}" -eq 1 ]]; then
+      lib2 plan2 "${PICK}"
+      write_summary true 0 "probe-only: need_second" || true
+      echo "--probe-only：只有 1 个合格文本编辑窗口。未请求 YES，未写入。"
+      exit 0
+    fi
+    _t0="$(lib2 title "${PICK}" 0)"
+    check_document_blank "${_t0}" "${RUNDIR}/00-first-content.json" || die "唯一的文本编辑窗口 [${_t0}] 不是空白文档。"
+    make_blank_doc || die "无法新建第 2 个空白文档。"
+    activate_terminal
+    for _i in 1 2 3 4 5 6 7 8 9 10; do
+      probe "01-second${_i}" || true
+      PICK="${RUNDIR}/01-second${_i}-pick.json"
+      STATUS="$(get "${PICK}" status)"
+      if [[ "${STATUS}" == "ok" ]]; then break; fi
+      sleep 0.5
+    done
+  fi
+  if [[ "${STATUS}" != "ok" ]]; then
+    lib2 plan2 "${PICK}"
+    if [[ "${STATUS}" == "staged" || "${STATUS}" == "need_second" ]] && [[ "$(get "${PICK}" stagedThumbnailDetected)" == "true" ]]; then
+      print_stage_instructions
+      write_summary false 0 "textedit thumbnail detected in strip" || true
+      exit 1
+    fi
+    diag_dump "00-textedit-${STATUS}"
+    die "$(get "${PICK}" message)（status=${STATUS}）。未检测到可拖动的文本编辑缩略图，因此不给出拖动指引。建议使用默认测试窗口模式。"
+  fi
+  IDS="$(get "${PICK}" ids)"
+  [[ "${IDS}" =~ ^[0-9]+,[0-9]+$ ]] || die "内部错误：目标 ID 无效 [${IDS}]"
+  activate_terminal
+  probe "02-plan" "${IDS}" || true
+  PICK="${RUNDIR}/02-plan-pick.json"
+  lib2 plan2 "${PICK}"
+  [[ "$(get "${PICK}" status)" == "ok" && "$(get "${PICK}" ids)" == "${IDS}" ]] || { diag_dump "02-plan"; die "定向 dry-run 状态异常: $(get "${PICK}" status)"; }
+  [[ "$(get "${PICK}" all_pass)" == "true" ]] || die "两个窗口未全部通过五项写入条件。不会写入。"
+  [[ "$(get "${PICK}" planValid)" == "true" ]] || die "未能为两个窗口计算出有效分屏计划。不会写入。"
+  both_blank "${PICK}" "02" || die "两个目标未全部通过空白文档内容检查。不会写入。"
+  FP="$(get "${PICK}" fingerprint)"
+  APPROVED_PICK="${PICK}"
+  if [[ "${PROBE_ONLY}" -eq 1 ]]; then
+    write_summary true 0 "probe-only ok (textedit)" || true
+    echo "$(ts) --probe-only 完成（文本编辑模式）。未请求 YES，未写入。"
+    exit 0
+  fi
 fi
 
-# ------------------------------------------------------------------ confirmation (bounded re-prompt)
+# ------------------------------------------------------------------ confirmation (bounded re-prompt, YES only in Terminal)
 while true; do
   echo
-  echo "确认后将在本终端自动执行最多 3 轮："
+  echo "确认后将自动执行最多 3 轮："
+  if [[ "${TARGET_SOURCE}" == "testwin" ]]; then
+    echo "  (0) 让测试窗口程序把自己的分组带回主舞台（终端分组暂时进入左侧条；脚本继续在后台运行），重新核对计划指纹"
+  fi
   echo "  ${YW} split2 --apply --cg-ids ${IDS} --confirm --expect-fingerprint <上面的计划指纹>"
   echo "  ${YW} undo --apply --confirm"
   echo "  ${YW} verify --record last"
   echo "任一窗口写入失败 / sizeClamped / 不收敛 / 身份或分组变化 / 其他窗口受影响 → 两个窗口按相反顺序自动回滚并停止。"
+  echo "测试期间请不要点击屏幕；结束后测试窗口程序自动退出，终端回到前台。"
   echo
-  echo "若同意对「文本编辑 ${IDS}」执行真实左右分屏/撤销，请输入大写 YES 后回车。其他任何输入将取消。"
+  echo "若同意对测试窗口 ${IDS} 执行真实左右分屏/撤销，请输入大写 YES 后回车。其他任何输入将取消。"
   printf "请输入 YES: "
   read_answer
   if [[ "${ANSWER}" != "YES" ]]; then
@@ -374,13 +497,31 @@ while true; do
     write_summary true 0 "cancelled by user" || true
     exit 0
   fi
-  echo "$(ts) 已收到 YES。写入前重新拍快照并核对计划是否仍与您确认的一致…"
-  activate_terminal
   _tag="post-yes-$(( REPROMPTS + 1 ))"
-  probe "${_tag}" "${IDS}" || true
-  LPICK="${RUNDIR}/${_tag}-pick.json"
+  echo "$(ts) 已收到 YES。写入前重新拍快照并核对计划是否仍与您确认的一致…"
+  if [[ "${TARGET_SOURCE}" == "testwin" ]]; then
+    if ! kill -0 "${TESTWIN_PID}" 2>/dev/null && [[ "${SIMULATE}" -ne 1 ]]; then
+      diag_dump "${_tag}-app-gone"
+      die "测试窗口程序已退出。未执行任何 --apply。"
+    fi
+    if ! bring_testwin_to_stage "${_tag}"; then
+      lib2 plan2 "${LAST_PICK}"
+      diag_dump "${_tag}"
+      _st="$(get "${LAST_PICK}" status)"
+      case "${_st}" in
+        identity|partial|not_found) die "身份不一致：YES 之后的测试窗口与确认时的 ${IDS} 不同或已消失（status=${_st}，见诊断）。未执行任何 --apply。" ;;
+        *) die "YES 之后测试窗口未能稳定回到主舞台（status=${_st}，见诊断）。未执行任何 --apply。" ;;
+      esac
+    fi
+    LPICK="${LAST_PICK}"
+  else
+    activate_terminal
+    probe "${_tag}" "${IDS}" || true
+    LPICK="${RUNDIR}/${_tag}-pick.json"
+  fi
   if [[ "$(get "${LPICK}" ids)" != "${IDS}" ]]; then
     lib2 plan2 "${LPICK}"
+    diag_dump "${_tag}-identity"
     die "身份不一致：YES 之后的目标窗口从 ${IDS} 变成了 [$(get "${LPICK}" ids)]（status=$(get "${LPICK}" status)）。未执行任何 --apply。"
   fi
   if [[ "$(get "${LPICK}" status)" != "ok" || "$(get "${LPICK}" all_pass)" != "true" || "$(get "${LPICK}" planValid)" != "true" ]]; then
@@ -393,6 +534,7 @@ while true; do
     echo "$(ts) 计划与确认时一致（指纹相同）。"
     break
   fi
+  activate_terminal
   echo
   echo "【计划已变化】YES 之后的现场计划与您确认的不同，不会静默使用新目标："
   cat "${RUNDIR}/${_tag}-fpdiff.txt"
@@ -415,16 +557,17 @@ echo "$(ts) 原帧: ${EXP_ORIG}"
 for CY in 1 2 3; do
   echo
   echo "==================== 第 ${CY} / 3 轮  $(ts) ===================="
-  activate_terminal
+  if [[ "${TARGET_SOURCE}" == "textedit" ]]; then activate_terminal; fi
   "${YW}" verify --save "${RUNDIR}/c${CY}-before.json" >"${RUNDIR}/c${CY}-before-verify.txt" 2>&1 || true
   PRC=0
   probe "c${CY}-before" "${IDS}" "${FP}" || PRC=$?
   if [[ ${PRC} -eq 3 ]]; then
+    diag_dump "c${CY}-plan-changed"
     die "第 ${CY} 轮写入前现场计划与确认的不同（活动组 / 左侧条 / 目标变化）。未执行本轮 --apply。"
   fi
   CPICK="${RUNDIR}/c${CY}-before-pick.json"
   [[ ${PRC} -eq 0 && "$(get "${CPICK}" ids)" == "${IDS}" && "$(get "${CPICK}" all_pass)" == "true" ]] || \
-    die "第 ${CY} 轮开始前目标身份或五项条件不再满足。未执行本轮 --apply。"
+    { diag_dump "c${CY}-before"; die "第 ${CY} 轮开始前目标身份或五项条件不再满足。未执行本轮 --apply。"; }
   both_blank "${CPICK}" "c${CY}-before" || die "第 ${CY} 轮开始前文档不再空白。未执行本轮 --apply。"
 
   if [[ "${SIMULATE}" -eq 1 ]]; then

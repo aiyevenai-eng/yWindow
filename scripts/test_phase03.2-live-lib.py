@@ -27,7 +27,7 @@ two = "v1|screen=1|inset=186.0|usable=194.0,41.0,1310.0,870.0|active=5747,6001,6
 dec = L.fp_decode(two)
 check(dec and dec["staged"] == [] and set(dec["targets"]) == {6001, 6002}, "two-window decode")
 
-def mk(windows, moves=(), fp=None, errors=()):
+def mk(windows, moves=(), fp=None, errors=(), ready=None):
     lines = ["taken: x  AXIsProcessTrusted: true  StageManager: true autoHide: false",
              "  screen[0] B id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x886.0)  <- mouse strip=(-6.0,173.0 184.0x690.0)",
              "  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0", "  windows considered (on-screen, layer 0, regular apps):"]
@@ -45,7 +45,10 @@ def mk(windows, moves=(), fp=None, errors=()):
         lines.append("PLAN-FINGERPRINT: %s" % fp)
     f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False); f.write("\n".join(lines)); f.close()
     o = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); o.close()
-    return L.pick2(f.name, o.name)
+    rp = None
+    if ready is not None:
+        rf = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); json.dump(ready, rf); rf.close(); rp = rf.name
+    return L.pick2(f.name, o.name, rp)
 
 T = ("终端", "yWindow", True)
 r = mk([(5747,) + T, (6001, "文本编辑", "未命名", True), (6002, "文本编辑", "未命名2", True)], [(6001, "未命名"), (6002, "未命名2")], two)
@@ -75,6 +78,30 @@ check(not L.is_work_app("文本编辑") and not L.is_work_app("TextEdit"), "Text
 # Grok Bot / ChatGPT eligible on stage never become targets
 r = mk([(4369, "Grok Bot", "Grok Bot", True), (459, "ChatGPT", "x", True), (6001, "文本编辑", "a", True)])
 check(r["status"] == "need_second" and r["ids"] == "6001", "work apps never selected")
+
+# ---- test-window mode (ywtestwin): targets are exactly the app-reported CG ids with per-run titles ----
+RD = {"pid": 900, "token": "tok1", "windows": [{"letter": "A", "title": "yWindow-Test-A-tok1", "cgWindowID": 6001},
+                                               {"letter": "B", "title": "yWindow-Test-B-tok1", "cgWindowID": 6002}]}
+TWA, TWB = (6001, "ywtestwin", "yWindow-Test-A-tok1", True), (6002, "ywtestwin", "yWindow-Test-B-tok1", True)
+r = mk([(5747,) + T, TWA, TWB], [(6001, "a"), (6002, "b")], two, ready=RD)
+check(r["status"] == "ok" and r["ids"] == "6001,6002" and r["planValid"] and r["mode"] == "testwin", "testwin ok %s" % r["status"])
+r = mk([(5747,) + T, TWA, TWB, (6003, "文本编辑", "未命名", True)], [(6001, "a"), (6002, "b")], two, ready=RD)
+check(r["status"] == "ok" and r["ids"] == "6001,6002", "testwin: an extra eligible TextEdit is never a target")
+r = mk([(5747,) + T, (6001, "ywtestwin", "", False), (6002, "ywtestwin", "", False)], ready=RD)
+check(r["status"] == "staged" and r["ids"] == "", "testwin staged (Terminal on stage) -> staged")
+r = mk([(5747,) + T], ready=RD)
+check(r["status"] == "not_found", "testwin windows gone -> not_found")
+r = mk([(5747,) + T, TWA], ready=RD)
+check(r["status"] == "partial", "testwin only one window -> partial")
+r = mk([(5747,) + T, TWA, (6002, "ywtestwin", "yWindow-Test-B-other", True)], ready=RD)
+check(r["status"] == "identity", "testwin title without this run's token -> identity")
+r = mk([(4369, "Grok Bot", "yWindow-Test-A-tok1", True), (459, "ChatGPT", "yWindow-Test-B-tok1", True)], ready=RD)
+check(r["status"] == "not_found" and r["ids"] == "", "testwin: titles alone never select other apps' windows")
+# TextEdit fallback: drag guidance only when a TextEdit thumbnail is actually detected
+r = mk([(5747,) + T, (6001, "文本编辑", "", False)])
+check(r["stagedThumbnailDetected"] is True, "textedit staged thumbnail detected")
+r = mk([(5747,) + T])
+check(r["stagedThumbnailDetected"] is False, "no textedit thumbnail -> no drag guidance")
 
 # compare2
 def summ(wb, strip=(-6, 173, 184, 690), staged=(4369,), active=(5747, 6001, 6002)):

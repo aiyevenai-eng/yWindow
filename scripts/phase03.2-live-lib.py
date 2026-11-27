@@ -105,9 +105,39 @@ def fp_diff(approved: str | None, live: str | None, tol: float = 0.5) -> list[st
 
 
 # ---------- selection ----------
-def pick2(split2_txt: str, out_json: str) -> dict[str, Any]:
+def load_ready(path: str | None) -> dict[str, Any] | None:
+    if not path:
+        return None
+    d = L1.load_json(path, default=None)
+    if not d or "windows" not in d:
+        return None
+    return d
+
+
+def pick_testwin(p: dict[str, Any], ready: dict[str, Any]):
+    """Targets = exactly the windows the project-owned ywtestwin app reported (CG id) with the per-run titles."""
+    want = {int(w["cgWindowID"]): w["title"] for w in ready["windows"]}
+    present = [w for w in p["windows"] if w["cgID"] in want]
+    elig = [w for w in present if L1.is_eligible_write_candidate(w)]
+    bad_title = [w for w in elig if w["title"] != want[w["cgID"]]]
+    if bad_title:
+        return "identity", "测试窗口标题与本次运行令牌不符（%s）。" % ", ".join("#%d[%s]" % (w["cgID"], w["title"]) for w in bad_title), []
+    if not present:
+        return "not_found", "屏幕与左侧条中都检测不到本次启动的测试窗口 %s。" % sorted(want), []
+    if len(elig) == len(want) == 2:
+        return "ok", "", sorted(elig, key=lambda w: w["cgID"])
+    if len(present) < len(want):
+        return "partial", "只检测到部分测试窗口（%s / %s）。" % (sorted(w["cgID"] for w in present), sorted(want)), []
+    return "staged", "测试窗口存在但未全部在主舞台/未满足全部写入条件（%s）。" % ", ".join("#%d:%s" % (w["cgID"], w["reason"]) for w in present), []
+
+
+def pick2(split2_txt: str, out_json: str, ready_json: str | None = None) -> dict[str, Any]:
     text = Path(split2_txt).read_text(encoding="utf-8", errors="replace")
     p = parse_split2(text)
+    ready = load_ready(ready_json)
+    if ready is not None:
+        status, msg, chosen = pick_testwin(p, ready)
+        return _finish_pick(p, status, msg, chosen, out_json, mode="testwin")
     te = [w for w in p["windows"] if L1.is_textedit(w["app"])]
     elig = [w for w in te if L1.is_eligible_write_candidate(w)]
     if not te:
@@ -125,6 +155,14 @@ def pick2(split2_txt: str, out_json: str) -> dict[str, Any]:
     titles = [w["title"] for w in chosen]
     if status == "ok" and len(set(titles)) != len(titles):
         status, msg = "dup_title", "两个文本编辑窗口标题相同（%s），无法按文档逐一核对内容是否空白。" % titles[0]
+    res = _finish_pick(p, status, msg, chosen, out_json, mode="textedit")
+    # Thumbnail actually detected in the strip? Only then may the script tell the user to drag it.
+    res["stagedThumbnailDetected"] = any((not L1.is_eligible_write_candidate(w)) and "staged" in str(w["reason"]) for w in te)
+    Path(out_json).write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    return res
+
+
+def _finish_pick(p, status, msg, chosen, out_json, mode):
     moves = {m["cgID"]: m for m in p["moves"]}
     chosen_ids = {w["cgID"] for w in chosen}
     plan_ok = status == "ok" and set(moves) == chosen_ids and not p["planErrors"] and p["fingerprint"] is not None
@@ -139,6 +177,7 @@ def pick2(split2_txt: str, out_json: str) -> dict[str, Any]:
         "planValid": plan_ok, "planErrors": p["planErrors"], "fingerprint": p["fingerprint"] if plan_ok else None,
         "others": [w for w in p["windows"] if w["cgID"] not in chosen_ids],
         "workAppTargets": [w["cgID"] for w in chosen if is_work_app(w["app"])],
+        "mode": mode,
     }
     if res["workAppTargets"]:
         res["status"], res["message"] = "refused", "内部错误：工作软件不得作为目标。"
@@ -152,6 +191,8 @@ def print_plan2(pick_json: str) -> None:
     ins = r.get("stripInset") or {}
     sm = r.get("stageManager") or {}
     print("==================== 双窗口分屏测试计划（只读，尚未写入） ====================")
+    if r.get("mode") == "testwin":
+        print("目标来源: 项目自带测试窗口程序 ywtestwin（两个空白、无关闭按钮、不会被自动终止的窗口；与您的工作软件无关）")
     print("辅助功能 AXIsProcessTrusted: %s" % r.get("axTrusted"))
     print("台前调度: enabled=%s autoHide=%s" % (sm.get("enabled"), sm.get("autoHide")))
     print("本轮实测左侧保护宽度: %spt [%s] 条右缘: %s" % (ins.get("value"), ins.get("source"), ins.get("measuredRightEdge")))
@@ -164,7 +205,7 @@ def print_plan2(pick_json: str) -> None:
         c = w.get("conditions") or {}
         m = plan.get(w["cgID"], {})
         print("")
-        print("目标 %d: 文本编辑 CG Window ID = %s  标题 [%s]" % (i, w["cgID"], w["title"]))
+        print("目标 %d: %s CG Window ID = %s  标题 [%s]" % (i, w["app"], w["cgID"], w["title"]))
         print("  当前帧 cg=%s  ax=%s" % (w["cg"], w["ax"]))
         print("  计划原帧: %s" % m.get("original", "-"))
         print("  计划目标: %s   （本轮现场计算，非硬编码）" % m.get("target", "-"))
@@ -247,7 +288,7 @@ def main(argv: list[str]) -> int:
         return 2
     cmd = argv[1]
     if cmd == "pick2":
-        pick2(argv[2], argv[3]); return 0
+        pick2(argv[2], argv[3], argv[4] if len(argv) > 4 else None); return 0
     if cmd == "plan2":
         print_plan2(argv[2]); return 0
     if cmd == "fpdiff":
