@@ -1,0 +1,86 @@
+============================================================
+yWindow Phase 03.1  单窗口真实移动 / 缩放 / 撤销测试
+开始时间: 2026-11-27 14:13:47 CST
+工作目录: /Users/wuyelin/Projects/yWindow
+日志文件: docs/probe-output/phase03.1-live-20261127-141347.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-141347.d
+============================================================
+2026-11-27 14:13:47 CST ywprobe: ./.build/debug/ywprobe  (11月 27 11:55 ./.build/debug/ywprobe)
+
+2026-11-27 14:13:47 CST 第一轮只读探测（先看当前舞台是否已有空白文本编辑窗口；
+          此时还不主动激活已在运行的 TextEdit，以免切换台前调度分组）
+2026-11-27 14:13:48 CST list --json exit=0  (docs/probe-output/phase03.1-live-20261127-141347.d/00-initial-list.json)
+
+----- 2026-11-27 14:13:48 CST READ-ONLY: ./.build/debug/ywprobe move-test -----
+exit=0  saved docs/probe-output/phase03.1-live-20261127-141347.d/00-initial-move-test.txt
+== ywprobe move-test
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T14:13:48.581+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (805,311)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x884.0)  <- mouse strip=(-6.0,198.0 184.0x640.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[459, 1630], [4369], [4958], [4190]]   frontmost pid: 60825
+  windows considered (on-screen, layer 0, regular apps):
+    #5246 z=19 终端 "wuyelin — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30" cg=(652.0,127.0 860.0x535.0) ax=(652.0,127.0 860.0x535.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4924 z=20 终端 "yWindow — -zsh — 120×30" cg=(322.0,243.0 860.0x499.0) ax=(322.0,243.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4094 z=21 终端 "wuyelin — run-ax-probe.sh — 120×30" cg=(293.0,214.0 860.0x499.0) ax=(293.0,214.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4054 z=22 终端 "wuyelin — yw-prompt.command — 120×30" cg=(264.0,185.0 860.0x499.0) ax=(264.0,185.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4047 z=23 终端 "wuyelin — yw-diag.command — 120×30" cg=(235.0,156.0 860.0x499.0) ax=(235.0,156.0 860.0x499.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #4988 z=24 文本编辑 "未命名2" cg=(143.0,284.0 586.0x488.0) ax=(143.0,284.0 586.0x488.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #459 z=28 ChatGPT "" cg=(16.0,222.0 114.0x150.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=30 系统设置 "" cg=(102.0,198.0 76.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4369 z=33 Grok Bot "" cg=(16.0,388.0 115.0x129.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4958 z=36 文本编辑 "" cg=(16.0,542.0 79.0x101.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=39 Cursor "" cg=(16.0,652.0 126.0x165.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x868.0)
+  MOVE #5246 终端 "wuyelin — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30"
+       original (652.0,127.0 860.0x535.0)
+       target   (194.0,41.0 651.0x868.0)
+  note: no --cg-id given: picked the frontmost eligible window (5246); --apply requires an explicit --cg-id
+DRY-RUN OK: no window was modified.
+{"status": "ambiguous", "id": null, "message": "发现多个空白/无标题的文本编辑窗口，无法唯一确定测试目标，拒绝猜测。请先关掉多余的，只留一个空白窗口后重跑。"}
+2026-11-27 14:13:48 CST 初探状态: ambiguous
+
+==================== 测试计划（只读，尚未写入） ====================
+辅助功能 AXIsProcessTrusted: True
+台前调度: enabled=True  autoHide=False
+本轮实测保护宽度: 186.0pt  [measured + margin(8)]  条右缘: 178.0
+条区域: (-6.0,198.0 184.0x640.0)
+本轮计算的可用区: (194.0,41.0 1310.0x868.0)
+布局参数: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+MODE: DRY-RUN (no window will be modified)
+
+探测到的文本编辑窗口:
+  #4988  文本编辑  “未命名2”  cg=(143.0,284.0 586.0x488.0)  ax=(143.0,284.0 586.0x488.0)
+       A=False B=False IDs=False axMatch=1  -> eligible
+  #4958  文本编辑  “”  cg=(16.0,542.0 79.0x101.0)  ax=-
+       A=True B=True IDs=True axMatch=0  -> C1: staged (rule AB)
+
+  计划原帧: (652.0,127.0 860.0x535.0)
+  计划目标（本轮按当前鼠标所在屏、条宽、padding、gap 现场计算，非硬编码）:
+            (194.0,41.0 651.0x868.0)
+
+五项写入条件（外加不得为 STAGED）:
+
+其他窗口（Grok Bot、终端等）只观察、不操作:
+  #5246  终端  “wuyelin — ywprobe ◂ bash scripts/phase03.1-live-test.sh — 120×30”  cg=(652.0,127.0 860.0x535.0)  -> eligible
+  #4924  终端  “yWindow — -zsh — 120×30”  cg=(322.0,243.0 860.0x499.0)  -> eligible
+  #4094  终端  “wuyelin — run-ax-probe.sh — 120×30”  cg=(293.0,214.0 860.0x499.0)  -> eligible
+  #4054  终端  “wuyelin — yw-prompt.command — 120×30”  cg=(264.0,185.0 860.0x499.0)  -> eligible
+  #4047  终端  “wuyelin — yw-diag.command — 120×30”  cg=(235.0,156.0 860.0x499.0)  -> eligible
+  #4988  文本编辑  “未命名2”  cg=(143.0,284.0 586.0x488.0)  -> eligible
+  #459  ChatGPT  “”  cg=(16.0,222.0 114.0x150.0)  -> C1: staged (rule AB)
+  #1630  系统设置  “”  cg=(102.0,198.0 76.0x152.0)  -> C1: staged (rule AB)
+  #4369  Grok Bot  “”  cg=(16.0,388.0 115.0x129.0)  -> C1: staged (rule AB)
+  #4958  文本编辑  “”  cg=(16.0,542.0 79.0x101.0)  -> C1: staged (rule AB)
+  #4190  Cursor  “”  cg=(16.0,652.0 126.0x165.0)  -> C1: staged (rule AB)
+
+说明: 发现多个空白/无标题的文本编辑窗口，无法唯一确定测试目标，拒绝猜测。请先关掉多余的，只留一个空白窗口后重跑。
+====================================================================
+
+【停止】2026-11-27 14:13:48 CST  发现多个空白/无标题的文本编辑窗口，无法唯一确定测试目标，拒绝猜测。请先关掉多余的，只留一个空白窗口后重跑。
+未继续执行任何进一步的 --apply。系统保持当前状态。
+完整日志: docs/probe-output/phase03.1-live-20261127-141347.txt
+分步输出: docs/probe-output/phase03.1-live-20261127-141347.d
