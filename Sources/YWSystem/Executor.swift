@@ -1,0 +1,241 @@
+// Planning (read-only), applying (gated writes), rollback and undo.
+import ApplicationServices
+import Foundation
+import YWCore
+
+public struct PlanItem {
+    public let window: LiveWindow
+    public let original: YRect      // AX frame at planning time
+    public let target: YRect
+}
+
+public struct Plan {
+    public var command: String
+    public var kind: LayoutKind
+    public var snapshot: Snapshot
+    public var options: SnapshotOptions
+    public var params: LayoutParams?
+    public var usable: YRect?
+    public var items: [PlanItem] = []
+    public var errors: [String] = []
+    public var notes: [String] = []
+}
+
+@MainActor
+public enum Planner {
+    /// ACTIVE (by CG) windows on the mouse screen, front-to-back, split into eligible / skipped.
+    public static func activeCandidates(_ s: Snapshot) -> (eligible: [LiveWindow], skipped: [LiveWindow]) {
+        let act = s.windows.filter { $0.facts.isActiveByCG }.sorted { ($0.facts.zIndex ?? 0) < ($1.facts.zIndex ?? 0) }
+        return (act.filter { $0.decision.isEligible }, act.filter { !$0.decision.isEligible })
+    }
+
+    public static func plan(_ kind: LayoutKind, command: String, snapshot s: Snapshot, options o: SnapshotOptions, cgIDs: [UInt32]?) -> Plan {
+        var p = Plan(command: command, kind: kind, snapshot: s, options: o)
+        guard s.axTrusted else { p.errors.append("Accessibility not trusted for this process"); return p }
+        guard let ms = s.mouseScreen else { p.errors.append("mouse screen not found"); return p }
+        guard let inset = s.stripInset else { p.errors.append("strip inset unresolved"); return p }
+        let params = o.config.layoutParams(stripInset: inset.value)
+        p.params = params
+        let slots: [YRect]
+        do {
+            p.usable = try LayoutEngine.usableArea(screen: ms.frame, visible: ms.visible, params: params)
+            slots = try LayoutEngine.layout(kind, screen: ms.frame, visible: ms.visible, params: params)
+        } catch { p.errors.append("layout: \(error)"); return p }
+
+        let (elig, skipped) = activeCandidates(s)
+        if !skipped.isEmpty { p.notes.append("\(skipped.count) ACTIVE window(s) on this screen are not eligible and will NOT be touched") }
+        var chosen: [LiveWindow] = []
+        if let ids = cgIDs {
+            for id in ids {
+                guard let w = s.window(cgID: id) else { p.errors.append("cg id \(id) not found on screen"); continue }
+                guard w.decision.isEligible else { p.errors.append("cg id \(id) not eligible: \(reason(w))"); continue }
+                chosen.append(w)
+            }
+            if Set(ids).count != ids.count { p.errors.append("duplicate cg ids") }
+        } else if kind.windowCount == 1 {
+            if let f = elig.first { chosen = [f]; p.notes.append("no --cg-id given: picked the frontmost eligible window (\(f.facts.cgID ?? 0)); --apply requires an explicit --cg-id") }
+        } else {
+            if elig.count == kind.windowCount { chosen = elig }
+            else { p.errors.append("\(kind.rawValue) needs exactly \(kind.windowCount) eligible ACTIVE windows, found \(elig.count); pass --cg-ids to choose") }
+        }
+        guard p.errors.isEmpty else { return p }
+        guard chosen.count == kind.windowCount else { p.errors.append("need \(kind.windowCount) window(s), have \(chosen.count)"); return p }
+        // keep spatial order: leftmost window gets leftmost slot
+        chosen.sort { ($0.facts.axFrame?.minX ?? 0) < ($1.facts.axFrame?.minX ?? 0) }
+        for (w, t) in zip(chosen, slots) {
+            guard let orig = w.facts.axFrame, w.element != nil else { p.errors.append("window \(w.facts.cgID ?? 0) has no AX frame/element"); continue }
+            for v in Verifier.checkTarget(t, usable: p.usable!, screen: ms.frame, stripInset: inset.value) { p.errors.append("target check: \(v)") }
+            p.items.append(PlanItem(window: w, original: orig, target: t))
+        }
+        if !Verifier.overlapping(p.items.map { $0.target }).isEmpty { p.errors.append("planned targets overlap") }
+        return p
+    }
+
+    public static func reason(_ w: LiveWindow) -> String {
+        if case .skip(let r) = w.decision { return r }
+        return "eligible"
+    }
+}
+
+public struct ApplyResult {
+    public var record: UndoRecord
+    public var recordURL: URL?
+    public var succeeded: Bool
+}
+
+@MainActor
+public enum Executor {
+    static func iso() -> String { let f = ISO8601DateFormatter(); f.timeZone = .current; return f.string(from: Date()) }
+
+    /// Apply a plan. Requires AXWriteGate.enabled (set only by `--apply --confirm`).
+    public static func apply(_ plan: Plan, store: UndoStore) -> ApplyResult {
+        var rec = UndoRecord(id: UndoRecord.newID(), createdAt: iso(), command: plan.command, displayID: plan.snapshot.mouseScreen?.displayID,
+                             stripInset: plan.snapshot.stripInset, params: plan.params,
+                             entries: plan.items.map { UndoEntry(pid: $0.window.facts.pid, bundleID: $0.window.facts.bundleID, app: $0.window.facts.app,
+                                                                 title: $0.window.facts.title, cgWindowID: $0.window.facts.cgID,
+                                                                 original: $0.original, target: $0.target) })
+        rec.preSummary = plan.snapshot.summary
+        func log(_ s: String) { rec.log.append("\(iso()) \(s)"); print("  · \(s)") }
+        guard plan.errors.isEmpty, !plan.items.isEmpty else {
+            rec.outcome = "not applied (plan has errors)"; return ApplyResult(record: rec, recordURL: nil, succeeded: false)
+        }
+        guard AXWriteGate.enabled, AXIsProcessTrusted() else {
+            rec.outcome = "not applied (write gate closed or not trusted)"; return ApplyResult(record: rec, recordURL: nil, succeeded: false)
+        }
+        // 1. persist original frames BEFORE any write
+        var url: URL
+        do { url = try store.save(rec); log("original frames persisted to \(url.path)") }
+        catch { rec.outcome = "not applied (could not persist undo record: \(error))"; return ApplyResult(record: rec, recordURL: nil, succeeded: false) }
+        func persist() { if let u = try? store.save(rec) { url = u } else { print("  ! WARNING: could not update undo record on disk") } }
+
+        // 2. re-capture and guard against group switch / changed state
+        let s2 = SnapshotTaker.capture(plan.options)
+        var guardErrs = Verifier.compare(before: plan.snapshot.summary, after: s2.summary, expectedChanged: [], checkOrder: true).map { "\($0)" }
+        if let a = plan.snapshot.stripInset?.value, let b = s2.stripInset?.value, abs(a - b) > 2 { guardErrs.append("strip inset changed \(a) -> \(b)") }
+        var live: [AXUIElement] = []
+        for it in plan.items {
+            guard let id = it.window.facts.cgID, let w2 = s2.window(cgID: id) else { guardErrs.append("window \(it.window.facts.cgID ?? 0) gone"); continue }
+            guard w2.decision.isEligible else { guardErrs.append("window \(id) no longer eligible: \(Planner.reason(w2))"); continue }
+            guard let f2 = w2.facts.axFrame, f2.approx(it.original, tol: 1), let el = w2.element else { guardErrs.append("window \(id) frame changed or element missing"); continue }
+            live.append(el)
+        }
+        if !guardErrs.isEmpty {
+            guardErrs.forEach { log("pre-write guard failed: \($0)") }
+            rec.outcome = "aborted before writing (pre-write guard)"; persist()
+            return ApplyResult(record: rec, recordURL: url, succeeded: false)
+        }
+
+        // 3. write one window at a time
+        let ms = plan.snapshot.mouseScreen!
+        var failure: String? = nil
+        for (i, it) in plan.items.enumerated() {
+            do {
+                let actual = try AXWindowControl.setFrame(live[i], to: it.target)
+                rec.entries[i].actual = actual
+                rec.entries[i].status = .written
+                log("wrote \(it.window.facts.app) #\(it.window.facts.cgID ?? 0): target \(it.target) actual \(actual)")
+                persist()
+                if abs(actual.x - it.target.x) > 1 || abs(actual.y - it.target.y) > 1 { failure = "position off by >1pt (actual \(actual))" }
+                else if actual.maxDelta(it.target) > 1 {
+                    rec.entries[i].note = "size constrained by app: \(actual) vs target \(it.target)"
+                    let v = Verifier.checkTarget(actual, usable: plan.usable!, screen: ms.frame, stripInset: plan.params!.stripInset)
+                    if !v.isEmpty { failure = "constrained size breaks layout: \(v)" }
+                }
+            } catch {
+                rec.entries[i].status = .writeFailed; rec.entries[i].note = "\(error)"
+                failure = "write failed: \(error)"
+            }
+            if let f = failure { log("STOP: \(f)"); break }
+        }
+        if failure == nil {
+            let actuals = rec.entries.compactMap { $0.actual }
+            if !Verifier.overlapping(actuals).isEmpty { failure = "written frames overlap"; log("STOP: \(failure!)") }
+        }
+        // 4. post-verify
+        if failure == nil {
+            let s3 = SnapshotTaker.capture(plan.options)
+            rec.postSummary = s3.summary
+            var v = Verifier.compare(before: plan.snapshot.summary, after: s3.summary, expectedChanged: Set(plan.items.compactMap { $0.window.facts.cgID }))
+            for e in rec.entries { if let id = e.cgWindowID, let a = e.actual, let cgB = s3.summary.windowBounds["\(id)"], !cgB.approx(a, tol: 2) { v.append(Violation("axCgMismatch", "window \(id) AX \(a) vs CG \(cgB)")) } }
+            if !v.isEmpty { failure = "post-verify: " + v.map { "\($0)" }.joined(separator: "; "); log("STOP: \(failure!)") }
+        }
+        if let f = failure {
+            rollback(&rec, elements: live)
+            let ok = rec.entries.allSatisfy { $0.status == .rolledBack || $0.status == .pending }
+            rec.outcome = ok ? "rolled back (\(f))" : "ROLLBACK INCOMPLETE (\(f)) — see entries"
+            persist()
+            return ApplyResult(record: rec, recordURL: url, succeeded: false)
+        }
+        rec.outcome = "applied"; log("post-verify passed")
+        persist()
+        return ApplyResult(record: rec, recordURL: url, succeeded: true)
+    }
+
+    /// Restore every entry whose window may have been changed (written / writeFailed).
+    static func rollback(_ rec: inout UndoRecord, elements: [AXUIElement]) {
+        func log(_ r: inout UndoRecord, _ s: String) { r.log.append("\(iso()) \(s)"); print("  · \(s)") }
+        for i in rec.entries.indices where rec.entries[i].status == .written || rec.entries[i].status == .writeFailed {
+            let el = elements[i]
+            let e = rec.entries[i]
+            if e.status == .writeFailed, let cur = AXWindowControl.readFrame(el), cur.approx(e.original, tol: 1) {
+                rec.entries[i].status = .rolledBack; rec.entries[i].note = (e.note ?? "") + "; unchanged"; continue
+            }
+            do {
+                let a = try AXWindowControl.setFrame(el, to: e.original)
+                if a.approx(e.original, tol: 1) { rec.entries[i].status = .rolledBack; log(&rec, "rolled back #\(e.cgWindowID ?? 0) to \(a)") }
+                else { rec.entries[i].status = .rollbackFailed; rec.entries[i].note = "rollback read back \(a), expected \(e.original)"; log(&rec, "ROLLBACK MISMATCH #\(e.cgWindowID ?? 0): \(a) vs \(e.original)") }
+            } catch {
+                rec.entries[i].status = .rollbackFailed; rec.entries[i].note = "rollback error: \(error)"; log(&rec, "ROLLBACK FAILED #\(e.cgWindowID ?? 0): \(error)")
+            }
+        }
+    }
+
+    public struct UndoPreview {
+        public var index: Int
+        public var match: UndoMatch
+        public var window: LiveWindow?
+    }
+
+    public static func undoPreview(_ rec: UndoRecord, snapshot s: Snapshot) -> [UndoPreview] {
+        let facts = s.windows.map { $0.facts }
+        return rec.entries.indices.compactMap { i in
+            let e = rec.entries[i]
+            guard [.written, .rollbackFailed, .restoreFailed].contains(e.status) else { return nil }
+            let m = UndoMatcher.match(e, candidates: facts)
+            if case .matched(let idx) = m { return UndoPreview(index: i, match: m, window: s.windows[idx]) }
+            return UndoPreview(index: i, match: m, window: nil)
+        }
+    }
+
+    /// Guarded undo. Only windows that still match by pid + CG id + frame (+ title) and are not staged are restored.
+    public static func undo(_ recIn: UndoRecord, store: UndoStore, options: SnapshotOptions) -> UndoRecord {
+        var rec = recIn
+        func log(_ s: String) { rec.log.append("\(iso()) undo: \(s)"); print("  · \(s)") }
+        guard AXWriteGate.enabled, AXIsProcessTrusted() else { log("not applied (write gate closed or not trusted)"); return rec }
+        let s = SnapshotTaker.capture(options)
+        let pv = undoPreview(rec, snapshot: s)
+        if pv.isEmpty { log("nothing to restore") }
+        for p in pv {
+            let e = rec.entries[p.index]
+            guard case .matched = p.match, let w = p.window, let el = w.element else {
+                rec.entries[p.index].status = .restoreSkipped
+                rec.entries[p.index].note = "not restored: \(p.match)"
+                log("SKIPPED #\(e.cgWindowID ?? 0) \(e.app): \(p.match)")
+                continue
+            }
+            do {
+                let a = try AXWindowControl.setFrame(el, to: e.original)
+                rec.entries[p.index].actual = a
+                if a.approx(e.original, tol: 1) { rec.entries[p.index].status = .restored; log("restored #\(e.cgWindowID ?? 0) \(e.app) to \(a) (Δ=\(String(format: "%.2f", a.maxDelta(e.original)))pt)") }
+                else { rec.entries[p.index].status = .restoreFailed; rec.entries[p.index].note = "read back \(a), expected \(e.original)"; log("RESTORE MISMATCH #\(e.cgWindowID ?? 0): \(a) vs \(e.original)") }
+            } catch {
+                rec.entries[p.index].status = .restoreFailed; rec.entries[p.index].note = "\(error)"; log("RESTORE FAILED #\(e.cgWindowID ?? 0): \(error)")
+            }
+            _ = try? store.save(rec)
+        }
+        let all = rec.entries.allSatisfy { [.restored, .pending, .rolledBack].contains($0.status) }
+        rec.outcome = all ? "restored" : "RESTORE INCOMPLETE — see entries (not claimed as restored)"
+        if (try? store.save(rec)) == nil { print("  ! WARNING: could not save undo record") }
+        return rec
+    }
+}

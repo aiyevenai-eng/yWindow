@@ -1,0 +1,9 @@
+===== date =====
+Fri Nov 27 13:21:31 CST 2026
+===== command: swift run ywcore-tests =====
+[0/1] Planning build
+Building for debugging...
+[0/3] Write swift-version--1AB21518FC5DEDBE.txt
+Build of product 'ywcore-tests' complete! (0.10s)
+ywcore-tests: 2945 checks passed, 0 failed (layout matrix cases: 300)
+===== exit: 0 =====

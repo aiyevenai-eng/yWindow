@@ -116,6 +116,7 @@ let args = Array(CommandLine.arguments.dropFirst())
 func argValue(_ name: String) -> String? { args.firstIndex(of: name).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil } }
 let wantJSON = args.contains("--json")
 let wantPrompt = args.contains("--prompt")
+if let sub = args.first, ["move-test", "split2", "undo", "verify"].contains(sub) { exit(Phase03CLI.run(args)) }
 guard args.first == "list" else {
     print("""
     usage: ywprobe list [--json] [--prompt] [--strip-inset PT] [--config FILE] [--no-ax-windowids]

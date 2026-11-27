@@ -1,0 +1,6 @@
+===== date: Fri Nov 27 13:27:16 CST 2026 =====
+===== cmd: .build/debug/ywprobe undo =====
+== ywprobe undo
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+UNDO: no undo records in /Users/wuyelin/Library/Application Support/yWindow/undo
+===== exit: 1 =====

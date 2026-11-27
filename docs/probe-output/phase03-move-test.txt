@@ -1,0 +1,25 @@
+===== date: Fri Nov 27 13:27:14 CST 2026 =====
+===== cmd: .build/debug/ywprobe move-test =====
+== ywprobe move-test
+MODE: DRY-RUN (no window will be modified)   config: config/ywindow.json   undo dir: /Users/wuyelin/Library/Application Support/yWindow/undo
+taken: 2026-11-27T13:27:15.629+08:00  AXIsProcessTrusted: true  StageManager: true autoHide: false
+mouse CG (709,651)
+  screen[0] Built-in Retina Display id=1 scale=2.0 frame=(0.0,0.0 1512.0x982.0) visible=(0.0,33.0 1512.0x879.0)  <- mouse strip=(-6.0,175.0 184.0x686.0)
+  strip inset: 186.0pt [measured + margin(8)] measured right edge: 178.0
+  AXWindowsIDs groups: [[83], [459, 1630], [4190], [4506]]   frontmost pid: 66466
+  windows considered (on-screen, layer 0, regular apps):
+    #4369 z=19 Grok Bot "Grok Bot" cg=(236.0,47.0 1040.0x760.0) ax=(236.0,47.0 1040.0x760.0) A=n B=n IDs=n axMatch=1 -> eligible
+    #83 z=22 Clash-Neo "" cg=(16.0,175.0 118.0x163.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #459 z=26 ChatGPT "" cg=(16.0,375.0 114.0x136.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #1630 z=28 系统设置 "" cg=(102.0,350.0 76.0x142.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4190 z=31 Cursor "" cg=(16.0,534.0 126.0x152.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+    #4506 z=34 抖音 "" cg=(16.0,694.0 107.0x146.0) ax=- A=Y B=Y IDs=Y axMatch=0 -> C1: staged (rule AB)
+-- PLAN left-half
+  params: gap=8.0 padding=8.0 stripInset=186.0 min=200x150
+  usable area: (194.0,41.0 1310.0x863.0)
+  MOVE #4369 Grok Bot "Grok Bot"
+       original (236.0,47.0 1040.0x760.0)
+       target   (194.0,41.0 651.0x863.0)
+  note: no --cg-id given: picked the frontmost eligible window (4369); --apply requires an explicit --cg-id
+DRY-RUN OK: no window was modified.
+===== exit: 0 =====
