@@ -1,0 +1,138 @@
+== ywprobe list (READ-ONLY) 2026-11-27T11:13:09+08:00
+OS: Version 26.4 (Build 25E246)
+AXIsProcessTrusted: true   ScreenCaptureAccess(preflight): false   AXWindowsIDs enhancement: on
+Process: ywprobe pid=63493 ppid=63438 path=.build/debug/ywprobe
+Config: config/ywindow.json
+Stage Manager prefs: AppWindowGroupingBehavior=1 AutoHide=0 GloballyEnabled=1 HideDesktop=1 StageManagerHideWidgets=0 StandardHideWidgets=0 dock.orientation=nil(bottom)
+Frontmost app: Grok Bot
+Mouse: cocoa(714,504) cg(714,478) -> screen 0
+
+-- Screens
+[0] Built-in Retina Display id=1 scale=2.0 main=true mouse=true
+     cocoa frame=(0,0 1512x982) visible=(0,70 1512x879)
+     cg bounds=(0,0 1512x982) cgVisible=(0,33 1512x879)
+
+-- Left strip: measured=(-6,225 184x586)  inset=186pt [measured (WindowManager on-screen windows) + margin]  ruleB edge x=178
+-- WindowManager on-screen windows:
+  #4102 z=22 (30,343 64x64)
+  #4101 z=23 (-6,343 64x64)
+  #2490 z=24 (102,244 76x149)
+  #1478 z=26 (16,225 114x149)
+  #2991 z=28 (-6,481 64x64)
+  #987 z=29 (16,415 116x109)
+  #3734 z=31 (-6,621 64x64)
+  #1988 z=32 (16,548 94x116)
+  #4098 z=34 (-6,747 64x64)
+  #982 z=35 (47,674 107x116)
+  #983 z=37 (31,674 109x116)
+  #1632 z=39 (15,674 110x116)
+
+-- WindowManager AX tree: 7 nodes; AXWindowsIDs raw=[1630, 459, 2980, 672, 4094, 4054, 4047]
+  AXApplication/- title=WindowManager desc=nil frame=(0,0 0x0) ids=-
+     attrs=AXRole,AXRoleDescription,AXTitle,AXChildren,AXFocusedUIElement
+    AXGroup/- title=nil desc=nil frame=(0,0 1512x982) ids=-
+       attrs=AXRole,AXRoleDescription,AXFocused,AXParent,AXChildren,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame
+      AXList/- title=nil desc=nil frame=(0,0 0x0) ids=-
+         attrs=AXRole,AXRoleDescription,AXEnabled,AXFocused,AXOrientation,AXParent,AXChildren,AXSelectedChildren,AXVisibleChildren,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame
+        AXButton/- title=nil desc=nil frame=(16,226 206x160) ids=[1630, 459]
+           attrs=AXRole,AXRoleDescription,AXTitle,AXEnabled,AXFocused,AXParent,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame,AXWindowsIDs
+        AXButton/- title=nil desc=nil frame=(16,416 177x108) ids=[2980]
+           attrs=AXRole,AXRoleDescription,AXTitle,AXEnabled,AXFocused,AXParent,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame,AXWindowsIDs
+        AXButton/- title=nil desc=nil frame=(16,553 139x110) ids=[672]
+           attrs=AXRole,AXRoleDescription,AXTitle,AXEnabled,AXFocused,AXParent,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame,AXWindowsIDs
+        AXButton/- title=nil desc=nil frame=(16,693 197x96) ids=[4094, 4054, 4047]
+           attrs=AXRole,AXRoleDescription,AXTitle,AXEnabled,AXFocused,AXParent,AXTopLevelUIElement,AXWindow,AXPosition,AXSize,AXFrame,AXWindowsIDs
+-- AXWindowsIDs -> CG mapping
+  1630: app window (layer 0) owner=系统设置 bounds=(102,244 76x149) onscreen=Y
+  459: app window (layer 0) owner=ChatGPT bounds=(16,225 114x149) onscreen=Y
+  2980: app window (layer 0) owner=天气 bounds=(16,415 116x109) onscreen=Y
+  672: app window (layer 0) owner=访达 bounds=(16,548 94x116) onscreen=Y
+  4094: app window (layer 0) owner=终端 bounds=(47,674 107x116) onscreen=Y
+  4054: app window (layer 0) owner=终端 bounds=(31,674 109x116) onscreen=Y
+  4047: app window (layer 0) owner=终端 bounds=(15,674 110x116) onscreen=Y
+
+-- CG on-screen layer 0 (front to back)
+  z=21 #3578 Grok Bot             pid=55429 (236,47 1040x760)
+  z=22 #4102 WindowManager        pid=452 (30,343 64x64)
+  z=23 #4101 WindowManager        pid=452 (-6,343 64x64)
+  z=24 #2490 WindowManager        pid=452 (102,244 76x149)
+  z=25 #1630 系统设置                 pid=42320 (102,244 76x149)
+  z=26 #1478 WindowManager        pid=452 (16,225 114x149)
+  z=27 #459 ChatGPT              pid=28445 (16,225 114x149)
+  z=28 #2991 WindowManager        pid=452 (-6,481 64x64)
+  z=29 #987 WindowManager        pid=452 (16,415 116x109)
+  z=30 #2980 天气                   pid=52921 (16,415 116x109)
+  z=31 #3734 WindowManager        pid=452 (-6,621 64x64)
+  z=32 #1988 WindowManager        pid=452 (16,548 94x116)
+  z=33 #672 访达                   pid=498 (16,548 94x116)
+  z=34 #4098 WindowManager        pid=452 (-6,747 64x64)
+  z=35 #982 WindowManager        pid=452 (47,674 107x116)
+  z=36 #4094 终端                   pid=60825 (47,674 107x116)
+  z=37 #983 WindowManager        pid=452 (31,674 109x116)
+  z=38 #4054 终端                   pid=60825 (31,674 109x116)
+  z=39 #1632 WindowManager        pid=452 (15,674 110x116)
+  z=40 #4047 终端                   pid=60825 (15,674 110x116)
+
+-- AX windows (16) — AX trusted. AX<->CG matching = pid + bounds (±2pt), no private _AXUIElementGetWindow.
+   match stats: ambiguous=0 cgClaimedByMultipleAX=0 matched=2 unmatched=14
+  备忘录              备忘录 – 4个备忘录                    AXStandardWindow (221,33 1134x859) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  Clash-Neo        Clash Neo                      AXStandardWindow (171,33 1072x859) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  夸克               新标签页 - 夸克                      AXStandardWindow (536,33 976x749) min=Y fs=n main=n focus=n posSet=Y sizeSet=Y matched cg=[117]
+  访达               下载                             AXStandardWindow (340,196 827x652) min=n fs=n main=n focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  访达               nil                            - (0,0 1512x982) min=n fs=- main=n focus=n posSet=n sizeSet=n unmatched cg=[]
+  ChatGPT          ChatGPT                        AXDialog (368,6 1138x1867) min=n fs=n main=n focus=n posSet=Y sizeSet=n unmatched cg=[]
+  ChatGPT          开发工具App                        AXStandardWindow (115,224 1050x823) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  Tailscale                                       AXStandardWindow (311,117 890x566) min=n fs=n main=n focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  系统设置             辅助功能                           AXStandardWindow (630,66 723x859) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  日历               日历                             AXStandardWindow (597,33 911x859) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  天气               惠城区                            AXStandardWindow (284,171 1048x640) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  Grok Bot         Grok Bot                       AXStandardWindow (236,47 1040x760) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y matched cg=[3578]
+  终端               wuyelin — run-ax-probe.sh — 1  AXStandardWindow (293,214 860x499) min=n fs=n main=Y focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  终端               wuyelin — yw-prompt.command —  AXStandardWindow (264,185 860x499) min=n fs=n main=n focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  终端               wuyelin — yw-diag.command — 1  AXStandardWindow (235,156 860x499) min=n fs=n main=n focus=n posSet=Y sizeSet=Y unmatched cg=[]
+  终端               wuyelin — run-ax-probe.sh — 1  AXStandardWindow (652,127 860x499) min=n fs=n main=n focus=n posSet=Y sizeSet=Y unmatched cg=[]
+
+-- CLASSIFICATION (regular apps, layer 0; IGNORED rows omitted, see JSON)
+CLASS        WID    OWNER           TITLE                     SCR BOUNDS(cg)            A B IDs AX occ        REASON
+ACTIVE       3578   Grok Bot        Grok Bot                  0   (236,47 1040x760)     n n n   matched  0%   on-screen layer0 on mouse screen, not in strip
+HIDDEN_APP   3043   Gemini          nil                       0   (0,482 500x500)       n n n   unmatche -    NSRunningApplication.isHidden
+MINIMIZED    117    夸克              新标签页 - 夸克                 0   (536,33 976x749)      n n n   matched  -    AXMinimized=true
+OFF_SCREEN   166    Arc             nil                       0   (0,33 1512x949)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   83     Clash-Neo       nil                       -   (-197,375 181x145)    n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   113    Clash-Neo       nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   238    Downie → Music  nil                       0   (516,155 480x392)     n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   3580   Grok Bot        nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   906    Tailscale       nil                       -   (-167,399 151x97)     n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   156    备忘录             nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   149    备忘录             nil                       -   (-208,375 192x145)    n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   2982   天气              nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   409    夸克              nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   201    夸克              nil                       0   (306,97 900x620)      n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   146    夸克              nil                       0   (236,81 1040x680)     n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   1763   日历              nil                       -   (-170,375 154x145)    n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   4075   系统设置            nil                       0   (0,482 500x500)       n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+OFF_SCREEN   4017   终端              nil                       0   (15,674 110x116)      n n n   unmatche -    not in CG on-screen list (shelved / other Space / internal)
+STAGED       459    ChatGPT         nil                       0   (16,225 114x149)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       2980   天气              nil                       0   (16,415 116x109)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       1630   系统设置            nil                       0   (102,244 76x149)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       4094   终端              nil                       0   (47,674 107x116)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       4054   终端              nil                       0   (31,674 109x116)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       4047   终端              nil                       0   (15,674 110x116)      Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+STAGED       672    访达              nil                       0   (16,548 94x116)       Y Y Y   unmatche 100% A: bounds == WindowManager thumbnail + B: inside left strip; AXWindowsIDs agrees
+UNCERTAIN    -      ChatGPT         ChatGPT                   0   (368,6 1138x1867)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      ChatGPT         开发工具App                   0   (115,224 1050x823)    n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      Clash-Neo       Clash Neo                 0   (171,33 1072x859)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      Tailscale                                 0   (311,117 890x566)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      备忘录             备忘录 – 4个备忘录               0   (221,33 1134x859)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      天气              惠城区                       0   (284,171 1048x640)    n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      日历              日历                        0   (597,33 911x859)      n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      系统设置            辅助功能                      0   (630,66 723x859)      n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      终端              wuyelin — run-ax-probe.sh 0   (293,214 860x499)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      终端              wuyelin — yw-prompt.comma 0   (264,185 860x499)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      终端              wuyelin — yw-diag.command 0   (235,156 860x499)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      终端              wuyelin — run-ax-probe.sh 0   (652,127 860x499)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      访达              下载                        0   (340,196 827x652)     n n -   unmatche -    AX window with no CG bounds match
+UNCERTAIN    -      访达              nil                       0   (0,0 1512x982)        n n -   unmatche -    AX window with no CG bounds match
+IGNORED rows: 70
+Counts: ACTIVE=1 HIDDEN_APP=1 IGNORED=70 MINIMIZED=1 OFF_SCREEN=15 STAGED=7 UNCERTAIN=14
+CG rules vs AXWindowsIDs (on-screen, non-ignored): agree_not_staged=1 agree_staged=7

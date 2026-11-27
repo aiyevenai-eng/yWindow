@@ -157,3 +157,86 @@ Rectangle v2.0.5 相关文件：
 2. **双窗口左右分屏**：活动组 2 个窗口，可用区 = visibleFrame 去掉左侧保护宽度与间距，左右各一半；同样做前后快照、分组/条/其他窗口不变检查、一键撤销与误差测量。
 3. **多显示器（接 27/34 英寸屏后）**：鼠标在 A 屏执行时，B 屏所有窗口 frame 必须不变；不同缩放比例下检查坐标换算。
 4. 失败即停：任何一步若发现分组被改变、收纳窗口被唤醒或撤销误差过大，立即撤销并停止测试，记录现象。
+
+---
+
+# Phase 02.2 验收（AX 已授权，2026-11-27 11:09–11:13，UTC+8）
+
+## 0. 权限问题的最终原因与解决
+- 10:44 / 10:58 两次终端运行 AX=false，原因：系统设置中“终端”的辅助功能开关未打开；用户于 11:07 打开后，11:09 运行 AX=true。
+- `phase02.2-responsible-terminal.txt`：从终端启动时负责进程为 `/System/Applications/Utilities/Terminal.app`（pid 60825），进程链 Terminal → login → -zsh → zsh → 程序。
+- 推荐运行方式（AX 需要时）：`open -a /System/Applications/Utilities/Terminal.app ~/Projects/yWindow/scripts/run-ax-probe.sh`
+- 附注：11:13 在 Grok Bot 的命令行中运行新版 ywprobe，`AXIsProcessTrusted` 也返回 true（Grok Bot 主进程启动于 01:11:26，未重启），说明 Grok Bot 的辅助功能条目此时也已生效（具体何时打开未知）。**Phase 03 仍约定所有 AX 写操作只在终端中由用户执行**。
+
+## 1. 数据来源
+- 用户终端运行（AX=true，活动组=终端）：`phase02.2-ax.txt / .json / -noaxids.txt`（11:09）
+- 修复后复测（AX=true，活动组=Grok Bot，终端组已被收纳）：`phase02.2-postfix-grokbot-shell.txt / .json`（11:13）
+
+## 2. 逐项验收
+| 检查项 | 结果 | 实测数据 |
+|---|---|---|
+| AX 权限生效 | ✅ 通过 | AXIsProcessTrusted=true |
+| AX↔CG 匹配（pid+bounds ±2pt） | ⚠️ 部分（按设计安全） | 11:09：AX 窗口 16，matched 5，ambiguous 0，unmatched 11；11:13：matched 2，ambiguous 0，unmatched 14。活动组窗口全部匹配（4/4 终端；11:13 时 Grok Bot 1/1），收纳窗口全部不匹配 |
+| AXWindowsIDs 读取 | ✅ 通过 | WindowManager AX 树 7 个节点，见第 3 节 |
+| AXWindowsIDs 与规则 A/B 一致性 | ✅ 通过 | 11:09：agree_staged=4，agree_not_staged=4，冲突 0；11:13：agree_staged=7，agree_not_staged=1，冲突 0 |
+| 关闭 AXWindowsIDs（--no-ax-windowids） | ✅ 通过 | 分类结果与开启时逐行相同（仅信号列不同），说明 CG 规则可独立工作 |
+| 多窗口活动组完整识别 | ✅ 通过 | 11:09：终端 4 个窗口全部 ACTIVE，其中 2 个遮挡 90%、1 个遮挡 56%、1 个 0% |
+| 收纳窗口被误判为 ACTIVE | ✅ 无 | 两次运行 0 个 |
+| 活动窗口漏判 | ✅ 无 | 主舞台上所有可见应用窗口均为 ACTIVE |
+| 不确定窗口跳过 | ✅ 通过 | 11:09 UNCERTAIN=11（均为无 CG 匹配的 AX 窗口） |
+| 左侧保护宽度 | ✅ 可配置 | 实测条右缘 x=178 → 186pt（来源：实测 + 8）；Phase 02 单窗口缩略图时为 132 → 140pt；190 仅为测不到时的回退值，`--strip-inset` 可覆盖 |
+| 发现的缺陷 | 已修复 | 系统设置 #1630 缩略图宽 76pt，被“<80x60 小窗口”规则先判为 IGNORED（未误判为 ACTIVE，但信息丢失）。已改为：命中规则 A/B 或 AXWindowsIDs 的窗口不再被小窗口规则吞掉；11:13 复测 #1630 = STAGED |
+
+## 3. AXWindowsIDs（三者分开）
+- (a) 公开 API：`AXUIElementCreateApplication`(com.apple.WindowManager)、`AXUIElementCopyAttributeValue`、`AXUIElementCopyAttributeNames`。
+- (b) `AXWindowsIDs` 为 Apple 未公开属性名（只出现在 WindowManager 的 AXButton 上），不是稳定官方接口，yWindow 中仅作可关闭的交叉验证信号。
+- (c) 本机实测结果：
+  - 树结构：`AXApplication(WindowManager)` → `AXGroup`（整屏 1512x982，属性含 AXWindow/AXFrame）→ `AXList`（含 AXSelectedChildren/AXVisibleChildren）→ 每个收纳分组一个 `AXButton`（title/desc 为空，属性名列表包含 `AXWindowsIDs`）。
+  - 11:09：4 个按钮 → `[2980]` 天气、`[459, 1630]` ChatGPT + 系统设置（同一组 2 个窗口）、`[672]` 访达、`[3578]` Grok Bot。
+  - 11:13：4 个按钮 → `[1630, 459]`、`[2980]`、`[672]`、`[4094, 4054, 4047]`（终端组被收纳后出现）。
+  - **活动组不出现在 AXWindowsIDs 中**（11:09 的 4 个终端窗口均不在列表里）。
+  - ID 全部是**真实应用窗口的 CGWindowID**（不是 WindowManager 缩略图窗口 ID），且这些应用窗口在 CG 中位于条内、bounds 与对应 WindowManager 缩略图完全相同（规则 A）。
+  - **ID 1630 = 系统设置“辅助功能”窗口**（pid 42320），与 ChatGPT 同组，CG 缩略图 (102,347 76x142)，对应 AX 全尺寸窗口 (630,66 723x859)。
+  - 局限：每组按钮最多列出可见的缩略图窗口。11:13 时终端组有 4 个窗口，但只列出 3 个 ID；第 4 个 #4017 的缩略图不在屏（CG OFF_SCREEN），被安全跳过。
+
+## 4. 窗口识别表（11:09，活动组 = 终端）
+| 应用 | 标题 | CG ID | 分类 | A | B | AXWindowsIDs | AX 匹配 | 遮挡 |
+|---|---|---|---|---|---|---|---|---|
+| 终端 | wuyelin — run-ax-probe.sh | 4094 | ACTIVE | n | n | n | matched | 0% |
+| 终端 | wuyelin — run-ax-probe.sh | 4017 | ACTIVE | n | n | n | matched | 56% |
+| 终端 | wuyelin — yw-prompt.command | 4054 | ACTIVE | n | n | n | matched | 90% |
+| 终端 | wuyelin — yw-diag.command | 4047 | ACTIVE | n | n | n | matched | 90% |
+| ChatGPT | （AX：开发工具App） | 459 | STAGED | Y | Y | Y | unmatched | 100% |
+| 系统设置 | （AX：辅助功能） | 1630 | IGNORED→修复后 STAGED | Y | Y | Y | unmatched | 100% |
+| 天气 | （AX：惠城区） | 2980 | STAGED | Y | Y | Y | unmatched | 100% |
+| 访达 | – | 672 | STAGED | Y | Y | Y | unmatched | 100% |
+| Grok Bot | （AX：Grok Bot） | 3578 | STAGED | Y | Y | Y | unmatched | 100% |
+| 夸克 | 新标签页 - 夸克 | 117 | MINIMIZED | n | n | n | matched | – |
+| Gemini | – | 3043 | HIDDEN_APP | – | – | – | – | – |
+| Arc、Clash-Neo、Downie、备忘录、日历、Tailscale、夸克×3 等 | – | 14 个 | OFF_SCREEN | n | n | n | – | – |
+| ChatGPT/Clash-Neo/Grok Bot/Tailscale/备忘录/天气/日历/系统设置/访达×2 | 各 AX 标题 | 无 | UNCERTAIN ×11 | – | – | – | unmatched | – |
+
+另：`universalAccessAuth`（pid 1808，系统授权对话框）在屏，非 regular 应用，不参与分类。
+
+## 5. 匹配分析与 Phase 03 映射规则
+- 未匹配的 11 个 AX 窗口分三类：
+  1. 收纳窗口：AX 报告的是**真实全尺寸 frame**（如 ChatGPT AX (115,224 1050x823)），CG 报告的是**缩略图 bounds**（16,372 114x136），因此 pid+bounds 必然不匹配（ChatGPT、天气、系统设置、Grok Bot、访达“下载”）。
+  2. 不在条可见范围内的收纳组（Clash-Neo、备忘录、日历、Tailscale）：CG 窗口在屏幕左外侧（x<0）或不在屏。
+  3. 特殊窗口：访达桌面窗口 (0,0 1512x982，无 subrole，位置/大小不可设置)；ChatGPT 的 AXDialog (368,6 1138x1867)；Grok Bot 的小浮层 (214x19)。
+- **Phase 03 的安全映射规则（不使用私有 `_AXUIElementGetWindow`）**：只对同时满足以下条件的 AX 窗口执行写操作，其余一律跳过：
+  1. 对应 CG 窗口分类为 ACTIVE（在屏、layer 0、鼠标所在屏、规则 A/B 均为否）；
+  2. pid 相同且 bounds 在 ±2pt 内**唯一**匹配（ambiguous → 跳过）；
+  3. 该 CG ID 不在 AXWindowsIDs 中（若增强开启）；
+  4. AXSubrole = AXStandardWindow，AXMinimized=false，AXFullScreen=false，AXPosition/AXSize 可设置；
+  5. 若同 pid 出现 bounds 相同的多个窗口，以 AXTitle 作为辅助区分；标题也相同则跳过。
+- **风险**：对收纳窗口设置 AXPosition/AXSize 可能把它从左侧条唤醒到主舞台（破坏需求 2/3），因此 **unmatched / UNCERTAIN 的 AX 窗口绝不写入**。写入前后各取一次快照校验。
+
+## 6. 限制
+- 单显示器；多显示器、不同缩放比例未测。
+- AXWindowsIDs 只列出可见缩略图，组内窗口多于可见数时不完整；且为未公开属性。
+- 规则 A/B 依赖台前调度当前实现（缩略图窗口与应用窗口 bounds 相同），非官方保证。
+- 条宽度随缩略图内容变化（132 → 178），保护宽度应在每次执行前实时测量，或由用户在配置中固定。
+- 无屏幕录制权限时 CG 标题为空，标题仅来自 AX（满足需求，无需申请）。
+
+## 7. 结论
+**Phase 02.2 验收通过**：活动组（含被遮挡窗口）可完整识别，收纳窗口零误判为 ACTIVE；AXWindowsIDs 可读且与公开 CG 规则 100% 一致，但只作可关闭的增强信号。可进入 Phase 03（需用户批准，写操作仅在终端运行）。详见 `docs/phase03-plan.md`。

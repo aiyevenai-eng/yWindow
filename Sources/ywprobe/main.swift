@@ -315,7 +315,7 @@ for w in cgAll where regularPIDs.contains(w.pid) && w.layer == 0 {
     func add(_ c: String, _ r: String) {
         out.append(Classified(cgWindowID: w.id, owner: w.owner, pid: w.pid, title: title, bounds: w.bounds, screenIndex: si, classification: c, reason: r, signals: sig))
     }
-    if b.width < 80 || b.height < 60 { add("IGNORED", "tiny / menu-bar-sized helper (<80x60)"); continue }
+    if (b.width < 80 || b.height < 60) && !(ruleA || ruleB || axIDs == true) { add("IGNORED", "tiny / menu-bar-sized helper (<80x60)"); continue }
     if w.alpha == 0 { add("IGNORED", "alpha=0"); continue }
     // comparison of staged signals (only meaningful for on-screen windows when AXWindowsIDs available)
     if let axIDs, w.inOnScreenOnlyList {

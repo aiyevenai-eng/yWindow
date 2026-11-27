@@ -1,0 +1,9 @@
+== run in Terminal 2026年11月27日 星期五 11时02分49秒 CST
+pid 61874 -> responsible pid 60825 /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
+parent 61872 -> responsible 60825 /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
+AXIsProcessTrusted(this diag process) = false
+-- ps chain
+61872 61527 /bin/zsh
+61527 61524 -zsh
+61524 60825 login
+60825     1 /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
