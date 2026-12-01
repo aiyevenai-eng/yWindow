@@ -95,6 +95,17 @@ let screens: [ScreenCase] = [
     @Test func cocoaToCG() {
         #expect(Coordinates.cocoaToCG(.init(x: 0, y: 70, w: 1512, h: 879), primaryHeight: 982) == .init(x: 0, y: 33, w: 1512, h: 879))
     }
+
+    @Test func weightedColumnsMatchEqualSplitAndRatios() throws {
+        let s = screens[0]
+        let p = LayoutParams(gap: 8, padding: .all(8), stripInset: 186)
+        let area = try LayoutEngine.usableArea(screen: s.frame, visible: s.visible, params: p)
+        let weighted = try LayoutEngine.weightedColumns(area, weights: [1, 1], gap: 8)
+        #expect(weighted == LayoutEngine.slots(.split2, in: area, gap: 8))
+        let ratio = try LayoutEngine.weightedColumns(.init(x: 0, y: 10, w: 300, h: 100), weights: [1, 2], gap: 0)
+        #expect(ratio.map(\.w) == [100, 200])
+        #expect(throws: LayoutError.invalidWeights) { try LayoutEngine.weightedColumns(area, weights: [], gap: 8) }
+    }
 }
 
 @Suite struct StripInsetTests {

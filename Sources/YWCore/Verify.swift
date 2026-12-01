@@ -30,7 +30,8 @@ public enum Verifier {
     /// Compare two summaries. `expectedChanged` = CG ids we intentionally moved (their bounds may change).
     /// `checkOrder` = also require same front-to-back order of active windows (group-switch guard before writing).
     public static func compare(before b: StateSummary, after a: StateSummary, expectedChanged: Set<UInt32>,
-                               stripTol: Double = 2, boundsTol: Double = 1, checkOrder: Bool = false) -> [Violation] {
+                               stripTol: Double = 2, boundsTol: Double = 1, checkOrder: Bool = false,
+                               ignoreStagedThumbnailJitter: Bool = false) -> [Violation] {
         var v: [Violation] = []
         if b.mouseDisplayID != a.mouseDisplayID { v.append(.init("screen", "mouse screen changed \(String(describing: b.mouseDisplayID)) -> \(String(describing: a.mouseDisplayID))")) }
         if b.frontmostPID != a.frontmostPID { v.append(.init("frontmost", "frontmost app changed \(String(describing: b.frontmostPID)) -> \(String(describing: a.frontmostPID))")) }
@@ -48,16 +49,36 @@ public enum Verifier {
         for (k, r) in b.windowBounds.sorted(by: { $0.key < $1.key }) {
             guard let id = UInt32(k), !expectedChanged.contains(id) else { continue }
             guard let r2 = a.windowBounds[k] else { v.append(.init("windowGone", "window \(k) disappeared")); continue }
-            if !r.approx(r2, tol: boundsTol) { v.append(.init("otherWindowMoved", "window \(k) \(r) -> \(r2)")) }
+            if !r.approx(r2, tol: boundsTol) {
+                if ignoreStagedThumbnailJitter && stagedThumbnailJitter(id: id, before: r, after: r2, pre: b, post: a) { continue }
+                v.append(.init("otherWindowMoved", "window \(k) \(r) -> \(r2)"))
+            }
         }
         return v
     }
 
+    /// A Stage Manager thumbnail that only slides inside the strip is not a failed restore.
+    /// A real window, a window that leaves the staged set, or a thumbnail that jumps, still counts.
+    static func stagedThumbnailJitter(id: UInt32, before: YRect, after: YRect, pre: StateSummary, post: StateSummary) -> Bool {
+        guard pre.stagedCGIDs.contains(id), post.stagedCGIDs.contains(id) else { return false }
+        guard before.maxDelta(after) <= 48 else { return false }
+        if let strip = pre.stripRect, let strip2 = post.stripRect,
+           strip.contains(before, tol: 8), strip2.contains(after, tol: 8) { return true }
+        func thumb(_ r: YRect) -> Bool { max(r.w, r.h) <= 400 && min(r.w, r.h) <= 220 }
+        return thumb(before) && thumb(after)
+    }
+
     /// Target frame must stay out of the protected strip and inside the usable area.
-    public static func checkTarget(_ r: YRect, usable: YRect, screen: YRect, stripInset: Double, tol: Double = 0.5) -> [Violation] {
+    public static func checkTarget(_ r: YRect, usable: YRect, screen: YRect, stripInset: Double, tol: Double = 0.5, verticalBand: YRect? = nil) -> [Violation] {
         var v: [Violation] = []
         if r.minX < screen.minX + stripInset - tol { v.append(.init("stripOverlap", "frame \(r) enters protected strip x<\(screen.minX + stripInset)")) }
-        if !usable.contains(r, tol: tol) { v.append(.init("outsideUsable", "frame \(r) not inside usable area \(usable)")) }
+        if let band = verticalBand {
+            let xOK = r.minX >= usable.minX - tol && r.maxX <= usable.maxX + tol
+            let yOK = r.minY >= band.minY - tol && r.maxY <= band.maxY + tol
+            if !xOK || !yOK { v.append(.init("outsideUsable", "frame \(r) not inside usable area \(usable) / vertical band \(band)")) }
+        } else if !usable.contains(r, tol: tol) {
+            v.append(.init("outsideUsable", "frame \(r) not inside usable area \(usable)"))
+        }
         return v
     }
 
@@ -65,7 +86,7 @@ public enum Verifier {
     /// same strip, staged set, AXWindowsIDs groups, active set, and every window (INCLUDING the written one) at its pre-write bounds.
     /// Any violation means the rollback is not complete and must be reported (never claimed as restored).
     public static func rollbackResidue(pre: StateSummary, post: StateSummary, boundsTol: Double = 1) -> [Violation] {
-        compare(before: pre, after: post, expectedChanged: [], boundsTol: boundsTol)
+        compare(before: pre, after: post, expectedChanged: [], boundsTol: boundsTol, ignoreStagedThumbnailJitter: true)
     }
 
     public static func overlapping(_ rects: [YRect]) -> [(Int, Int)] {

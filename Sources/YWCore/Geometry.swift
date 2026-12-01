@@ -29,7 +29,18 @@ public struct YRect: Codable, Equatable, Hashable, Sendable, CustomStringConvert
     /// max absolute difference of x, y, w, h
     public func maxDelta(_ o: YRect) -> Double { max(abs(x - o.x), abs(y - o.y), abs(w - o.w), abs(h - o.h)) }
     public func approx(_ o: YRect, tol: Double) -> Bool { maxDelta(o) <= tol }
+    public func lerp(to o: YRect, t: Double) -> YRect {
+        let u = min(1, max(0, t))
+        return YRect(x: x + (o.x - x) * u, y: y + (o.y - y) * u, w: w + (o.w - w) * u, h: h + (o.h - h) * u)
+    }
     public var description: String { String(format: "(%.1f,%.1f %.1fx%.1f)", x, y, w, h) }
+}
+
+public enum Motion {
+    public static func easeInOutCubic(_ t: Double) -> Double {
+        let x = min(1, max(0, t))
+        return x < 0.5 ? 4 * x * x * x : 1 - pow(-2 * x + 2, 3) / 2
+    }
 }
 
 public enum Coordinates {

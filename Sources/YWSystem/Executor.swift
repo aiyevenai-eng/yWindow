@@ -36,7 +36,7 @@ public enum Planner {
         guard let inset = s.stripInset else { p.errors.append("strip inset unresolved"); return p }
         let params = o.config.layoutParams(stripInset: inset.value)
         p.params = params
-        let slots: [YRect]
+        var slots: [YRect]
         do {
             p.usable = try LayoutEngine.usableArea(screen: ms.frame, visible: ms.visible, params: params)
             slots = try LayoutEngine.layout(kind, screen: ms.frame, visible: ms.visible, params: params)
@@ -62,9 +62,35 @@ public enum Planner {
         guard chosen.count == kind.windowCount else { p.errors.append("need \(kind.windowCount) window(s), have \(chosen.count)"); return p }
         // keep spatial order: leftmost window gets leftmost slot
         chosen.sort { ($0.facts.axFrame?.minX ?? 0) < ($1.facts.axFrame?.minX ?? 0) }
+        if kind == .split2 || kind == .split3, let area = p.usable {
+            let floor = params.minWindowWidth
+            let mins = chosen.map { w -> Double in
+                guard let el = w.element, let m = AXWindowControl.readMinSize(el) else { return floor }
+                return max(floor, m.w)
+            }
+            let tooNarrow = zip(mins, slots).contains { $0.0 > $0.1.w + 2 }
+            if tooNarrow {
+                guard let fitted = LayoutEngine.fittedColumns(area, minimums: mins, gap: params.gap, floor: floor) else {
+                    let names = chosen.map(\.facts.app).joined(separator: "、")
+                    p.errors.append("\(names) 的最小宽度加起来超过了这块屏幕，排不成 \(kind.windowCount) 列。")
+                    return p
+                }
+                slots = fitted
+            }
+        }
+        let floors = chosen.map { w -> Double in
+            let reported = w.element.flatMap { AXWindowControl.readMinSize($0)?.h }
+            return LayoutEngine.heightFloor(reportedMin: reported, current: w.facts.axFrame?.h ?? 0, visibleHeight: ms.visible.h)
+        }
+        guard let aligned = LayoutEngine.alignRows(slots, minimums: floors, band: ms.visible) else {
+            let names = chosen.map(\.facts.app).joined(separator: "、")
+            p.errors.append("\(names) 的高度放不进同一排。加高会超出这块屏幕，或挡住另一排，所以没有排列。")
+            return p
+        }
+        slots = aligned
         for (w, t) in zip(chosen, slots) {
             guard let orig = w.facts.axFrame, w.element != nil else { p.errors.append("window \(w.facts.cgID ?? 0) has no AX frame/element"); continue }
-            for v in Verifier.checkTarget(t, usable: p.usable!, screen: ms.frame, stripInset: inset.value) { p.errors.append("target check: \(v)") }
+            for v in Verifier.checkTarget(t, usable: p.usable!, screen: ms.frame, stripInset: inset.value, verticalBand: ms.visible) { p.errors.append("target check: \(v)") }
             p.items.append(PlanItem(window: w, original: orig, target: t))
         }
         if !Verifier.overlapping(p.items.map { $0.target }).isEmpty { p.errors.append("planned targets overlap") }
@@ -149,30 +175,90 @@ public enum Executor {
             return ApplyResult(record: rec, recordURL: url, succeeded: false)
         }
 
-        // 3. write one window at a time
+        // 3. slide every window toward its slot together, then settle one by one (refit may restage remaining columns).
         var failure: String? = nil
-        for (i, it) in plan.items.enumerated() {
-            do {
-                let immediate = try AXWindowControl.setFrame(live[i], to: it.target)
-                rec.entries[i].actual = immediate
+        var targets = plan.items.map(\.target)
+        var floors = [Double](repeating: plan.params?.minWindowWidth ?? 200, count: plan.items.count)
+        do {
+            let steps = zip(live, plan.items).map { (element: $0.0, from: $0.1.original, to: $0.1.target) }
+            let frames = try AXWindowControl.animate(steps)
+            for i in frames.indices {
+                rec.entries[i].actual = frames[i]
                 rec.entries[i].status = .written
-                log("wrote \(it.window.facts.app) #\(it.window.facts.cgID ?? 0): target \(it.target) AX read-back (immediate) \(immediate)")
-                persist()
+                log("animated \(plan.items[i].window.facts.app) #\(plan.items[i].window.facts.cgID ?? 0): target \(targets[i]) AX read-back \(frames[i])")
+            }
+            persist()
+        } catch {
+            for i in rec.entries.indices where rec.entries[i].status == .pending {
+                rec.entries[i].status = .writeFailed
+                rec.entries[i].note = "\(error)"
+            }
+            failure = "write failed: \(error)"
+            log("STOP: \(failure!)")
+        }
+        for (i, it) in plan.items.enumerated() where failure == nil {
+            do {
+                var didRefit = false
                 // Bounded read-only stability wait: judge only once AX and CG agree and are stable.
-                let st = settle(live[i], cgID: it.window.facts.cgID, target: it.target, label: "post-write #\(it.window.facts.cgID ?? 0)", log: log)
-                if let sf = st.verdict.settledFrame { rec.entries[i].actual = sf }
-                switch st.verdict {
+                var st = settle(live[i], cgID: it.window.facts.cgID, target: targets[i], label: "post-write #\(it.window.facts.cgID ?? 0)", log: log)
+                if case .sizeClamped(let clamped) = st.verdict,
+                   clamped.w > targets[i].w + 2,
+                   abs(clamped.h - targets[i].h) <= 2,
+                   let area = plan.usable, let gap = plan.params?.gap,
+                   plan.kind == .split2 || plan.kind == .split3 {
+                    floors[i] = clamped.w
+                    if let fitted = LayoutEngine.fittedColumns(area, minimums: floors, gap: gap, floor: plan.params?.minWindowWidth ?? 200) {
+                        targets = fitted
+                        didRefit = true
+                        for j in i..<plan.items.count { rec.entries[j].target = targets[j] }
+                        log("refit columns: #\(it.window.facts.cgID ?? 0) stays \(Int(clamped.w.rounded())) pt wide")
+                        var rest: [(element: AXUIElement, from: YRect, to: YRect)] = []
+                        for j in i..<plan.items.count {
+                            let from = AXWindowControl.readFrame(live[j]) ?? (j == i ? clamped : plan.items[j].original)
+                            rest.append((live[j], from, targets[j]))
+                        }
+                        let restFrames = try AXWindowControl.animate(rest)
+                        for (k, frame) in restFrames.enumerated() {
+                            rec.entries[i + k].actual = frame
+                            rec.entries[i + k].status = .written
+                        }
+                        log("rewrote after refit from #\(it.window.facts.cgID ?? 0)")
+                        st = settle(live[i], cgID: it.window.facts.cgID, target: targets[i], label: "refit #\(it.window.facts.cgID ?? 0)", log: log)
+                    } else {
+                        let parts = plan.items.enumerated().map { idx, item in
+                            "\(item.window.facts.app) \(Int(floors[idx].rounded()))"
+                        }.joined(separator: "、")
+                        failure = "\(parts) 的最小宽度加起来超过这块屏幕（可用 \(Int(area.w.rounded())) pt），排不成 \(plan.kind.windowCount) 列。窗口已恢复原位。"
+                        rec.entries[i].note = failure
+                        log("refit refused: \(failure!)")
+                    }
+                }
+                var verdict = st.verdict
+                if didRefit, case .sizeClamped(let settled) = verdict,
+                   abs(settled.x - targets[i].x) <= 2, abs(settled.y - targets[i].y) <= 2, abs(settled.h - targets[i].h) <= 2,
+                   settled.w <= targets[i].w + 2 {
+                    verdict = .reached(settled)
+                }
+                if case .sizeClamped(let settled) = verdict,
+                   let pad = plan.params?.padding,
+                   LayoutAcceptance.heightFilledPadding(settled: settled, target: targets[i], verticalPadding: pad.top + pad.bottom) {
+                    verdict = .reached(settled)
+                    targets[i] = settled
+                    rec.entries[i].target = settled
+                    log("kept layout: #\(it.window.facts.cgID ?? 0) stayed in its column, height \(Int(settled.h.rounded())) fills the screen padding")
+                }
+                if let sf = verdict.settledFrame { rec.entries[i].actual = sf }
+                if failure == nil { switch verdict {
                 case .reached: break
-                case .positionOff(let r): failure = "positionOff: settled at \(r), target \(it.target)"
+                case .positionOff(let r): failure = "positionOff: settled at \(r), target \(targets[i])"
                 case .sizeClamped(let r):
-                    // Conservative decision: a size the app / Stage Manager will not accept is a REAL result,
-                    // reported as sizeClamped and rolled back (never silently accepted as success).
-                    rec.entries[i].note = "sizeClamped: settled \(r) vs target \(it.target)"
-                    failure = "sizeClamped: window \(it.window.facts.cgID ?? 0) settled at \(r) (AX==CG) but target is \(it.target)"
+                    // A size the app will not accept, other than a padding-sized height fill, is a real miss.
+                    rec.entries[i].note = "sizeClamped: settled \(r) vs target \(targets[i])"
+                    failure = "sizeClamped: window \(it.window.facts.cgID ?? 0) settled at \(r) (AX==CG) but target is \(targets[i])"
                 case .notConverged(let a, let c):
                     failure = "axCgNotConverged: window \(it.window.facts.cgID ?? 0) AX \(a.map { "\($0)" } ?? "-") vs CG \(c.map { "\($0)" } ?? "-") after \(st.polls.count) reads / \(st.elapsedMs) ms"
                 case .unreadable: failure = "unreadable: window \(it.window.facts.cgID ?? 0) could not be read back"
-                }
+                } }
                 persist()
             } catch {
                 rec.entries[i].status = .writeFailed; rec.entries[i].note = "\(error)"
@@ -183,10 +269,10 @@ public enum Executor {
             // (strip, staged set, groups, active set, non-target windows, not-yet-written targets).
             if i < plan.items.count - 1 {
                 let sMid = SnapshotTaker.capture(plan.options)
-                let written = Set(plan.items[0...i].compactMap { $0.window.facts.cgID })
-                let mv = Verifier.compare(before: plan.snapshot.summary, after: sMid.summary, expectedChanged: written)
+                let written = Set(plan.items.compactMap { $0.window.facts.cgID })
+                let mv = Verifier.compare(before: plan.snapshot.summary, after: sMid.summary, expectedChanged: written, ignoreStagedThumbnailJitter: true)
                 if !mv.isEmpty { failure = "mid-transaction guard: " + mv.map { "\($0)" }.joined(separator: "; "); log("STOP: \(failure!)"); break }
-                log("mid-transaction guard passed after #\(it.window.facts.cgID ?? 0); writing next window")
+                log("mid-transaction guard passed after #\(it.window.facts.cgID ?? 0)")
             }
         }
         if failure == nil {
@@ -197,7 +283,7 @@ public enum Executor {
         if failure == nil {
             let s3 = SnapshotTaker.capture(plan.options)
             rec.postSummary = s3.summary
-            var v = Verifier.compare(before: plan.snapshot.summary, after: s3.summary, expectedChanged: Set(plan.items.compactMap { $0.window.facts.cgID }))
+            var v = Verifier.compare(before: plan.snapshot.summary, after: s3.summary, expectedChanged: Set(plan.items.compactMap { $0.window.facts.cgID }), ignoreStagedThumbnailJitter: true)
             for e in rec.entries { if let id = e.cgWindowID, let a = e.actual, let cgB = s3.summary.windowBounds["\(id)"], !cgB.approx(a, tol: 2) { v.append(Violation("axCgMismatch", "window \(id) AX \(a) vs CG \(cgB)")) } }
             if !v.isEmpty { failure = "post-verify: " + v.map { "\($0)" }.joined(separator: "; "); log("STOP: \(failure!)") }
         }

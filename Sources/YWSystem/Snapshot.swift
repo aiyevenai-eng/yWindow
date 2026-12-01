@@ -30,8 +30,11 @@ public struct SnapshotOptions {
     public var useAXWindowIDs: Bool
     public var cliStripInset: Double?
     public var config: YWConfig
-    public init(useAXWindowIDs: Bool, cliStripInset: Double?, config: YWConfig) {
+    /// When set, this display is treated as the target even if the cursor is on another screen (yWindow itself).
+    public var preferDisplayID: UInt32?
+    public init(useAXWindowIDs: Bool, cliStripInset: Double?, config: YWConfig, preferDisplayID: UInt32? = nil) {
         self.useAXWindowIDs = useAXWindowIDs; self.cliStripInset = cliStripInset; self.config = config
+        self.preferDisplayID = preferDisplayID
     }
 }
 
@@ -89,13 +92,14 @@ public enum SnapshotTaker {
             let did = (s.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value ?? 0
             let b = CGDisplayBounds(did)
             let vf = s.visibleFrame
-            let contains = NSMouseInRect(mouseCocoa, s.frame, false) || b.contains(mouseCGPt)
+            let contains = NSMouseInRect(mouseCocoa, s.frame, false)
             screens.append(ScreenDesc(index: i, displayID: did, name: s.localizedName,
                 frame: YRect(x: Double(b.minX), y: Double(b.minY), w: Double(b.width), h: Double(b.height)),
                 visible: Coordinates.cocoaToCG(YRect(x: Double(vf.minX), y: Double(vf.minY), w: Double(vf.width), h: Double(vf.height)), primaryHeight: primaryH),
                 scale: Double(s.backingScaleFactor), containsMouse: contains))
         }
-        let mouseScreen = screens.first { $0.containsMouse }
+        let mouseScreen = screens.first { o.preferDisplayID != nil && $0.displayID == o.preferDisplayID }
+            ?? screens.first { $0.containsMouse }
         func screenIndex(_ r: YRect) -> Int? {
             screens.map { ($0.index, $0.frame.intersection(r)?.area ?? 0) }.filter { $0.1 > 0 }.max { $0.1 < $1.1 }?.0
         }

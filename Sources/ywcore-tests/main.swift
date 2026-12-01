@@ -74,6 +74,58 @@ test("no usable area / bad gap") {
 test("auto kind") {
     check(LayoutKind.auto(forCount: 2) == .split2 && LayoutKind.auto(forCount: 3) == .split3 && LayoutKind.auto(forCount: 4) == .grid4)
     check(LayoutKind.auto(forCount: 1) == nil && LayoutKind.auto(forCount: 7) == nil)
+    check(LayoutKind.forActivityGroup(1) == .leftHalf)
+    check(LayoutKind.forActivityGroup(2) == .split2)
+    check(LayoutKind.forActivityGroup(3) == .split3)
+    check(LayoutKind.forActivityGroup(4) == .grid4)
+    check(LayoutKind.forActivityGroup(5) == nil && LayoutKind.forActivityGroup(6) == nil, "5+ must not silently tile 4")
+    check(LayoutKind.forActivityGroup(0) == nil)
+}
+test("row height: a window already as tall as the screen lifts the whole row into the visible band") {
+    let band = YRect(x: -2500, y: -1410, w: 6000, h: 1410)
+    let slots = [YRect(x: -339, y: -1402, w: 1211, h: 1394), YRect(x: 880, y: -1402, w: 1211, h: 1394)]
+    let floors = [
+        LayoutEngine.heightFloor(reportedMin: nil, current: 1410, visibleHeight: 1410),
+        LayoutEngine.heightFloor(reportedMin: nil, current: 1328, visibleHeight: 1410),
+    ]
+    check(floors == [1410, 0], "floors \(floors)")
+    let aligned = LayoutEngine.alignRows(slots, minimums: floors, band: band)
+    check(aligned?.count == 2)
+    check(aligned?.allSatisfy { $0.y == -1410 && $0.h == 1410 } == true, "aligned \(String(describing: aligned))")
+    check(aligned?[0].x == -339 && aligned?[0].w == 1211)
+    check(aligned?[1].x == 880 && aligned?[1].w == 1211)
+    let padded = LayoutEngine.alignRows(slots, minimums: [0, 0], band: band)
+    check(padded == slots, "short windows keep the padded slots")
+    check(LayoutEngine.alignRows(slots, minimums: [1600, 0], band: band) == nil, "taller than the screen")
+    let top = YRect(x: 0, y: 0, w: 500, h: 400)
+    let bottom = YRect(x: 0, y: 408, w: 500, h: 400)
+    let gridBand = YRect(x: 0, y: 0, w: 1000, h: 816)
+    check(LayoutEngine.alignRows([top, bottom], minimums: [800, 0], band: gridBand) == nil, "growing one row must not cover the other")
+}
+test("rollback residue: staged thumbnail slide of 16pt is not an incomplete restore") {
+    var pre = base()
+    pre.stagedCGIDs = [459, 672]
+    pre.windowBounds["459"] = YRect(x: -618, y: -693, w: 96, h: 155)
+    var post = pre
+    post.takenAt = "later"
+    post.windowBounds["459"] = YRect(x: -602, y: -693, w: 96, h: 155)
+    check(Verifier.rollbackResidue(pre: pre, post: post).isEmpty, "16pt thumbnail slide")
+    post.windowBounds["1"] = YRect(x: 320, y: 100, w: 800, h: 600)
+    check(!Verifier.rollbackResidue(pre: pre, post: post).isEmpty, "a real window still counts")
+    post = pre
+    post.windowBounds["459"] = YRect(x: 400, y: 100, w: 96, h: 155)
+    check(!Verifier.rollbackResidue(pre: pre, post: post).isEmpty, "a thumbnail that jumps still counts")
+}
+test("motion lerp and easing") {
+    let a = YRect(x: 0, y: 0, w: 100, h: 100)
+    let b = YRect(x: 10, y: 20, w: 200, h: 80)
+    check(a.lerp(to: b, t: 0).approx(a, tol: 0.001))
+    check(a.lerp(to: b, t: 1).approx(b, tol: 0.001))
+    let mid = a.lerp(to: b, t: 0.5)
+    check(abs(mid.x - 5) < 0.001 && abs(mid.w - 150) < 0.001)
+    check(Motion.easeInOutCubic(0) == 0 && Motion.easeInOutCubic(1) == 1)
+    check(Motion.easeInOutCubic(0.5) == 0.5)
+    check(Motion.easeInOutCubic(0.25) < 0.25 && Motion.easeInOutCubic(0.75) > 0.75)
 }
 test("cocoa to CG") { check(Coordinates.cocoaToCG(.init(x: 0, y: 70, w: 1512, h: 879), primaryHeight: 982) == .init(x: 0, y: 33, w: 1512, h: 879)) }
 test("strip inset precedence") {
@@ -188,6 +240,23 @@ test("stability: single agreeing read is not enough (needs consecutive stable re
     let (r, _, _) = runWait([ok220920, lag220920, lag220920, lag220920], target: t220920, params: .init(maxPolls: 4))
     if case .notConverged = r.verdict { check(true) } else { check(false, "verdict \(r.verdict)") }
 }
+test("height fill: live 20261201 Cursor column kept, +16pt equals vertical padding") {
+    let target = YRect(x: -339, y: -1402, w: 1211, h: 1394)
+    let settled = YRect(x: -339, y: -1402, w: 1211, h: 1410)
+    check(LayoutAcceptance.heightFilledPadding(settled: settled, target: target, verticalPadding: 16), "16pt padding fill")
+}
+test("height fill: width, origin, or a larger height miss still fails") {
+    let target = YRect(x: -339, y: -1402, w: 1211, h: 1394)
+    let wider = YRect(x: -339, y: -1402, w: 1280, h: 1410)
+    let lower = YRect(x: -339, y: -1380, w: 1211, h: 1410)
+    let muchTaller = YRect(x: -339, y: -1402, w: 1211, h: 1600)
+    let shorter = YRect(x: 194, y: 41, w: 651, h: 634)
+    let full = YRect(x: 194, y: 41, w: 651, h: 870)
+    check(!LayoutAcceptance.heightFilledPadding(settled: wider, target: target, verticalPadding: 16), "wider")
+    check(!LayoutAcceptance.heightFilledPadding(settled: lower, target: target, verticalPadding: 16), "origin")
+    check(!LayoutAcceptance.heightFilledPadding(settled: muchTaller, target: target, verticalPadding: 16), "far too tall")
+    check(!LayoutAcceptance.heightFilledPadding(settled: shorter, target: full, verticalPadding: 16), "old height clamp")
+}
 test("stability: app/Stage Manager clamps size (AX==CG==634, stable) -> sizeClamped, not success") {
     let clamped = YRect(x: 194, y: 41, w: 651, h: 634)
     let (r, _, _) = runWait([lag220920, FrameReading(ax: clamped, cg: clamped)], target: t220920)
@@ -289,6 +358,45 @@ test("transaction: split2 targets for live 222752 strip (inset 150) stay right o
         check(sl.allSatisfy { $0.maxY <= vis.maxY + 0.5 && $0.minY >= vis.minY - 0.5 }, "inside visible vertically")
         check(abs((sl[1].minX - sl[0].maxX) - p.gap) < 0.6, "gap")
     }
+}
+test("weighted columns: equal weights match split2 slots") {
+    let s = screens[0]
+    let p = LayoutParams(gap: 8, padding: .all(8), stripInset: 186)
+    let area = try LayoutEngine.usableArea(screen: s.frame, visible: s.visible, params: p)
+    let weighted = try LayoutEngine.weightedColumns(area, weights: [1, 1], gap: 8)
+    check(weighted == LayoutEngine.slots(.split2, in: area, gap: 8), "got \(weighted)")
+    let grid = try LayoutEngine.weightedGrid(area, columnWeights: [1, 1], rowWeights: [1], gap: 8)
+    check(grid == weighted, "single row grid \(grid)")
+}
+test("weighted columns: 1:2 ratio and rejection of bad weights") {
+    let area = YRect(x: 0, y: 10, w: 300, h: 100)
+    let r = try LayoutEngine.weightedColumns(area, weights: [1, 2], gap: 0)
+    check(r.count == 2, "count")
+    check(r[0].w == 100 && r[1].w == 200, "widths \(r)")
+    check(r[0].minX == 0 && r[1].maxX == 300, "edges \(r)")
+    check(throwsErr { try LayoutEngine.weightedColumns(area, weights: [], gap: 0) } is LayoutError)
+    check(throwsErr { try LayoutEngine.weightedColumns(area, weights: [0, 1], gap: 0) } is LayoutError)
+    check((throwsErr { try LayoutEngine.weightedColumns(area, weights: [1, 1], gap: -1) } as? LayoutError) == .invalidGap(-1))
+    let rows = try LayoutEngine.weightedGrid(area, columnWeights: [1], rowWeights: [1, 1], gap: 0)
+    check(rows.count == 2 && rows.allSatisfy { $0.w == 300 }, "rows \(rows)")
+    check(Verifier.overlapping(rows).isEmpty, "row overlap")
+}
+test("fitted columns keep a wide window and do not overlap") {
+    let area = YRect(x: 170, y: 41, w: 1334, h: 871)
+    let r = LayoutEngine.fittedColumns(area, minimums: [600, 200, 200], gap: 8, floor: 200)
+    check(r?.count == 3, "count \(String(describing: r))")
+    if let r {
+        check(r[0].w >= 600, "wide \(r[0])")
+        check(r[0].maxX <= r[1].minX + 0.5, "gap1 \(r)")
+        check(r[1].maxX <= r[2].minX + 0.5, "gap2 \(r)")
+        check(abs(r[2].maxX - area.maxX) < 1, "right \(r[2])")
+        check(Verifier.overlapping(r).isEmpty, "overlap")
+        check(r[1].w > 250 && r[2].w > 250, "others \(r)")
+    }
+}
+test("fitted columns refuse when minimums exceed the area") {
+    let area = YRect(x: 170, y: 41, w: 1334, h: 871)
+    check(LayoutEngine.fittedColumns(area, minimums: [600, 600, 600], gap: 8, floor: 200) == nil, "too wide")
 }
 print("ywcore-tests: \(passed) checks passed, \(failed) failed (layout matrix cases: \(matrix))")
 exit(failed == 0 ? 0 : 1)

@@ -27,6 +27,18 @@ let package = Package(
             linkerSettings: [.linkedFramework("AppKit")]
         ),
         .executableTarget(
+            name: "yWindowApp",
+            dependencies: ["YWCore", "YWSystem"],
+            path: "Sources/yWindowApp",
+            linkerSettings: [
+                .linkedFramework("SwiftUI"),
+                .linkedFramework("AppKit"),
+                .linkedFramework("ApplicationServices"),
+                .linkedFramework("Carbon"),
+                .linkedFramework("CoreGraphics"),
+            ]
+        ),
+        .executableTarget(
             name: "ywcore-tests",
             dependencies: ["YWCore"],
             path: "Sources/ywcore-tests"

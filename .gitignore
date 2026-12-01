@@ -8,3 +8,10 @@ ThirdParty-ref/
 
 # simulated control-flow test output (never real windows)
 docs/probe-output/sim-*
+
+# built application (regenerate with scripts/package-app.sh)
+dist/
+*.app/
+
+# extra live probe dumps; reports already in git stay tracked
+docs/probe-output/**/*.d/

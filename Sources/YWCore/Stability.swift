@@ -127,3 +127,15 @@ public enum StabilityWaiter {
         return StabilityResult(verdict: v, polls: polls, elapsedMs: el)
     }
 }
+
+public enum LayoutAcceptance {
+    /// The column is in place (x, y, width) and the window is taller only by the vertical padding
+    /// the slot subtracted from the screen. Some apps refuse that shorter height and keep the full
+    /// visible height. That finished layout must stay; it is not a failed write.
+    public static func heightFilledPadding(settled: YRect, target: YRect, verticalPadding: Double, tol: Double = 2) -> Bool {
+        guard verticalPadding >= 0, verticalPadding.isFinite, tol >= 0, tol.isFinite else { return false }
+        guard abs(settled.x - target.x) <= tol, abs(settled.y - target.y) <= tol, abs(settled.w - target.w) <= tol else { return false }
+        let extra = settled.h - target.h
+        return extra >= -tol && extra <= verticalPadding + tol
+    }
+}
